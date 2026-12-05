@@ -11,6 +11,16 @@ Key facts an agent should know:
 - Integrations for agents: an MCP server (npm package `@paca-ai/paca-mcp`), installable Agent Skills / slash commands (`/paca`, `/paca-sprint`, `/paca-epic`, `/paca-do` and more), an ACP bridge, and a Git integration.
 - Stack: Go API, React web app, Node.js + Socket.IO realtime service, PostgreSQL, Valkey, WASM plugin sandbox.
 
+## Features
+- Planning and tracking: Projects and backlog, Board, table, Gantt, calendar and note views, View settings, Tasks, Activity history, Search and shortcuts.
+- AI agents: Agents as team members, Built-in agents, Bring your own coding agent, Project and global agents, Conversations, PM / business analyst agent, Static environments, Jev AI (optional).
+- MCP and developer tools: MCP server, Agent Skills, Documents as local files, Git integration, Browser extension.
+- Documents and files: Collaborative documents, System Design Documents, File drive, BDD scenarios.
+- Automation: Visual workflow builder, Triggers, Actions, Observability.
+- Security and administration: Roles and policies, OpenID Connect single sign-on and multi-factor authentication, Account protection, Machine access, Administration, Notifications and languages.
+- Plugins: Plugin system, Marketplace, Official plugins (GitHub, GitLab, BDD, Checklist, Dashboard, Time Logging, Webhook, SMTP email).
+- Deployment: Self-hosted, Your data, Real-time.
+
 ## Start here
 - [Full project summary for LLMs](https://paca-ai.org/llms-full.txt): features, install commands, MCP and skills setup, architecture, FAQ.
 - [Project README](https://github.com/Paca-AI/paca/blob/master/README.md): canonical overview and release notes.
@@ -30,6 +40,7 @@ Key facts an agent should know:
 
 ## Concepts and architecture
 - [Architecture overview](https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md)
+- [Single sign-on](https://github.com/Paca-AI/paca/blob/master/docs/guides/sso-oidc.md): OpenID Connect providers and SSO-only mode.
 - [Roles and policies](https://github.com/Paca-AI/paca/blob/master/docs/guides/roles-and-policies.md): IAM-style allow/deny policies per resource.
 - [Automation workflows](https://github.com/Paca-AI/paca/blob/master/docs/architecture/automation-workflows.md): Trigger, Condition, Action graphs.
 - [Plugins](https://github.com/Paca-AI/paca/tree/master/docs/plugins): WASM backend plugins and frontend modules.

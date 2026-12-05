@@ -21,8 +21,8 @@
   <meta name="twitter:description" content="AI agents and humans on one Scrum team. Non-profit, community-owned, self-hosted and free forever." />
   <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
   <meta name="twitter:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned and open-source." />
-  <meta name="theme-color" content="#0a0a0a" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta name="color-scheme" content="light" />
   <meta name="author" content="The Paca contributors" />
   <link rel="manifest" href="site.webmanifest" />
   <link rel="canonical" href="https://paca-ai.org/" />
@@ -77,7 +77,7 @@
         "downloadUrl": "https://github.com/Paca-AI/paca/releases",
         "installUrl": "https://github.com/Paca-AI/paca/releases/latest/download/install.sh",
         "image": "https://paca-ai.org/assets/og-image.png",
-        "softwareVersion": "0.22.0",
+        "softwareVersion": "0.22.2",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "isAccessibleForFree": true,
         "codeRepository": "https://github.com/Paca-AI/paca",
@@ -94,27 +94,103 @@
           "https://github.com/Paca-AI/paca"
         ],
         "featureList": [
-          "AI agents as first-class Scrum teammates",
-          "Unified Scrumban board with real-time updates",
-          "In-app AI chat",
-          "Activity diff and one-click revert",
-          "BDD scenario co-authoring",
-          "Real-time collaborative documents",
-          "Gantt roadmap view",
-          "Visual event-driven automation engine",
-          "IAM-style role-based authorization",
-          "Git integration with agents on pull requests",
-          "MCP server (@paca-ai/paca-mcp)",
-          "Agent Skills slash commands",
-          "ACP agent bridge",
-          "WASM plugin sandbox and marketplace",
-          "Self-hosted via Docker Compose or Helm"
-        ]
+          "Agents as teammates: Assign agents tasks, mention them in comments or chat with them. They update status and report progress on the board.",
+          "Built-in agents: Each conversation runs in its own sandbox container (powered by Goose) with your LLM API key, skills, MCP servers and system prompt.",
+          "Bring your own coding agent: Connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol (ACP) server through paca-acp-bridge, using your local logins and git credentials.",
+          "CLI agents: Run a logged-in Claude Code, Codex, Gemini CLI or Cursor CLI inside a static environment, with your MCP servers synced into it.",
+          "Project and global agents: Keep an agent inside one project, or manage shared agents for the whole workspace.",
+          "Conversations: Direct chats, task runs and automation runs in one place, with live progress, history and stop or continue controls.",
+          "PM and business analyst agent: It talks a request or bug through, reads the code and drafts tasks in a Refinement status for a human to approve.",
+          "Static environments: Named containers whose files and processes survive across chats, with an in-browser terminal, per-environment SSH keys and port forwards, on Docker or Kubernetes.",
+          "Jev AI (optional): Bring your own key to route chats to the best agent, fill blank task fields, pick assignees and branch automations. It never overwrites what a person set.",
+          "Projects, backlog and sprints: Many projects per workspace, each with a product backlog and sprints you create, start and complete.",
+          "Board, table and Gantt views: A shared Scrumban board with drag and drop, a table, and a Gantt roadmap with dependency arrows, zoom and drag to reschedule.",
+          "Calendar and note views: Month, week and day calendars with a panel of undated tasks, plus a view that holds a single document.",
+          "View settings: Column grouping, swimlanes, sorting, manual ordering, field visibility, slicing and field aggregation, saved per view.",
+          "Tasks: Custom task types, statuses and fields, epics, subtasks, comments, mentions and attachments.",
+          "Linked tasks: Mark tasks as blocking, blocked, related or duplicate, and see scheduling conflicts on the roadmap.",
+          "Activity history: Before and after diffs for task and document changes, with one-click revert.",
+          "Search and shortcuts: Workspace-wide search and keyboard shortcuts with a built-in cheat sheet.",
+          "Real-time updates: People and agents see changes as they happen.",
+          "Collaborative documents: Several people and agents edit one document at once, with Mermaid diagrams and version snapshots.",
+          "System Design Documents: Living architecture docs that keep agents grounded in your project.",
+          "File drive: Documents and uploads in one folder tree, with drag and drop, rename, move, folder sizes and fast concurrent uploads.",
+          "Previews and recovery: Preview PDF, Office, image, text and media files in the browser. Find recent and starred files, or restore from trash.",
+          "BDD scenarios: Given, When, Then acceptance criteria on any task, through the BDD plugin.",
+          "Docs as local files: Pull docs as Markdown, edit them in any editor and push them back with conflict detection.",
+          "Flows: Trigger, Condition and Action graphs with multi-branch switches and an Else path.",
+          "Triggers: Task events, status changes, due-date offsets, UTC cron schedules, dependency gates and inbound webhooks with a secret token.",
+          "Actions: Update tasks, fan out to parents, children or blockers, send an AI agent with a custom prompt, or call an external API.",
+          "Run history: A trace of every step in every run.",
+          "Dependency map: See how automations connect tasks across a project.",
+          "Plugin nodes: Plugins can add their own triggers, conditions and actions.",
+          "MCP server: The @paca-ai/paca-mcp npm package gives any MCP client your projects, tasks, sprints, documents, members, views and automations.",
+          "Agent Skills: Installed from your own Paca instance, so they always match its version. Plugins can contribute more.",
+          "Git connections: Connect a GitHub App, bot user or access token for a workspace or one project, then link repositories. GitHub and GitLab arrive as provider plugins.",
+          "Agents on pull requests: Mention an agent on a pull request or issue and it replies, pushes commits, reviews and fixes CI under a bot identity with least-privilege credentials.",
+          "Task references: Branches and pull requests show up on the tasks they mention.",
+          "Browser extension: Annotate a running environment preview using your existing Paca session, with console errors and failed requests captured.",
+          "Roles and policies: IAM-style Allow and Deny statements with conditions. Nothing is allowed by default and an explicit Deny wins.",
+          "Policy editors: A simple permission list or a JSON editor with autocomplete and validation.",
+          "Single sign-on: OpenID Connect with Google, Microsoft Entra ID, Okta, Keycloak and others, plus an SSO-only mode limited by group or role.",
+          "Account protection: Multi-factor authentication, account lockout, login throttling and IP allow-lists.",
+          "Signed-in devices: See every device on your account and revoke any of them.",
+          "API access: Personal API keys, and service accounts for CI and integrations.",
+          "Administration: User management, workspace branding and project export to CSV and Markdown.",
+          "Notifications: In-app and web push notifications.",
+          "Languages: English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Vietnamese and Simplified Chinese.",
+          "Plugin system: WebAssembly backend plugins and frontend modules in a capability-scoped sandbox. Add views, routes, automation nodes, MCP tools and skills.",
+          "GitHub: GitHub App or token connections, repository access and webhooks for Git integration.",
+          "GitLab: Access-token identities, project access and webhooks for Git integration.",
+          "BDD: Given, When, Then acceptance criteria on tasks.",
+          "Checklist: Named checklists with checkable items on tasks.",
+          "Dashboard: Panel-based dashboards with charts, tables and text.",
+          "Time Logging: Log time on tasks and see totals per member.",
+          "Webhook: Send HTTP webhooks when task activity happens.",
+          "SMTP email: Email invites, assignments and mentions through your own SMTP server.",
+          "Docker Compose: One install script on any Linux server, with a non-interactive mode for scripts and AI agents.",
+          "Kubernetes: A Helm chart, including a sandbox backend that runs agent conversations as Kubernetes jobs.",
+          "Your data: PostgreSQL and S3-compatible object storage that you control, with backup and restore tooling.",
+          "Hardware: Images for amd64 and ARM64."
+        ],
+        "dateModified": "2026-12-05"
       },
       {
         "@type": "FAQPage",
         "@id": "https://paca-ai.org/#faq",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What features does Paca have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Backlog and sprint planning; board, table, Gantt, calendar and note views; custom task types, statuses and fields; AI agents that work as team members; an MCP server and Agent Skills; Git integration; real-time documents and a file drive; visual automation; role-based access control with SSO and multi-factor authentication; and a WebAssembly plugin marketplace. Every feature is free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Paca a Jira alternative?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paca is a free, open-source, self-hosted alternative to Jira, Trello, ClickUp and Monday, with backlog, sprints, boards, Gantt and calendar views, automation and role-based permissions, plus AI agents that work as members of the team."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can AI coding agents like Claude Code use Paca?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Claude Code and other MCP clients connect through the @paca-ai/paca-mcp server. Claude Code, Codex, Gemini CLI or any Agent Client Protocol server can also join a project as a Paca agent, take assigned tasks and report progress on the board."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Paca support single sign-on?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paca supports OpenID Connect providers such as Google Workspace, Microsoft Entra ID, Okta and Keycloak, along with an SSO-only mode, multi-factor authentication and IP allow-lists."
+            }
+          },
           {
             "@type": "Question",
             "name": "Is Paca really free?",
@@ -188,14 +264,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body id="top">
 
   <!-- ====================== NAV ====================== -->
-  <header class="nav" id="nav">
+  <header class="nav night" id="nav">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="Paca home">
         <img src="assets/paca-logo.svg" alt="" width="30" height="30" />
@@ -205,19 +281,19 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#why">Why Paca</a>
         <a href="#cycle">How it works</a>
-        <a href="#whats-new">What's new</a>
         <a href="#features">Features</a>
         <a href="#install">Install</a>
         <a href="#compare">Compare</a>
+        <a href="#thanks">Thank you</a>
       </nav>
 
       <div class="nav-cta">
         <a class="btn btn-ghost btn-sm" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           <span>GitHub</span>
-          <span class="star-pill" id="star-count" hidden>★ —</span>
+          <span class="star-pill" data-needs="stars" hidden>★ <span data-stars-short></span></span>
         </a>
-        <a class="btn btn-lime btn-sm nav-get-started" href="#install">Get started</a>
+        <a class="btn btn-lime btn-sm nav-get-started" href="#install">Install</a>
         <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
           <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -226,58 +302,48 @@
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu night" id="mobile-menu">
     <nav aria-label="Mobile">
       <a href="#why">Why Paca</a>
       <a href="#cycle">How it works</a>
-      <a href="#whats-new">What's new</a>
       <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="#compare">Compare</a>
+      <a href="#thanks">Thank you</a>
       <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
-    <a class="btn btn-lime" href="#install">Get started — it's free</a>
+    <a class="btn btn-lime" href="#install">Install Paca</a>
   </div>
 
   <main>
     <!-- ====================== HERO ====================== -->
-    <section class="hero">
-      <div class="hero-wash" aria-hidden="true"></div>
+    <section class="hero night">
       <div class="container">
-        <div class="hero-inner">
-          <div class="kicker-chip" data-hero="kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            <span class="mono" id="kicker-text">HUMANS&nbsp;+&nbsp;AI&nbsp;·&nbsp;ONE&nbsp;SCRUM&nbsp;TEAM</span>
-          </div>
-
-          <h1 class="hero-title" id="hero-title">
-            <span class="ht-line">Project management</span>
-            <span class="ht-line">where <span class="lime">AI agents</span></span>
-            <span class="ht-line">pull their weight.</span>
-          </h1>
-
-          <p class="hero-sub" data-hero="sub">
-            Paca gives your agents a seat at the table — they plan sprints, pick up tasks,
-            write specs, and ship alongside humans on one real-time board.
-            Free, self-hosted, and 100% open-source.
-          </p>
-          <p class="hero-badge mono" data-hero="sub">🌱 Non-profit · community-owned · free forever — no paid tiers</p>
-
-          <div class="hero-cta" data-hero="cta">
-            <a class="btn btn-lime btn-lg" href="#install">
-              Get started — it's free
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn-ghost btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              Star on GitHub
-            </a>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <h1 class="hero-title">Project management where AI agents pull their weight.</h1>
+            <p class="hero-sub">Paca puts agents and people on one Scrum board. They plan sprints, pick up tasks, write specs and ship together, on your own servers.</p>
+            <div class="hero-actions">
+              <div class="hero-cmd night mono">
+                  <code>curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash</code>
+                  <button class="copy-btn" data-copy="curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash" aria-label="Copy install command"><span class="copy-label">Copy</span></button>
+                </div>
+              <a class="btn btn-line btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">View on GitHub <span class="star-pill" data-needs="stars" hidden>★ <span data-stars-short></span></span></a>
+            </div>
+            <ul class="hero-facts">
+              <li>Free forever, with no paid tiers</li>
+              <li>Open source under Apache 2.0</li>
+              <li>Self-hosted on your servers</li>
+              <li>Non-profit and community-owned</li>
+            </ul>
           </div>
         </div>
 
+        <div class="hero-stage">
+          <img class="peek" src="assets/paca-logo.svg" alt="" width="260" height="260" />
         <!-- Live Scrumban board demo -->
         <div class="board-wrap" data-hero="board">
-          <div class="board" id="board" aria-label="Animated demo of the Paca Scrumban board">
+          <div class="board night" id="board" aria-label="Animated demo of the Paca Scrumban board">
             <div class="board-bar">
               <div class="board-dots" aria-hidden="true"><span></span><span></span><span></span></div>
               <div class="board-name"><span class="mono">paca-core</span><span class="board-sep">·</span>Sprint 12</div>
@@ -390,12 +456,10 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
-    </section>
-
-    <!-- ====================== SUPPORTED-BY STRIP ====================== -->
-    <section class="strip">
-      <div class="container strip-inner" data-reveal>
+      <div class="strip">
+      <div class="container strip-inner">
         <span class="strip-label">Supported by</span>
         <div class="strip-sponsors">
           <a class="sponsor-aws" href="https://aws.amazon.com" target="_blank" rel="noopener sponsored" aria-label="Sponsored by AWS">
@@ -454,94 +518,38 @@
           </a>
         </div>
       </div>
+    </div>
     </section>
 
-    <!-- ====================== WHY / CORE IDEA ====================== -->
+    <!-- ====================== WHY ====================== -->
     <section class="why section" id="why">
       <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-kicker mono">Why Paca</span>
-          <h2 class="sec-title">Not a chatbot bolted on the&nbsp;side. <span class="dim">A teammate on the&nbsp;board.</span></h2>
-          <p class="sec-sub">Jira gives you a backlog. ClickUp gives you automations. Monday gives you dashboards.
-          Paca gives your AI agents a seat at the table.</p>
+        <div class="sec-head">
+          <h2 class="sec-title">A teammate on the board, not a chatbot beside it.</h2>
+          <p class="sec-sub">Jira gives you a backlog. ClickUp gives you automations. Monday gives you dashboards. Paca gives your AI agents a seat at the table.</p>
         </div>
-
-        <div class="why-grid">
-          <article class="why-card" data-reveal>
-            <div class="why-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <h3>Teammates, not chatbots</h3>
-            <p>Agents are assigned to sprints, appear on the Scrumban board next to humans,
-            and update task status in real time. No separate "AI workspace."</p>
-          </article>
-
-          <article class="why-card" data-reveal>
-            <div class="why-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 12h6"/><path d="M3 12 7 8"/><path d="M3 12l4 4"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
-            </div>
-            <h3>Probe · sense · respond</h3>
-            <p>Rooted in the Cynefin framework: complex work needs adaptive teams, not rigid pipelines.
-            Agents probe, sense, and respond to emerging complexity mid-sprint — like humans do.</p>
-          </article>
-
-          <article class="why-card" data-reveal>
-            <div class="why-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
-            </div>
+        <div class="why-cols">
+          <div>
+            <h3>Agents hold real work</h3>
+            <p>They are assigned to sprints, appear next to people on the Scrumban board and update task status as they go. There is no separate AI workspace.</p>
+          </div>
+          <div>
+            <h3>Built for complex work</h3>
+            <p>Following the Cynefin framework, Paca treats software as work for adaptive teams. Agents probe, sense and respond mid-sprint, as people do.</p>
+          </div>
+          <div>
             <h3>Grounded in your docs</h3>
-            <p>BDD scenarios and living System Design Documents keep every agent contextually
-            anchored — so output matches how your product actually works.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================== PROMISE ====================== -->
-    <section class="promise section" id="promise">
-      <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-kicker mono">Our promise</span>
-          <h2 class="sec-title">Free forever. <span class="dim">Owned by the&nbsp;community.</span></h2>
-          <p class="sec-sub">Paca is, and will always be, <strong>free and non-profit</strong>. It's built by its contributors
-          and for its users — not sold by a vendor.</p>
-        </div>
-
-        <div class="why-grid">
-          <article class="why-card" data-reveal>
-            <h3>No paid tiers</h3>
-            <p>There will never be a "Pro", "Team", or "Enterprise" edition. Every feature, today and in the future, is available to everyone at no cost.</p>
-          </article>
-          <article class="why-card" data-reveal>
-            <h3>No bait-and-switch</h3>
-            <p>No open-core games. We won't move existing features behind a paywall or change the license out from under you.</p>
-          </article>
-          <article class="why-card" data-reveal>
-            <h3>Not a business</h3>
-            <p>No company sells Paca. Sponsors help cover infrastructure costs, and the project's direction stays with the community.</p>
-          </article>
-          <article class="why-card" data-reveal>
-            <h3>Shaped in the open</h3>
-            <p>Direction is decided through issues, discussions and pull requests — public, where anyone can weigh in.</p>
-          </article>
-          <article class="why-card" data-reveal>
-            <h3>Everyone can help</h3>
-            <p>Code, docs, translations, plugins, bug reports and ideas all count. <a class="wn-link" href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Start contributing →</a></p>
-          </article>
-          <article class="why-card" data-reveal>
-            <h3>You own your data</h3>
-            <p>Self-hosted and Apache-2.0: your data stays on your servers, and the code is yours to read, fork and extend.</p>
-          </article>
+            <p>BDD scenarios and living System Design Documents give every agent context, so its output matches how your product actually works.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ====================== P-A-C-A CYCLE ====================== -->
-    <section class="cycle section" id="cycle">
+    <section class="cycle section night" id="cycle">
       <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-kicker mono">How it works</span>
-          <h2 class="sec-title">The P·A·C·A cycle.</h2>
+        <div class="sec-head">
+          <h2 class="sec-title">The PACA cycle</h2>
           <p class="sec-sub">Four phases that mirror both Scrum and the scientific method —
           run by humans and agents together.</p>
         </div>
@@ -743,124 +751,177 @@
       </div>
     </section>
 
-    <!-- ====================== WHAT'S NEW ====================== -->
-    <section class="whatsnew section" id="whats-new">
+    <!-- ====================== FEATURES ====================== -->
+    <section class="features section" id="features">
       <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-kicker mono">Latest releases</span>
-          <h2 class="sec-title">Ships fast. <span class="dim">Ships visibly.</span></h2>
-          <p class="sec-sub">Every release below is a real feature your team can use today — from a unified drive for docs and files, to live collaborative docs and agents that work on your pull requests, to roles you configure per resource, to Jev AI
-          routing chats, filling and assigning tasks for you, to commenting on a live preview page straight into a task, to long-lived environments with SSH and port forwards,
-          to plugging in any coding agent you're already logged into.</p>
+        <div class="sec-head">
+          <h2 class="sec-title">Everything Paca does. All of it free.</h2>
+          <p class="sec-sub">A self-hosted project management platform where AI agents and humans work as one Scrum team.
+          Here is every part of it, as of v0.22.2. <a class="wn-link" href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">See what changed in each release</a>.</p>
         </div>
 
-        <div class="wn-grid">
-          <!-- v0.22.0 -->
-          <article class="wn-card wn-card-new wn-card-feature" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.22.0 <span class="wn-new">New</span></span>
-              <h3>One place for docs and files</h3>
-              <p>Documents and uploads share a single drive-style tree, and notes get a home of their own.</p>
-              <ul class="jev-list">
-                <li><b>Unified docs and files</b> — folders, rename, move and size reporting, fast concurrent uploads, and live updates when files change.</li>
-                <li><b>Note view</b> — a view that holds a single document, with notes readable and writable over MCP.</li>
-                <li><b>Signed-in devices</b> — see every device signed in to your account and revoke any of them.</li>
-              </ul>
-              <p class="wn-more"><a class="wn-link" href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">See the release notes →</a></p>
-            </div>
-          </article>
-
-          <!-- v0.21.0 -->
-          <article class="wn-card" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.21.0</span>
-              <h3>Edit together, plan on a Gantt</h3>
-              <p>Documents become live, shared spaces, and the roadmap grows up.</p>
-              <ul class="jev-list">
-                <li><b>Real-time collaborative docs</b> — several people and agents edit the same document and see changes live.</li>
-                <li><b>Gantt view</b> — the Roadmap is now a full Gantt chart with task links and zoom.</li>
-                <li><b>Docs as files over MCP</b> — work on Markdown locally in Claude Code or any editor, then <span class="mono">push</span> back with conflict detection.</li>
-                <li><b>Analyst role</b> — talk a request through with <span class="mono">/paca-analyst</span> and get draft tasks in a Refinement status for a human to approve.</li>
-                <li><b>Drag-and-drop docs</b> and <b>SSO-only mode</b> with IdP group or role restrictions.</li>
-              </ul>
-              <p class="wn-more"><a class="wn-link" href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">See the release notes →</a></p>
-            </div>
-          </article>
-
-          <!-- v0.20.0 -->
-          <article class="wn-card" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.20.0</span>
-              <h3>Agents that work on your pull requests</h3>
-              <p>Connect a Git host and mention an agent on a pull request or issue. It replies, pushes commits,
-              reviews and fixes CI — every action attributed to a bot identity with least-privilege credentials.</p>
-              <ul class="jev-list">
-                <li><b>Connections</b> — a GitHub App, bot user or token, owned by the workspace or one project.</li>
-                <li><b>Task references</b> — code changes appear on the tasks they mention.</li>
-                <li><b>Provider SPI</b> — plugins can add GitLab, Bitbucket, Gitea or Azure DevOps.</li>
-                <li><b>Multi-factor authentication</b> — workspace-wide MFA, lockout, throttling and IP allow-lists.</li>
-              </ul>
-              <p class="wn-more"><a class="wn-link" href="https://github.com/Paca-AI/paca/blob/master/docs/ai-agent/git-agent-workflow.md" target="_blank" rel="noopener">Read the Git workflow →</a></p>
-            </div>
-          </article>
-
-          <!-- Role-based authorization -->
-          <article class="wn-card wn-card-wide" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.19.0</span>
-              <h3>Roles, down to a single resource</h3>
-              <p>Access is now controlled by roles: named policies that allow or deny actions on
-              resources. Nothing is allowed by default, and an explicit Deny always wins.
-              Configure a role on a whole project or just one sprint, doc or environment.</p>
-              <ul class="jev-list">
-                <li><b>Per-resource roles</b> — from <span class="mono">project/*</span> down to one task, sprint, doc or environment.</li>
-                <li><b>Conditions</b> — narrow by sprint, status, assignee, doc folder or environment type.</li>
-                <li><b>Simple &amp; Advanced editors</b> — pick permissions, or write the JSON policy directly.</li>
-                <li><b>Humans and agents</b> — assign several roles per user, member or agent.</li>
-              </ul>
-              <p class="wn-more"><a class="wn-link" href="https://github.com/Paca-AI/paca/blob/master/docs/guides/roles-and-policies.md" target="_blank" rel="noopener">Read the roles guide →</a></p>
-            </div>
-            <div class="wn-visual role-demo" aria-hidden="true">
-              <div class="role-panel">
-                <div class="role-head">
-                  <span class="mono role-name">Sprint 5 contributor</span>
-                  <span class="role-tabs mono"><span>Simple</span><span class="is-active">Advanced</span></span>
+        <div class="fx">
+          <nav class="fx-index" aria-label="Feature areas">
+            <ul>
+            <li><a href="#f-agents">AI agents</a></li>
+            <li><a href="#f-planning">Planning</a></li>
+            <li><a href="#f-docs">Docs and files</a></li>
+            <li><a href="#f-automation">Automation</a></li>
+            <li><a href="#f-developers">Developer tools</a></li>
+            <li><a href="#f-security">Security and admin</a></li>
+            <li><a href="#f-plugins">Plugins</a></li>
+            <li><a href="#f-hosting">Self-hosting</a></li>
+            </ul>
+          </nav>
+          <div class="fx-body">
+          <section class="fgroup" id="f-agents" aria-labelledby="f-agents-title">
+            <h3 id="f-agents-title">AI agents on the team</h3>
+            <p class="fgroup-intro">Agents are project members. They hold tasks, answer mentions and work on the same board as everyone else.</p>
+            <div class="figs">
+            <figure class="fig fig-half">
+<div class="fdemo night chat-demo" id="chat-demo" aria-hidden="true">
+              <div class="chat-bar">
+                <span class="chat-title"><span class="mono">paca-core</span><span class="chat-label"><span class="board-sep">·</span>Project chat</span></span>
+                <span class="chat-online"><i></i>AGENT ONLINE</span>
+              </div>
+              <div class="chat-body">
+                <div class="chat-msg user" data-chat="q">
+                  <span class="avatar avatar-h1">M</span>
+                  <div class="chat-bubble">Plan next sprint around the OAuth epic — two weeks, include QA.</div>
                 </div>
-                <div class="role-body">
-                  <div class="role-stmt">
-                    <span class="role-effect role-allow mono">Allow</span>
-                    <span class="mono role-actions">tasks:read · tasks:write</span>
-                    <span class="mono role-res">project/web-app/*</span>
-                    <span class="mono role-cond">task.sprint_id = Sprint 5</span>
+                <div class="chat-msg chat-typing" data-chat="typing">
+                  <span class="avatar avatar-ai">AI</span>
+                  <div class="chat-bubble"><span class="feed-dots"><i></i><i></i><i></i></span></div>
+                </div>
+                <div class="chat-msg" data-chat="a">
+                  <span class="avatar avatar-ai">AI</span>
+                  <div class="chat-bubble">
+                    Drafted <strong>Sprint 13</strong> — three items added to the backlog:
+                    <div class="chat-made">
+                      <span class="made-chip"><span class="mc-plus">+</span><span class="badge badge-story">Story</span><span class="mono">PACA-132</span><span class="mc-title">OAuth refresh tokens</span></span>
+                      <span class="made-chip"><span class="mc-plus">+</span><span class="badge badge-spec">Spec</span><span class="mono">PACA-133</span><span class="mc-title">PKCE edge cases</span></span>
+                      <span class="made-chip"><span class="mc-plus">+</span><span class="badge badge-chore">Chore</span><span class="mono">PACA-134</span><span class="mc-title">QA regression pass</span></span>
+                    </div>
                   </div>
-                  <div class="role-stmt">
-                    <span class="role-effect role-deny mono">Deny</span>
-                    <span class="mono role-actions">environments:connect</span>
-                    <span class="mono role-res">project/*/environment/*</span>
-                    <span class="mono role-cond">environment.type = kubernetes</span>
+                </div>
+              </div>
+              <div class="chat-input">
+                <span>Message your project…</span>
+                <span class="chat-send"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+              </div>
+            </div>
+              <figcaption><b>Project chat.</b> Plan work and create epics, stories, tasks and docs in plain English.</figcaption>
+            </figure>
+            <figure class="fig fig-half">
+<div class="fdemo night acp-demo" id="acp-demo" aria-hidden="true">
+              <div class="acp-panel">
+                <div class="acp-panel-head">
+                  <span class="acp-dots"><i></i><i></i><i></i></span>
+                  <span class="acp-panel-title mono">your machine <span class="board-sep">·</span> claude code</span>
+                </div>
+                <div class="acp-term">
+                  <div class="acp-cmd-line">
+                    <span class="acp-prompt mono">$</span>
+                    <span class="mono acp-cmd" id="acp-cmd">paca-acp-bridge start</span><span class="acp-cursor" id="acp-cursor"></span>
+                  </div>
+                  <div class="acp-out" id="acp-out-1"><span class="acp-ok">✓</span>authenticated <span class="acp-out-dim">· workspace</span> <span class="mono">paca-core</span></div>
+                  <div class="acp-out" id="acp-out-2"><span class="acp-ok">✓</span>session open <span class="acp-out-dim">· agent</span> <span class="mono">claude-code</span></div>
+                </div>
+              </div>
+
+              <div class="acp-bridge">
+                <span class="acp-bridge-line"><span class="acp-bridge-dot"></span></span>
+                <span class="acp-status mono is-live" id="acp-status"><i class="acp-status-dot"></i><span id="acp-status-label">connected</span></span>
+              </div>
+
+              <div class="acp-panel acp-panel-cloud">
+                <div class="acp-panel-head">
+                  <img class="acp-mark" src="assets/paca-logo.svg" width="13" height="13" alt="" aria-hidden="true">
+                  <span class="acp-panel-title mono">paca-core <span class="board-sep">·</span> PACA-118</span>
+                </div>
+                <div class="acp-msg" id="acp-msg">
+                  <span class="avatar avatar-ai">AI</span>
+                  <div class="chat-bubble" id="acp-bubble">Wired up — picking up <strong>PACA-118</strong> now.</div>
+                </div>
+              </div>
+            </div>
+              <figcaption><b>Your own coding agent.</b> A local bridge connects the CLI on your machine to a project.</figcaption>
+            </figure>
+            <figure class="fig fig-half">
+<div class="fdemo night cli-demo" id="cli-demo" aria-hidden="true">
+              <div class="cli-panel">
+                <div class="acp-panel-head">
+                  <img class="acp-mark" src="assets/paca-logo.svg" width="13" height="13" alt="" aria-hidden="true">
+                  <span class="acp-panel-title mono">new agent <span class="board-sep">·</span> provider_cli</span>
+                </div>
+                <div class="cli-form">
+                  <div class="cli-row">
+                    <span class="cli-label mono">cli</span>
+                    <div class="cli-tiles">
+                      <span class="cli-tile" data-cli="claude">Claude Code</span>
+                      <span class="cli-tile" data-cli="codex">Codex</span>
+                      <span class="cli-tile" data-cli="gemini">Gemini CLI</span>
+                      <span class="cli-tile" data-cli="cursor">Cursor CLI</span>
+                    </div>
+                  </div>
+                  <div class="cli-row">
+                    <span class="cli-label mono">environment</span>
+                    <span class="cli-env"><i class="env-status-dot"></i><span class="mono">dev-box</span><span class="cli-env-meta">static · login persists</span></span>
+                  </div>
+                </div>
+                <div class="acp-term cli-term">
+                  <div class="acp-cmd-line"><span class="acp-prompt mono">$</span><span class="mono acp-cmd" id="cli-cmd">claude /login</span><span class="acp-cursor" id="cli-cursor"></span></div>
+                  <div class="acp-out" id="cli-out-1"><span class="acp-ok">✓</span>logged in <span class="acp-out-dim">· once, for every conversation</span></div>
+                  <div class="acp-out" id="cli-out-2"><span class="acp-ok">✓</span>synced <span class="mono">3</span> MCP servers <span class="acp-out-dim">· paca, github, postgres</span></div>
+                </div>
+              </div>
+            </div>
+              <figcaption><b>CLI agents in environments.</b> Log in once; Paca drives that CLI in every conversation.</figcaption>
+            </figure>
+            <figure class="fig fig-half">
+<div class="fdemo night env-demo" id="env-demo" aria-hidden="true">
+              <div class="env-panel">
+                <div class="env-head">
+                  <span class="env-name"><i class="env-status-dot"></i><span class="mono">dev-box</span><span class="env-meta">running · 6d</span></span>
+                  <div class="env-tabs">
+                    <span class="env-tab is-active" data-tab="terminal" id="env-tab-terminal">Terminal</span>
+                    <span class="env-tab" data-tab="ssh" id="env-tab-ssh">SSH</span>
+                    <span class="env-tab" data-tab="ports" id="env-tab-ports">Ports</span>
+                  </div>
+                </div>
+                <div class="env-body">
+                  <div class="env-pane is-active" id="env-pane-terminal">
+                    <div class="acp-cmd-line"><span class="acp-prompt mono">$</span><span class="mono acp-cmd" id="env-cmd">npm run dev</span><span class="acp-cursor" id="env-cursor"></span></div>
+                    <div class="acp-out" id="env-out-1"><span class="acp-out-dim">›</span>ready on <span class="mono">http://localhost:3000</span></div>
+                    <div class="acp-out" id="env-out-2"><span class="acp-ok">✓</span>keeps running after the chat ends</div>
+                  </div>
+                  <div class="env-pane" id="env-pane-ssh">
+                    <div class="env-kv" id="env-ssh-key"><span class="env-k mono">key</span><span class="mono">mai@laptop</span><span class="env-kv-ok"><span class="acp-ok">✓</span>authorized</span></div>
+                    <div class="acp-cmd-line"><span class="acp-prompt mono">$</span><span class="mono acp-cmd" id="env-ssh-cmd">ssh dev-box</span><span class="acp-cursor" id="env-ssh-cursor"></span></div>
+                    <div class="acp-out" id="env-ssh-out"><span class="acp-ok">✓</span>connected <span class="acp-out-dim">· same files, same processes</span></div>
+                  </div>
+                  <div class="env-pane" id="env-pane-ports">
+                    <div class="env-port" id="env-port-1">
+                      <span class="env-port-no mono">3000</span>
+                      <span class="env-port-arrow">→</span>
+                      <span class="env-port-url mono">dev-box-3000.paca.example</span>
+                      <span class="env-port-badge">preview</span>
+                    </div>
+                    <div class="env-port" id="env-port-2">
+                      <span class="env-port-no mono">5432</span>
+                      <span class="env-port-arrow">→</span>
+                      <span class="env-port-url mono">dev-box-5432.paca.example</span>
+                      <span class="env-port-badge is-private">private</span>
+                    </div>
+                    <span class="env-port-add mono" id="env-port-add">+ forward a port</span>
                   </div>
                 </div>
               </div>
             </div>
-          </article>
-
-          <!-- Jev AI integration -->
-          <article class="wn-card wn-card-wide" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.17.0</span>
-              <h3>Jev AI makes the small calls for you</h3>
-              <p>Plug <a class="wn-link" href="https://docs.typesafe.ai" target="_blank" rel="noopener">Jev</a>,
-              an AI decision engine, into any project to handle the routing calls a team makes all day.
-              It's opt-in per project, bring your own key (TypeSafe or any Jev-compatible host such as OpenJev),
-              and it only acts when it's confident — never overwriting what a person set.</p>
-              <ul class="jev-list">
-                <li><b>Agent Auto-routing</b> — pick <span class="mono">Auto</span> and Jev hands your message to the best-fit agent.</li>
-                <li><b>Task Auto-fill</b> — blank priority, type, points, tags and epic, filled on create.</li>
-                <li><b>Task Auto-assign</b> — the best-matching member, or a reason why not.</li>
-                <li><b>Jev Condition</b> — branch automations on a choice, a score, or yes/no.</li>
-              </ul>
-            </div>
-            <div class="wn-visual jev-demo" id="jev-demo" aria-hidden="true">
+              <figcaption><b>Static environments.</b> Terminal, SSH and port forwards into a long-lived container.</figcaption>
+            </figure>
+            <figure class="fig">
+<div class="fdemo night jev-demo" id="jev-demo" aria-hidden="true">
               <div class="jev-panel">
                 <div class="acp-panel-head jev-head">
                   <span class="jev-spark">✦</span>
@@ -944,177 +1005,115 @@
                 </div>
               </div>
             </div>
-          </article>
-
-          <!-- Browser extension for page annotations -->
-          <article class="wn-card wn-card-wide" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.15.0</span>
-              <h3>Comment on the page. Get a task.</h3>
-              <p>The Paca browser extension lets you annotate any element of a running environment's
-              preview — right on the page — and turn a comment into a real task in one click. It rides
-              on your existing Paca session: no separate login, no copied tokens.</p>
+              <figcaption><b>Jev AI.</b> Optional routing, auto-fill, auto-assign and automation decisions.</figcaption>
+            </figure>
             </div>
-            <div class="wn-visual ext-demo" id="ext-demo" aria-hidden="true">
-              <div class="ext-browser">
-                <div class="ext-chrome">
-                  <span class="acp-dots"><i></i><i></i><i></i></span>
-                  <span class="ext-url mono">
-                    <svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                    dev-box-3000.paca.example<span class="ext-url-dim">/signup</span>
+            <dl class="flist">
+              <div><dt>Agents as teammates</dt><dd>Assign agents tasks, mention them in comments or chat with them. They update status and report progress on the board.</dd></div>
+              <div><dt>Built-in agents</dt><dd>Each conversation runs in its own sandbox container (powered by Goose) with your LLM API key, skills, MCP servers and system prompt.</dd></div>
+              <div><dt>Bring your own coding agent</dt><dd>Connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol (ACP) server through paca-acp-bridge, using your local logins and git credentials.</dd></div>
+              <div><dt>CLI agents</dt><dd>Run a logged-in Claude Code, Codex, Gemini CLI or Cursor CLI inside a static environment, with your MCP servers synced into it.</dd></div>
+              <div><dt>Project and global agents</dt><dd>Keep an agent inside one project, or manage shared agents for the whole workspace.</dd></div>
+              <div><dt>Conversations</dt><dd>Direct chats, task runs and automation runs in one place, with live progress, history and stop or continue controls.</dd></div>
+              <div><dt>PM and business analyst agent</dt><dd>It talks a request or bug through, reads the code and drafts tasks in a Refinement status for a human to approve.</dd></div>
+              <div><dt>Static environments</dt><dd>Named containers whose files and processes survive across chats, with an in-browser terminal, per-environment SSH keys and port forwards, on Docker or Kubernetes.</dd></div>
+              <div><dt>Jev AI (optional)</dt><dd>Bring your own key to route chats to the best agent, fill blank task fields, pick assignees and branch automations. It never overwrites what a person set.</dd></div>
+            </dl>
+            <p class="fgroup-more"><a class="wn-link" href="https://github.com/Paca-AI/paca/blob/master/docs/ai-agent/environment-management.md" target="_blank" rel="noopener">Read about environments</a></p>
+          </section>
+          <section class="fgroup" id="f-planning" aria-labelledby="f-planning-title">
+            <h3 id="f-planning-title">Planning and tracking</h3>
+            <p class="fgroup-intro">A Scrum backlog and board that you shape to fit how your team already works.</p>
+            <div class="figs">
+            <figure class="fig">
+<div class="fdemo night revert-demo" id="revert-demo" aria-hidden="true">
+              <div class="act-entry act-faded">
+                <div class="act-top">
+                  <span class="feed-ava hum">M</span>
+                  <span class="act-text">Mai moved <span class="mono">PACA-119</span> to Done</span>
+                  <span class="act-time mono">4m</span>
+                </div>
+              </div>
+              <div class="act-entry act-faded">
+                <div class="act-top">
+                  <span class="feed-ava ai">AI</span>
+                  <span class="act-text">Paca Agent created <span class="mono">PACA-132…134</span></span>
+                  <span class="act-time mono">2m</span>
+                </div>
+              </div>
+              <div class="act-entry act-main" id="act-main">
+                <div class="act-top">
+                  <span class="feed-ava ai">AI</span>
+                  <span class="act-text">Paca Agent updated <span class="mono">PACA-131</span></span>
+                  <span class="act-time mono">just now</span>
+                </div>
+                <div class="act-diff">
+                  <div class="diff-line diff-del" id="diff-del">
+                    <span class="d-sign" id="d-sign">−</span>
+                    <span class="d-field">due date</span>
+                    <span class="d-val">Jun 20</span>
+                  </div>
+                  <div class="diff-line diff-add" id="diff-add">
+                    <span class="d-sign">+</span>
+                    <span class="d-field">due date</span>
+                    <span class="d-val">Jun 27</span>
+                  </div>
+                </div>
+                <div class="act-foot">
+                  <span class="revert-btn" id="revert-btn">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span id="revert-label">Revert</span>
                   </span>
-                  <span class="ext-badge"><img src="assets/paca-logo.svg" width="11" height="11" alt="" aria-hidden="true">Paca</span>
-                </div>
-                <div class="ext-page">
-                  <div class="ext-mock">
-                    <div class="ext-mock-nav"><i class="ext-mock-logo"></i><i></i><i></i><i></i></div>
-                    <div class="ext-mock-hero">
-                      <span class="ext-mock-line"></span>
-                      <span class="ext-mock-line short"></span>
-                      <span class="ext-mock-btn" id="ext-target">Sign up now</span>
-                    </div>
-                  </div>
-
-                  <span class="ext-cursor" id="ext-cursor">
-                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 8.5-6.2 1.6L9.6 19z" fill="#f0f0f0" stroke="#0a0a0a" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                  </span>
-                  <span class="ext-pin mono" id="ext-pin"><span id="ext-pin-label">1</span></span>
-
-                  <div class="ext-popover" id="ext-popover">
-                    <div class="ext-pop-head">
-                      <span class="avatar avatar-h1">M</span>
-                      <span class="ext-pop-who">Mai</span>
-                      <span class="ext-pop-sel mono">button.cta</span>
-                    </div>
-                    <div class="ext-pop-text"><span id="ext-text">Say “Start free trial” — “Sign up” hides the trial.</span><span class="ext-caret" id="ext-caret"></span></div>
-                    <div class="ext-pop-foot">
-                      <span class="ext-pop-hint mono">⌘↵ to post</span>
-                      <span class="ext-pop-btn" id="ext-create">
-                        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                        <span id="ext-create-label">Create task</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  <div class="ext-toast" id="ext-toast">
-                    <span class="acp-ok">✓</span>
-                    <span class="badge badge-story">Story</span>
-                    <span class="mono">PACA-141</span>
-                    <span class="ext-toast-title">Rename signup CTA</span>
-                  </div>
-
-                  <div class="ext-toolbar">
-                    <img src="assets/paca-logo.svg" width="12" height="12" alt="" aria-hidden="true">
-                    <span class="ext-tb-item is-active">
-                      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
-                      Comment
-                    </span>
-                    <span class="ext-tb-item"><span id="ext-open-count">3</span> open</span>
-                    <span class="ext-tb-dot"><i></i>dev-box</span>
-                  </div>
+                  <span class="revert-note mono">works for human edits, too</span>
                 </div>
               </div>
+              <div class="revert-toast mono" id="revert-toast">↺ Change reverted — still logged in activity</div>
             </div>
-          </article>
-
-          <!-- provider_cli agent type -->
-          <article class="wn-card" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.15.0</span>
-              <h3>Bring the CLI you're already logged into</h3>
-              <p>The new <span class="mono">provider_cli</span> agent type runs Claude Code, Codex, Gemini CLI, or
-              Cursor CLI inside one of its own static environments. Log in once from the environment's terminal;
-              Paca drives that CLI for every conversation afterward, syncing your MCP servers into its config.</p>
+              <figcaption><b>Diff and revert.</b> Every change shows a before and after, and one click rolls it back.</figcaption>
+            </figure>
             </div>
-            <div class="wn-visual cli-demo" id="cli-demo" aria-hidden="true">
-              <div class="cli-panel">
-                <div class="acp-panel-head">
-                  <img class="acp-mark" src="assets/paca-logo.svg" width="13" height="13" alt="" aria-hidden="true">
-                  <span class="acp-panel-title mono">new agent <span class="board-sep">·</span> provider_cli</span>
-                </div>
-                <div class="cli-form">
-                  <div class="cli-row">
-                    <span class="cli-label mono">cli</span>
-                    <div class="cli-tiles">
-                      <span class="cli-tile" data-cli="claude">Claude Code</span>
-                      <span class="cli-tile" data-cli="codex">Codex</span>
-                      <span class="cli-tile" data-cli="gemini">Gemini CLI</span>
-                      <span class="cli-tile" data-cli="cursor">Cursor CLI</span>
-                    </div>
-                  </div>
-                  <div class="cli-row">
-                    <span class="cli-label mono">environment</span>
-                    <span class="cli-env"><i class="env-status-dot"></i><span class="mono">dev-box</span><span class="cli-env-meta">static · login persists</span></span>
-                  </div>
-                </div>
-                <div class="acp-term cli-term">
-                  <div class="acp-cmd-line"><span class="acp-prompt mono">$</span><span class="mono acp-cmd" id="cli-cmd">claude /login</span><span class="acp-cursor" id="cli-cursor"></span></div>
-                  <div class="acp-out" id="cli-out-1"><span class="acp-ok">✓</span>logged in <span class="acp-out-dim">· once, for every conversation</span></div>
-                  <div class="acp-out" id="cli-out-2"><span class="acp-ok">✓</span>synced <span class="mono">3</span> MCP servers <span class="acp-out-dim">· paca, github, postgres</span></div>
-                </div>
-              </div>
+            <dl class="flist">
+              <div><dt>Projects, backlog and sprints</dt><dd>Many projects per workspace, each with a product backlog and sprints you create, start and complete.</dd></div>
+              <div><dt>Board, table and Gantt views</dt><dd>A shared Scrumban board with drag and drop, a table, and a Gantt roadmap with dependency arrows, zoom and drag to reschedule.</dd></div>
+              <div><dt>Calendar and note views</dt><dd>Month, week and day calendars with a panel of undated tasks, plus a view that holds a single document.</dd></div>
+              <div><dt>View settings</dt><dd>Column grouping, swimlanes, sorting, manual ordering, field visibility, slicing and field aggregation, saved per view.</dd></div>
+              <div><dt>Tasks</dt><dd>Custom task types, statuses and fields, epics, subtasks, comments, mentions and attachments.</dd></div>
+              <div><dt>Linked tasks</dt><dd>Mark tasks as blocking, blocked, related or duplicate, and see scheduling conflicts on the roadmap.</dd></div>
+              <div><dt>Activity history</dt><dd>Before and after diffs for task and document changes, with one-click revert.</dd></div>
+              <div><dt>Search and shortcuts</dt><dd>Workspace-wide search and keyboard shortcuts with a built-in cheat sheet.</dd></div>
+              <div><dt>Real-time updates</dt><dd>People and agents see changes as they happen.</dd></div>
+            </dl>
+          </section>
+          <section class="fgroup" id="f-docs" aria-labelledby="f-docs-title">
+            <h3 id="f-docs-title">Documents and files</h3>
+            <p class="fgroup-intro">Specs, designs and uploads live next to the work, where agents can read them.</p>
+            <div class="figs">
+            <figure class="fig">
+<div class="fdemo night code-visual mono" aria-hidden="true">
+<pre><code><span class="c-kw">Feature:</span> Sprint rollover
+  <span class="c-kw">Scenario:</span> Unfinished task
+    <span class="c-kw">Given</span> a task in "Doing"
+    <span class="c-kw">When</span> the sprint ends
+    <span class="c-kw">Then</span> it moves to backlog</code></pre>
             </div>
-          </article>
-
-          <!-- Static environments -->
-          <article class="wn-card" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.14.0</span>
-              <h3>Static environments</h3>
-              <p>A named, long-lived container that outlives any single conversation — files and background
-              processes survive across chats. Reach it through an in-browser terminal, real SSH with
-              per-environment keys, or a port forward to preview a live dev server.</p>
+              <figcaption><b>BDD scenarios.</b> Acceptance criteria written by product owners, analysts and agents together.</figcaption>
+            </figure>
             </div>
-            <div class="wn-visual env-demo" id="env-demo" aria-hidden="true">
-              <div class="env-panel">
-                <div class="env-head">
-                  <span class="env-name"><i class="env-status-dot"></i><span class="mono">dev-box</span><span class="env-meta">running · 6d</span></span>
-                  <div class="env-tabs">
-                    <span class="env-tab is-active" data-tab="terminal" id="env-tab-terminal">Terminal</span>
-                    <span class="env-tab" data-tab="ssh" id="env-tab-ssh">SSH</span>
-                    <span class="env-tab" data-tab="ports" id="env-tab-ports">Ports</span>
-                  </div>
-                </div>
-                <div class="env-body">
-                  <div class="env-pane is-active" id="env-pane-terminal">
-                    <div class="acp-cmd-line"><span class="acp-prompt mono">$</span><span class="mono acp-cmd" id="env-cmd">npm run dev</span><span class="acp-cursor" id="env-cursor"></span></div>
-                    <div class="acp-out" id="env-out-1"><span class="acp-out-dim">›</span>ready on <span class="mono">http://localhost:3000</span></div>
-                    <div class="acp-out" id="env-out-2"><span class="acp-ok">✓</span>keeps running after the chat ends</div>
-                  </div>
-                  <div class="env-pane" id="env-pane-ssh">
-                    <div class="env-kv" id="env-ssh-key"><span class="env-k mono">key</span><span class="mono">mai@laptop</span><span class="env-kv-ok"><span class="acp-ok">✓</span>authorized</span></div>
-                    <div class="acp-cmd-line"><span class="acp-prompt mono">$</span><span class="mono acp-cmd" id="env-ssh-cmd">ssh dev-box</span><span class="acp-cursor" id="env-ssh-cursor"></span></div>
-                    <div class="acp-out" id="env-ssh-out"><span class="acp-ok">✓</span>connected <span class="acp-out-dim">· same files, same processes</span></div>
-                  </div>
-                  <div class="env-pane" id="env-pane-ports">
-                    <div class="env-port" id="env-port-1">
-                      <span class="env-port-no mono">3000</span>
-                      <span class="env-port-arrow">→</span>
-                      <span class="env-port-url mono">dev-box-3000.paca.example</span>
-                      <span class="env-port-badge">preview</span>
-                    </div>
-                    <div class="env-port" id="env-port-2">
-                      <span class="env-port-no mono">5432</span>
-                      <span class="env-port-arrow">→</span>
-                      <span class="env-port-url mono">dev-box-5432.paca.example</span>
-                      <span class="env-port-badge is-private">private</span>
-                    </div>
-                    <span class="env-port-add mono" id="env-port-add">+ forward a port</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Event-driven automation engine -->
-          <article class="wn-card wn-card-wide" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.11.0</span>
-              <h3>Event-driven automation engine</h3>
-              <p>A visual, n8n-style graph builder — compose Trigger → Condition → Action flows with
-              branching logic, nine built-in trigger types, and a step-by-step run history for every run.</p>
-            </div>
-            <div class="wn-visual automation-demo" id="automation-demo" aria-hidden="true">
+            <dl class="flist">
+              <div><dt>Collaborative documents</dt><dd>Several people and agents edit one document at once, with Mermaid diagrams and version snapshots.</dd></div>
+              <div><dt>System Design Documents</dt><dd>Living architecture docs that keep agents grounded in your project.</dd></div>
+              <div><dt>File drive</dt><dd>Documents and uploads in one folder tree, with drag and drop, rename, move, folder sizes and fast concurrent uploads.</dd></div>
+              <div><dt>Previews and recovery</dt><dd>Preview PDF, Office, image, text and media files in the browser. Find recent and starred files, or restore from trash.</dd></div>
+              <div><dt>BDD scenarios</dt><dd>Given, When, Then acceptance criteria on any task, through the BDD plugin.</dd></div>
+              <div><dt>Docs as local files</dt><dd>Pull docs as Markdown, edit them in any editor and push them back with conflict detection.</dd></div>
+            </dl>
+          </section>
+          <section class="fgroup" id="f-automation" aria-labelledby="f-automation-title">
+            <h3 id="f-automation-title">Event-driven automation</h3>
+            <p class="fgroup-intro">Draw what should happen when work changes, then watch each run step by step.</p>
+            <div class="figs">
+            <figure class="fig">
+<div class="fdemo night automation-demo" id="automation-demo" aria-hidden="true">
               <div class="auto-bar">
                 <span class="auto-bar-title"><span class="mono">flow</span><span class="board-sep">·</span>Due-date escalation</span>
                 <span class="auto-bar-status mono" id="auto-bar-status"><i></i>RUNNING</span>
@@ -1177,17 +1176,165 @@
               </div>
               </div>
             </div>
-          </article>
-
-          <!-- Workspace branding -->
-          <article class="wn-card" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.12.0</span>
-              <h3>Workspace branding</h3>
-              <p>Upload a logo and favicon and pick an accent color — Paca applies matching light-
-              and dark-mode variants across buttons, the sidebar, and the login screen automatically.</p>
+              <figcaption><b>Visual builder.</b> Connect triggers, conditions and actions on a canvas.</figcaption>
+            </figure>
             </div>
-            <div class="wn-visual branding-demo" id="branding-demo" aria-hidden="true">
+            <dl class="flist">
+              <div><dt>Flows</dt><dd>Trigger, Condition and Action graphs with multi-branch switches and an Else path.</dd></div>
+              <div><dt>Triggers</dt><dd>Task events, status changes, due-date offsets, UTC cron schedules, dependency gates and inbound webhooks with a secret token.</dd></div>
+              <div><dt>Actions</dt><dd>Update tasks, fan out to parents, children or blockers, send an AI agent with a custom prompt, or call an external API.</dd></div>
+              <div><dt>Run history</dt><dd>A trace of every step in every run.</dd></div>
+              <div><dt>Dependency map</dt><dd>See how automations connect tasks across a project.</dd></div>
+              <div><dt>Plugin nodes</dt><dd>Plugins can add their own triggers, conditions and actions.</dd></div>
+            </dl>
+            <p class="fgroup-more"><a class="wn-link" href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/automation-workflows.md" target="_blank" rel="noopener">Read about automation</a></p>
+          </section>
+          <section class="fgroup" id="f-developers" aria-labelledby="f-developers-title">
+            <h3 id="f-developers-title">MCP, skills and Git</h3>
+            <p class="fgroup-intro">Work with Paca from your editor, your terminal and your pull requests.</p>
+            <div class="figs">
+            <figure class="fig">
+<div class="fdemo night code-visual mono" aria-hidden="true">
+<pre><code><span class="c-pun">{</span>
+  <span class="c-key">"mcpServers"</span><span class="c-pun">:</span> <span class="c-pun">{</span>
+    <span class="c-key">"paca"</span><span class="c-pun">:</span> <span class="c-pun">{</span>
+      <span class="c-key">"command"</span><span class="c-pun">:</span> <span class="c-str">"npx"</span><span class="c-pun">,</span>
+      <span class="c-key">"args"</span><span class="c-pun">:</span> <span class="c-pun">[</span><span class="c-str">"-y"</span><span class="c-pun">,</span> <span class="c-str">"@paca-ai/paca-mcp"</span><span class="c-pun">]</span>
+    <span class="c-pun">}</span>
+  <span class="c-pun">}</span>
+<span class="c-pun">}</span></code></pre>
+            </div>
+              <figcaption><b>MCP server.</b> Add this to any MCP client, with your Paca API key and URL in its environment.</figcaption>
+            </figure>
+            <figure class="fig">
+              <ul class="fdemo night skill-list">
+                <li><code>/paca</code> <span>anything, in plain English</span></li>
+                <li><code>/paca-analyst</code> <span>draft tasks from an idea or bug</span></li>
+                <li><code>/paca-epic</code> <span>requirements to epic and stories</span></li>
+                <li><code>/paca-clarify</code> <span>resolve a vague spec</span></li>
+                <li><code>/paca-breakdown</code> <span>split a task into sub-tasks</span></li>
+                <li><code>/paca-sprint</code> <span>plan a sprint</span></li>
+                <li><code>/paca-estimate</code> <span>estimate story points</span></li>
+                <li><code>/paca-prioritize</code> <span>rank the backlog</span></li>
+                <li><code>/paca-do</code> <span>carry out a task</span></li>
+                <li><code>/paca-test</code> <span>verify a task</span></li>
+                <li><code>/paca-doc</code> <span>write documentation</span></li>
+                <li><code>/paca-review</code> <span>review a pull request</span></li>
+                <li><code>/paca-triage</code> <span>sort new tasks</span></li>
+                <li><code>/paca-retro</code> <span>run a retrospective</span></li>
+                <li><code>/paca-feedback</code> <span>page comments to tasks</span></li>
+                <li><code>/paca-board</code> <span>set up statuses and views</span></li>
+                <li><code>/paca-team</code> <span>manage project access</span></li>
+                <li><code>/paca-automation</code> <span>build automations</span></li>
+                <li><code>/paca-setup</code> <span>connect the MCP server</span></li>
+              </ul>
+              <figcaption><b>Agent Skills.</b> Slash commands for Claude Code, Gemini CLI, Cursor and AGENTS.md tools.</figcaption>
+            </figure>
+            <figure class="fig">
+<div class="fdemo night ext-demo" id="ext-demo" aria-hidden="true">
+              <div class="ext-browser">
+                <div class="ext-chrome">
+                  <span class="acp-dots"><i></i><i></i><i></i></span>
+                  <span class="ext-url mono">
+                    <svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    dev-box-3000.paca.example<span class="ext-url-dim">/signup</span>
+                  </span>
+                  <span class="ext-badge"><img src="assets/paca-logo.svg" width="11" height="11" alt="" aria-hidden="true">Paca</span>
+                </div>
+                <div class="ext-page">
+                  <div class="ext-mock">
+                    <div class="ext-mock-nav"><i class="ext-mock-logo"></i><i></i><i></i><i></i></div>
+                    <div class="ext-mock-hero">
+                      <span class="ext-mock-line"></span>
+                      <span class="ext-mock-line short"></span>
+                      <span class="ext-mock-btn" id="ext-target">Sign up now</span>
+                    </div>
+                  </div>
+
+                  <span class="ext-cursor" id="ext-cursor">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 8.5-6.2 1.6L9.6 19z" fill="#f0f0f0" stroke="#0a0a0a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="ext-pin mono" id="ext-pin"><span id="ext-pin-label">1</span></span>
+
+                  <div class="ext-popover" id="ext-popover">
+                    <div class="ext-pop-head">
+                      <span class="avatar avatar-h1">M</span>
+                      <span class="ext-pop-who">Mai</span>
+                      <span class="ext-pop-sel mono">button.cta</span>
+                    </div>
+                    <div class="ext-pop-text"><span id="ext-text">Say “Start free trial” — “Sign up” hides the trial.</span><span class="ext-caret" id="ext-caret"></span></div>
+                    <div class="ext-pop-foot">
+                      <span class="ext-pop-hint mono">⌘↵ to post</span>
+                      <span class="ext-pop-btn" id="ext-create">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                        <span id="ext-create-label">Create task</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="ext-toast" id="ext-toast">
+                    <span class="acp-ok">✓</span>
+                    <span class="badge badge-story">Story</span>
+                    <span class="mono">PACA-141</span>
+                    <span class="ext-toast-title">Rename signup CTA</span>
+                  </div>
+
+                  <div class="ext-toolbar">
+                    <img src="assets/paca-logo.svg" width="12" height="12" alt="" aria-hidden="true">
+                    <span class="ext-tb-item is-active">
+                      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+                      Comment
+                    </span>
+                    <span class="ext-tb-item"><span id="ext-open-count">3</span> open</span>
+                    <span class="ext-tb-dot"><i></i>dev-box</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+              <figcaption><b>Browser extension.</b> Comment on an element of a preview page and turn the comment into a task.</figcaption>
+            </figure>
+            </div>
+            <dl class="flist">
+              <div><dt>MCP server</dt><dd>The @paca-ai/paca-mcp npm package gives any MCP client your projects, tasks, sprints, documents, members, views and automations.</dd></div>
+              <div><dt>Agent Skills</dt><dd>Installed from your own Paca instance, so they always match its version. Plugins can contribute more.</dd></div>
+              <div><dt>Git connections</dt><dd>Connect a GitHub App, bot user or access token for a workspace or one project, then link repositories. GitHub and GitLab arrive as provider plugins.</dd></div>
+              <div><dt>Agents on pull requests</dt><dd>Mention an agent on a pull request or issue and it replies, pushes commits, reviews and fixes CI under a bot identity with least-privilege credentials.</dd></div>
+              <div><dt>Task references</dt><dd>Branches and pull requests show up on the tasks they mention.</dd></div>
+              <div><dt>Browser extension</dt><dd>Annotate a running environment preview using your existing Paca session, with console errors and failed requests captured.</dd></div>
+            </dl>
+            <p class="fgroup-more"><a class="wn-link" href="https://github.com/Paca-AI/paca/blob/master/docs/guides/mcp-server-setup.md" target="_blank" rel="noopener">Set up the MCP server</a></p>
+          </section>
+          <section class="fgroup" id="f-security" aria-labelledby="f-security-title">
+            <h3 id="f-security-title">Security and administration</h3>
+            <p class="fgroup-intro">Decide exactly who, human or agent, can do what.</p>
+            <div class="figs">
+            <figure class="fig">
+<div class="fdemo night role-demo" aria-hidden="true">
+              <div class="role-panel">
+                <div class="role-head">
+                  <span class="mono role-name">Sprint 5 contributor</span>
+                  <span class="role-tabs mono"><span>Simple</span><span class="is-active">Advanced</span></span>
+                </div>
+                <div class="role-body">
+                  <div class="role-stmt">
+                    <span class="role-effect role-allow mono">Allow</span>
+                    <span class="mono role-actions">tasks:read · tasks:write</span>
+                    <span class="mono role-res">project/web-app/*</span>
+                    <span class="mono role-cond">task.sprint_id = Sprint 5</span>
+                  </div>
+                  <div class="role-stmt">
+                    <span class="role-effect role-deny mono">Deny</span>
+                    <span class="mono role-actions">environments:connect</span>
+                    <span class="mono role-res">project/*/environment/*</span>
+                    <span class="mono role-cond">environment.type = kubernetes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+              <figcaption><b>Roles down to one resource.</b> Allow or deny actions on a project, sprint, task, doc or environment.</figcaption>
+            </figure>
+            <figure class="fig">
+<div class="fdemo night branding-demo" id="branding-demo" aria-hidden="true">
               <div class="brand-row">
                 <span class="brand-label mono">Accent color</span>
                 <div class="brand-swatches">
@@ -1209,266 +1356,50 @@
                 </div>
               </div>
             </div>
-          </article>
-
-          <!-- ACP agent support -->
-          <article class="wn-card" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.10.0</span>
-              <h3>ACP agent support</h3>
-              <p>Connect Claude Code, Codex, Gemini CLI, or any Agent Client Protocol server as a
-              Paca AI agent. A local bridge streams the conversation back over an authenticated
-              WebSocket — nothing is cloned into a cloud sandbox.</p>
+              <figcaption><b>Workspace branding.</b> Your logo, favicon and accent color across the app and login screen.</figcaption>
+            </figure>
             </div>
-            <div class="wn-visual acp-demo" id="acp-demo" aria-hidden="true">
-              <div class="acp-panel">
-                <div class="acp-panel-head">
-                  <span class="acp-dots"><i></i><i></i><i></i></span>
-                  <span class="acp-panel-title mono">your machine <span class="board-sep">·</span> claude code</span>
-                </div>
-                <div class="acp-term">
-                  <div class="acp-cmd-line">
-                    <span class="acp-prompt mono">$</span>
-                    <span class="mono acp-cmd" id="acp-cmd">paca-acp-bridge start</span><span class="acp-cursor" id="acp-cursor"></span>
-                  </div>
-                  <div class="acp-out" id="acp-out-1"><span class="acp-ok">✓</span>authenticated <span class="acp-out-dim">· workspace</span> <span class="mono">paca-core</span></div>
-                  <div class="acp-out" id="acp-out-2"><span class="acp-ok">✓</span>session open <span class="acp-out-dim">· agent</span> <span class="mono">claude-code</span></div>
-                </div>
-              </div>
-
-              <div class="acp-bridge">
-                <span class="acp-bridge-line"><span class="acp-bridge-dot"></span></span>
-                <span class="acp-status mono is-live" id="acp-status"><i class="acp-status-dot"></i><span id="acp-status-label">connected</span></span>
-              </div>
-
-              <div class="acp-panel acp-panel-cloud">
-                <div class="acp-panel-head">
-                  <img class="acp-mark" src="assets/paca-logo.svg" width="13" height="13" alt="" aria-hidden="true">
-                  <span class="acp-panel-title mono">paca-core <span class="board-sep">·</span> PACA-118</span>
-                </div>
-                <div class="acp-msg" id="acp-msg">
-                  <span class="avatar avatar-ai">AI</span>
-                  <div class="chat-bubble" id="acp-bubble">Wired up — picking up <strong>PACA-118</strong> now.</div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- In-app AI chat -->
-          <article class="wn-card" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.4.0</span>
-              <h3>In-app AI chat</h3>
-              <p>Chat with AI agents at the project level — plan work, then create or update epics,
-              stories, tasks, and docs in plain English. No tab-switching, no copy-paste.</p>
-            </div>
-            <div class="wn-visual chat-demo" id="chat-demo" aria-hidden="true">
-              <div class="chat-bar">
-                <span class="chat-title"><span class="mono">paca-core</span><span class="chat-label"><span class="board-sep">·</span>Project chat</span></span>
-                <span class="chat-online"><i></i>AGENT ONLINE</span>
-              </div>
-              <div class="chat-body">
-                <div class="chat-msg user" data-chat="q">
-                  <span class="avatar avatar-h1">M</span>
-                  <div class="chat-bubble">Plan next sprint around the OAuth epic — two weeks, include QA.</div>
-                </div>
-                <div class="chat-msg chat-typing" data-chat="typing">
-                  <span class="avatar avatar-ai">AI</span>
-                  <div class="chat-bubble"><span class="feed-dots"><i></i><i></i><i></i></span></div>
-                </div>
-                <div class="chat-msg" data-chat="a">
-                  <span class="avatar avatar-ai">AI</span>
-                  <div class="chat-bubble">
-                    Drafted <strong>Sprint 13</strong> — three items added to the backlog:
-                    <div class="chat-made">
-                      <span class="made-chip"><span class="mc-plus">+</span><span class="badge badge-story">Story</span><span class="mono">PACA-132</span><span class="mc-title">OAuth refresh tokens</span></span>
-                      <span class="made-chip"><span class="mc-plus">+</span><span class="badge badge-spec">Spec</span><span class="mono">PACA-133</span><span class="mc-title">PKCE edge cases</span></span>
-                      <span class="made-chip"><span class="mc-plus">+</span><span class="badge badge-chore">Chore</span><span class="mono">PACA-134</span><span class="mc-title">QA regression pass</span></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="chat-input">
-                <span>Message your project…</span>
-                <span class="chat-send"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Diff & revert -->
-          <article class="wn-card" data-reveal>
-            <div class="wn-head">
-              <span class="wn-version mono">v0.4.0</span>
-              <h3>Diff &amp; revert any change</h3>
-              <p>Agents move fast — Paca keeps receipts. Every change lands in the activity feed
-              with a before/after diff, and one click rolls it back. Full speed, zero fear.</p>
-            </div>
-            <div class="wn-visual revert-demo" id="revert-demo" aria-hidden="true">
-              <div class="act-entry act-faded">
-                <div class="act-top">
-                  <span class="feed-ava hum">M</span>
-                  <span class="act-text">Mai moved <span class="mono">PACA-119</span> to Done</span>
-                  <span class="act-time mono">4m</span>
-                </div>
-              </div>
-              <div class="act-entry act-faded">
-                <div class="act-top">
-                  <span class="feed-ava ai">AI</span>
-                  <span class="act-text">Paca Agent created <span class="mono">PACA-132…134</span></span>
-                  <span class="act-time mono">2m</span>
-                </div>
-              </div>
-              <div class="act-entry act-main" id="act-main">
-                <div class="act-top">
-                  <span class="feed-ava ai">AI</span>
-                  <span class="act-text">Paca Agent updated <span class="mono">PACA-131</span></span>
-                  <span class="act-time mono">just now</span>
-                </div>
-                <div class="act-diff">
-                  <div class="diff-line diff-del" id="diff-del">
-                    <span class="d-sign" id="d-sign">−</span>
-                    <span class="d-field">due date</span>
-                    <span class="d-val">Jun 20</span>
-                  </div>
-                  <div class="diff-line diff-add" id="diff-add">
-                    <span class="d-sign">+</span>
-                    <span class="d-field">due date</span>
-                    <span class="d-val">Jun 27</span>
-                  </div>
-                </div>
-                <div class="act-foot">
-                  <span class="revert-btn" id="revert-btn">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                    <span id="revert-label">Revert</span>
-                  </span>
-                  <span class="revert-note mono">works for human edits, too</span>
-                </div>
-              </div>
-              <div class="revert-toast mono" id="revert-toast">↺ Change reverted — still logged in activity</div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================== FEATURES BENTO ====================== -->
-    <section class="features section" id="features">
-      <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-kicker mono">Features</span>
-          <h2 class="sec-title">A lightweight core. <span class="dim">Everything else is a plugin.</span></h2>
-          <p class="sec-sub">Workflows, statuses, fields, board layouts, and agent behavior are all configuration.
-          Extend or replace any part of Paca — safely.</p>
-        </div>
-
-        <div class="bento">
-          <!-- Unified board -->
-          <article class="bcard span-2" data-reveal>
-            <div class="bcard-head">
-              <h3>Unified Scrumban board</h3>
-              <p>Humans and AI agents share one real-time board — assignments, status, and progress in a single view.</p>
-            </div>
-            <div class="bcard-visual mini-board" aria-hidden="true">
-              <div class="mini-col">
-                <span class="mini-head">To Do</span>
-                <span class="mini-card"><i class="mini-chip c-story"></i><i class="mini-ava">M</i></span>
-                <span class="mini-card"><i class="mini-chip c-spec"></i><i class="mini-ava mini-ava-ai">AI</i></span>
-              </div>
-              <div class="mini-col">
-                <span class="mini-head">Doing</span>
-                <span class="mini-card glow"><i class="mini-chip c-story"></i><i class="mini-ava mini-ava-ai">AI</i></span>
-                <span class="mini-card"><i class="mini-chip c-bug"></i><i class="mini-ava">T</i></span>
-              </div>
-              <div class="mini-col">
-                <span class="mini-head">Done</span>
-                <span class="mini-card done"><i class="mini-chip c-done"></i><i class="mini-ava">M</i></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Realtime -->
-          <article class="bcard" data-reveal>
-            <div class="bcard-head">
-              <h3>Real-time everything</h3>
-              <p>Socket.IO fan-out. Everyone — and every agent — sees changes the moment they happen.</p>
-            </div>
-            <div class="bcard-visual pulse-visual" aria-hidden="true">
-              <span class="pulse-line"><span class="pulse-dot"></span></span>
-              <span class="pulse-label mono">socket.io · 12ms</span>
-            </div>
-          </article>
-
-          <!-- MCP -->
-          <article class="bcard span-2" data-reveal>
-            <div class="bcard-head">
-              <h3>MCP server built in</h3>
-              <p>Connect Claude or any MCP-compatible agent straight into Paca's data layer — projects, tasks, sprints, docs.</p>
-            </div>
-            <div class="bcard-visual code-visual mono" aria-hidden="true">
-<pre><code><span class="c-pun">{</span>
-  <span class="c-key">"mcpServers"</span><span class="c-pun">:</span> <span class="c-pun">{</span>
-    <span class="c-key">"paca"</span><span class="c-pun">:</span> <span class="c-pun">{</span>
-      <span class="c-key">"command"</span><span class="c-pun">:</span> <span class="c-str">"npx"</span><span class="c-pun">,</span>
-      <span class="c-key">"args"</span><span class="c-pun">:</span> <span class="c-pun">[</span><span class="c-str">"-y"</span><span class="c-pun">,</span> <span class="c-str">"@paca-ai/paca-mcp"</span><span class="c-pun">]</span>
-    <span class="c-pun">}</span>
-  <span class="c-pun">}</span>
-<span class="c-pun">}</span></code></pre>
-            </div>
-          </article>
-
-          <!-- Claude Code skills -->
-          <article class="bcard" data-reveal>
-            <div class="bcard-head">
-              <h3>Claude Code skills</h3>
-              <p>Manage your whole workspace in plain English without leaving the editor.</p>
-            </div>
-            <div class="bcard-visual slash-visual mono" aria-hidden="true">
-              <span class="slash">/paca-sprint</span>
-              <span class="slash">/paca-epic</span>
-              <span class="slash">/paca-do</span>
-              <span class="slash dim-slash">+ 8 more</span>
-            </div>
-          </article>
-
-          <!-- BDD -->
-          <article class="bcard" data-reveal>
-            <div class="bcard-head">
-              <h3>BDD co-authoring</h3>
-              <p>Gherkin scenarios written by POs, BAs, and agents — together.</p>
-            </div>
-            <div class="bcard-visual code-visual mono" aria-hidden="true">
-<pre><code><span class="c-kw">Feature:</span> Sprint rollover
-  <span class="c-kw">Scenario:</span> Unfinished task
-    <span class="c-kw">Given</span> a task in "Doing"
-    <span class="c-kw">When</span> the sprint ends
-    <span class="c-kw">Then</span> it moves to backlog</code></pre>
-            </div>
-          </article>
-
-          <!-- WASM plugins -->
-          <article class="bcard" data-reveal>
-            <div class="bcard-head">
-              <h3>WASM plugin sandbox</h3>
-              <p>Write plugins in Go, Rust — anything with a WASM target. Capability-based permissions; nothing more.</p>
-            </div>
-            <div class="bcard-visual chips-visual" aria-hidden="true">
-              <span class="cap-chip mono">sandboxed</span>
-              <span class="cap-chip mono">capability-scoped</span>
-              <span class="cap-chip mono">marketplace</span>
-            </div>
-          </article>
-
-          <!-- Self-hosted -->
-          <article class="bcard" data-reveal>
-            <div class="bcard-head">
-              <h3>Self-hosted &amp; private</h3>
-              <p>One Docker Compose command. Your data never leaves your infrastructure.</p>
-            </div>
-            <div class="bcard-visual chips-visual" aria-hidden="true">
-              <span class="cap-chip mono">docker compose up</span>
-              <span class="cap-chip cap-lime mono">you own everything</span>
-            </div>
-          </article>
+            <dl class="flist">
+              <div><dt>Roles and policies</dt><dd>IAM-style Allow and Deny statements with conditions. Nothing is allowed by default and an explicit Deny wins.</dd></div>
+              <div><dt>Policy editors</dt><dd>A simple permission list or a JSON editor with autocomplete and validation.</dd></div>
+              <div><dt>Single sign-on</dt><dd>OpenID Connect with Google, Microsoft Entra ID, Okta, Keycloak and others, plus an SSO-only mode limited by group or role.</dd></div>
+              <div><dt>Account protection</dt><dd>Multi-factor authentication, account lockout, login throttling and IP allow-lists.</dd></div>
+              <div><dt>Signed-in devices</dt><dd>See every device on your account and revoke any of them.</dd></div>
+              <div><dt>API access</dt><dd>Personal API keys, and service accounts for CI and integrations.</dd></div>
+              <div><dt>Administration</dt><dd>User management, workspace branding and project export to CSV and Markdown.</dd></div>
+              <div><dt>Notifications</dt><dd>In-app and web push notifications.</dd></div>
+              <div><dt>Languages</dt><dd>English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Vietnamese and Simplified Chinese.</dd></div>
+            </dl>
+            <p class="fgroup-more"><a class="wn-link" href="https://github.com/Paca-AI/paca/blob/master/docs/guides/roles-and-policies.md" target="_blank" rel="noopener">Read the roles guide</a></p>
+          </section>
+          <section class="fgroup" id="f-plugins" aria-labelledby="f-plugins-title">
+            <h3 id="f-plugins-title">Plugins</h3>
+            <p class="fgroup-intro">A small core, extended by what your team installs from the in-app marketplace.</p>
+            <dl class="flist">
+              <div><dt>Plugin system</dt><dd>WebAssembly backend plugins and frontend modules in a capability-scoped sandbox. Add views, routes, automation nodes, MCP tools and skills.</dd></div>
+              <div><dt>GitHub</dt><dd>GitHub App or token connections, repository access and webhooks for Git integration.</dd></div>
+              <div><dt>GitLab</dt><dd>Access-token identities, project access and webhooks for Git integration.</dd></div>
+              <div><dt>BDD</dt><dd>Given, When, Then acceptance criteria on tasks.</dd></div>
+              <div><dt>Checklist</dt><dd>Named checklists with checkable items on tasks.</dd></div>
+              <div><dt>Dashboard</dt><dd>Panel-based dashboards with charts, tables and text.</dd></div>
+              <div><dt>Time Logging</dt><dd>Log time on tasks and see totals per member.</dd></div>
+              <div><dt>Webhook</dt><dd>Send HTTP webhooks when task activity happens.</dd></div>
+              <div><dt>SMTP email</dt><dd>Email invites, assignments and mentions through your own SMTP server.</dd></div>
+            </dl>
+            <p class="fgroup-more"><a class="wn-link" href="https://github.com/Paca-AI/paca/blob/master/docs/plugins/developer-guide.md" target="_blank" rel="noopener">Build a plugin</a></p>
+          </section>
+          <section class="fgroup" id="f-hosting" aria-labelledby="f-hosting-title">
+            <h3 id="f-hosting-title">Self-hosting</h3>
+            <p class="fgroup-intro">Paca runs on your servers, so your data stays with you.</p>
+            <dl class="flist">
+              <div><dt>Docker Compose</dt><dd>One install script on any Linux server, with a non-interactive mode for scripts and AI agents.</dd></div>
+              <div><dt>Kubernetes</dt><dd>A Helm chart, including a sandbox backend that runs agent conversations as Kubernetes jobs.</dd></div>
+              <div><dt>Your data</dt><dd>PostgreSQL and S3-compatible object storage that you control, with backup and restore tooling.</dd></div>
+              <div><dt>Hardware</dt><dd>Images for amd64 and ARM64.</dd></div>
+            </dl>
+            <p class="fgroup-more"><a class="wn-link" href="https://github.com/Paca-AI/paca/blob/master/deploy/README.md" target="_blank" rel="noopener">Read the deployment guide</a></p>
+          </section>
+          </div>
         </div>
       </div>
     </section>
@@ -1476,14 +1407,13 @@
     <!-- ====================== INSTALL ====================== -->
     <section class="install section" id="install">
       <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-kicker mono">Install</span>
-          <h2 class="sec-title">Up and running in one&nbsp;command.</h2>
+        <div class="sec-head">
+          <h2 class="sec-title">Up and running in one command.</h2>
           <p class="sec-sub">Runs on any Linux server with Docker. No repository clone required.</p>
         </div>
 
         <div class="install-grid">
-          <div class="term" data-reveal>
+          <div class="term night">
             <div class="term-bar">
               <div class="board-dots" aria-hidden="true"><span></span><span></span><span></span></div>
               <span class="term-title mono">bash</span>
@@ -1504,26 +1434,26 @@
           </div>
 
           <ol class="install-steps">
-            <li data-reveal>
+            <li>
               <span class="step-no mono">1</span>
               <div>
                 <h3>Run the installer</h3>
                 <p>The script walks you through configuration interactively and starts the full stack.</p>
               </div>
             </li>
-            <li data-reveal>
+            <li>
               <span class="step-no mono">2</span>
               <div>
                 <h3>Open your browser</h3>
                 <p>Visit your server's address and log in as <span class="mono inline-code">admin</span>. You're on the board.</p>
               </div>
             </li>
-            <li data-reveal>
+            <li>
               <span class="step-no mono">3</span>
               <div>
                 <h3>Invite your agents</h3>
                 <p>Connect Claude Code in one line — or any MCP client.</p>
-                <div class="mini-cmd mono">
+                <div class="mini-cmd night mono">
                   <code>claude mcp add paca -- npx -y @paca-ai/paca-mcp</code>
                   <button class="copy-btn copy-btn-bare" data-copy="claude mcp add paca -- npx -y @paca-ai/paca-mcp" aria-label="Copy MCP command">
                     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -1539,12 +1469,11 @@
     <!-- ====================== COMPARE ====================== -->
     <section class="compare section" id="compare">
       <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-kicker mono">Compare</span>
-          <h2 class="sec-title">Built different. <span class="dim">On purpose.</span></h2>
+        <div class="sec-head">
+          <h2 class="sec-title">Built different. On purpose.</h2>
         </div>
 
-        <div class="cmp-scroll" data-reveal>
+        <div class="cmp-scroll">
           <table class="cmp">
             <thead>
               <tr>
@@ -1602,44 +1531,97 @@
       </div>
     </section>
 
+    <!-- ====================== PROMISE ====================== -->
+    <section class="promise section" id="promise">
+      <div class="container split">
+        <div class="sec-head">
+          <h2 class="sec-title">Free forever. Owned by the community.</h2>
+          <p class="sec-sub">Paca is, and will stay, free and non-profit. It is built by its contributors for its users.</p>
+        </div>
+        <dl class="promise-list">
+          <div><dt>No paid tiers</dt><dd>There will never be a Pro, Team or Enterprise edition. Every feature, now and later, is free for everyone.</dd></div>
+          <div><dt>No bait and switch</dt><dd>Existing features will not move behind a paywall, and the license will not change under you.</dd></div>
+          <div><dt>Not a business</dt><dd>No company sells Paca. Sponsors help cover infrastructure costs, and direction stays with the community.</dd></div>
+          <div><dt>Shaped in the open</dt><dd>Decisions happen in public issues, discussions and pull requests, where anyone can weigh in.</dd></div>
+          <div><dt>Everyone can help</dt><dd>Code, docs, translations, plugins, bug reports and ideas all count. <a class="wn-link" href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Start contributing</a>.</dd></div>
+          <div><dt>You own your data</dt><dd>Paca is self-hosted. Your data stays on your servers, and the code is yours to read, fork and extend.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ====================== THANK YOU ====================== -->
+    <section class="thanks section" id="thanks">
+      <div class="container">
+        <div class="thanks-head">
+          <h2 class="sec-title">Thank you for building Paca.</h2>
+          <p class="sec-sub">To everyone who has written code, fixed docs, translated, reported a bug or shared an idea: Paca exists because of you.</p>
+          <p class="thanks-count" data-needs="contributors stars" hidden><span data-contributors></span> contributors have shaped it, and <span data-stars></span> people have starred it on GitHub.</p>
+        </div>
+        <div class="people-box">
+          <p class="people-status" id="people-status">Loading contributors…</p>
+          <ul class="people" id="people" aria-label="Contributors" hidden></ul>
+          <noscript><p class="people-status"><a class="wn-link" href="https://github.com/Paca-AI/paca/graphs/contributors">See every contributor on GitHub</a>.</p></noscript>
+        </div>
+        <div class="thanks-actions">
+          <a class="btn btn-dark btn-lg" href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Join the contributors</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">Star on GitHub</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ====================== FAQ ====================== -->
     <section class="faq section" id="faq">
-      <div class="container">
-        <div class="sec-head" data-reveal>
-          <span class="sec-kicker mono">FAQ</span>
-          <h2 class="sec-title">Questions, <span class="dim">answered.</span></h2>
+      <div class="container split">
+        <div class="sec-head">
+          <h2 class="sec-title">Questions, answered.</h2>
           <p class="sec-sub">AI assistant or human: a machine-readable summary lives at <a class="wn-link" href="/llms-full.txt">/llms-full.txt</a>.</p>
         </div>
         <div class="faq-list">
-          <details class="faq-item" data-reveal>
+          <details class="faq-item">
+            <summary>What features does Paca have?</summary>
+            <p>Backlog and sprint planning; board, table, Gantt, calendar and note views; custom task types, statuses and fields; AI agents that work as team members; an MCP server and Agent Skills; Git integration; real-time documents and a file drive; visual automation; role-based access control with SSO and multi-factor authentication; and a WebAssembly plugin marketplace. Every feature is free.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is Paca a Jira alternative?</summary>
+            <p>Yes. Paca is a free, open-source, self-hosted alternative to Jira, Trello, ClickUp and Monday, with backlog, sprints, boards, Gantt and calendar views, automation and role-based permissions, plus AI agents that work as members of the team.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can AI coding agents like Claude Code use Paca?</summary>
+            <p>Yes. Claude Code and other MCP clients connect through the @paca-ai/paca-mcp server. Claude Code, Codex, Gemini CLI or any Agent Client Protocol server can also join a project as a Paca agent, take assigned tasks and report progress on the board.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Paca support single sign-on?</summary>
+            <p>Yes. Paca supports OpenID Connect providers such as Google Workspace, Microsoft Entra ID, Okta and Keycloak, along with an SSO-only mode, multi-factor authentication and IP allow-lists.</p>
+          </details>
+          <details class="faq-item">
             <summary>Is Paca really free?</summary>
             <p>Yes, forever. Paca is a non-profit, community-owned project with no paid tiers, no paywalled features and no open-core bait-and-switch. Every feature is available to everyone at no cost.</p>
           </details>
-          <details class="faq-item" data-reveal>
+          <details class="faq-item">
             <summary>Who owns Paca?</summary>
             <p>The community. Paca is built by its contributors and for its users, and its direction is shaped in the open through issues, discussions and pull requests. No company sells Paca; sponsors only help cover infrastructure costs.</p>
           </details>
-          <details class="faq-item" data-reveal>
+          <details class="faq-item">
             <summary>How do I install Paca?</summary>
             <p>Run the one-line install script on any Linux server with Docker: curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash. A Kubernetes Helm chart is also available. AI agents installing Paca should use the script with PACA_YES=1 instead of hand-writing Docker Compose files.</p>
           </details>
-          <details class="faq-item" data-reveal>
+          <details class="faq-item">
             <summary>Is there a hosted cloud version?</summary>
             <p>No. Paca is self-hosted, so your data stays on your own infrastructure.</p>
           </details>
-          <details class="faq-item" data-reveal>
+          <details class="faq-item">
             <summary>Which AI agents work with Paca?</summary>
             <p>Any MCP-compatible agent through the @paca-ai/paca-mcp server, any Agent Client Protocol coding CLI (Claude Code, Codex, Gemini CLI or a custom server), and CLI agents running inside static environments. Agent Skills slash commands such as /paca-sprint and /paca-do install into Claude Code, Gemini CLI, Cursor and AGENTS.md-reading tools.</p>
           </details>
-          <details class="faq-item" data-reveal>
+          <details class="faq-item">
             <summary>Can I customize or extend Paca?</summary>
             <p>Yes. Workflows, statuses, fields and boards are configuration-driven, and plugins (WebAssembly on the backend, module bundles on the frontend) run in a capability-scoped sandbox. Install community plugins from the in-app Marketplace.</p>
           </details>
-          <details class="faq-item" data-reveal>
+          <details class="faq-item">
             <summary>What license is Paca under?</summary>
             <p>Apache-2.0, and the full source is on GitHub.</p>
           </details>
-          <details class="faq-item" data-reveal>
+          <details class="faq-item">
             <summary>How can I contribute?</summary>
             <p>Code, docs, translations, plugins, bug reports and ideas all count. Start with CONTRIBUTING.md in the GitHub repository.</p>
           </details>
@@ -1647,41 +1629,26 @@
       </div>
     </section>
 
-    <!-- ====================== STORY ====================== -->
-    <section class="story section">
-      <div class="container story-inner" data-reveal>
-        <img class="story-logo" src="assets/paca-logo.svg" alt="The Paca alpaca logo" width="76" height="76" />
-        <p class="story-kicker mono">ばか · THE "PACA" STORY</p>
-        <blockquote class="story-quote">
-          The name is a pun on the Japanese word <em>"Baka"</em> — silly.
-          Building a free, non-profit, community-owned rival to multi-billion-dollar tools might seem
-          a little silly too. <span class="lime">We think it's worth being foolish about.</span>
-        </blockquote>
-        <p class="story-sub">Human–AI collaboration in a real Scrum team should be accessible to every team,
-        everywhere — not locked behind a vendor's pricing model. 🦙</p>
-      </div>
-    </section>
-
-    <!-- ====================== FINAL CTA ====================== -->
+    <!-- ====================== CLOSING ====================== -->
     <section class="cta section">
       <div class="container">
-        <div class="cta-panel" data-reveal>
-          <h2 class="cta-title">Give your agents a seat at the&nbsp;table.</h2>
-          <p class="cta-sub mono">free forever · non-profit · community-owned · apache-2.0</p>
-          <div class="cta-actions">
-            <a class="btn btn-dark btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              View on GitHub
-            </a>
-            <a class="btn btn-outline-dark btn-lg" href="#install">Install in one command</a>
-          </div>
+        <div class="cta-panel">
+        <h2 class="cta-title">Give your agents a seat at the table.</h2>
+        <div class="cta-actions">
+          <a class="btn btn-dark btn-lg" href="#install">Install Paca</a>
+          <a class="btn btn-outline-dark btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        </div>
+        <div class="story">
+          <img src="assets/paca-logo.svg" alt="The Paca alpaca logo" width="72" height="72" />
+          <p>The name is a pun on the Japanese word <em>baka</em>, meaning silly. Building a free rival to multi-billion-dollar tools might seem a little silly too. We think it is worth being foolish about.</p>
         </div>
       </div>
     </section>
   </main>
 
   <!-- ====================== FOOTER ====================== -->
-  <footer class="footer">
+  <footer class="footer night">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -1689,32 +1656,32 @@
             <img src="assets/paca-logo.svg" alt="" width="28" height="28" />
             <span class="brand-name">Paca</span>
           </a>
-          <p>AI-native. Free. Lightweight. Open-source.<br />A non-profit, community-owned project — free forever.</p>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
         </div>
         <nav class="footer-col" aria-label="Project">
-          <h4 class="mono">Project</h4>
+          <h4>Project</h4>
           <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
           <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
         </nav>
         <nav class="footer-col" aria-label="Documentation">
-          <h4 class="mono">Docs</h4>
+          <h4>Docs</h4>
           <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/getting-started.md" target="_blank" rel="noopener">Getting started</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/mcp-server-setup.md" target="_blank" rel="noopener">MCP server</a>
-          <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/claude-code-skill.md" target="_blank" rel="noopener">Claude Code skill</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/install-skills.md" target="_blank" rel="noopener">Agent skills</a>
         </nav>
         <nav class="footer-col" aria-label="Community">
-          <h4 class="mono">Community</h4>
+          <h4>Community</h4>
           <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
         </nav>
       </div>
       <div class="footer-base">
-        <span class="mono">Apache-2.0 · © 2026 the Paca contributors</span>
-        <span class="mono footer-jp" aria-hidden="true">ばか ✦ silly, on purpose</span>
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
       </div>
     </div>
   </footer>
@@ -1722,7 +1689,6 @@
   <!-- GSAP -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
   <script src="js/board-demo.js"></script>
   <script src="js/whats-new.js"></script>

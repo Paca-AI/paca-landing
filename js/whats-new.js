@@ -1,6 +1,6 @@
 /* ============================================================
-   Paca Landing — "What's new" release demos
-   Looping GSAP timelines, one per release card: Jev AI, the browser
+   Paca Landing — feature demos
+   Looping GSAP timelines, one per feature figure: Jev AI, the browser
    extension, provider_cli agents, static environments, the
    automation engine, branding, ACP, the project-level AI chat
    and the activity diff + one-click revert. Initialized from
@@ -99,9 +99,6 @@ window.initWhatsNewDemos = function initWhatsNewDemos() {
       .to(
         addLine,
         {
-          height: 0,
-          paddingTop: 0,
-          paddingBottom: 0,
           autoAlpha: 0,
           duration: 0.45,
           ease: "power2.inOut",

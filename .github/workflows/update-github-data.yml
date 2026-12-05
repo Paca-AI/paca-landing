@@ -1,0 +1,41 @@
+name: Update GitHub data
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # every day at 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-github-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read stars and contributors
+        run: node .github/scripts/update-github-data.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit and publish if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/github.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update GitHub stars and contributors"
+          git push
+          # a push made with the workflow token does not rebuild Pages by itself
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

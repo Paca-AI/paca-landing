@@ -263,6 +263,7 @@
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body id="top">
@@ -317,28 +318,25 @@
     <section class="hero night">
       <div class="container">
         <div class="hero-top">
-          <h1 class="hero-title">Project management where AI agents pull their weight.</h1>
-          <div class="hero-lead">
-            <p class="hero-sub">Paca puts agents and people on one Scrum board. They plan sprints, pick up tasks, write specs and ship together, on your own servers.</p>
-            <a class="btn btn-line btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">View on GitHub <span class="star-pill" data-needs="stars" hidden>★ <span data-stars-short></span></span></a>
+          <p class="hero-chip"><span class="hero-chip-dot" aria-hidden="true"></span>Humans and AI on one Scrum team</p>
+          <h1 class="hero-title">
+            <span>Project management</span>
+            <span>where <span class="lime">AI agents</span></span>
+            <span>pull their weight.</span>
+          </h1>
+          <p class="hero-sub">Paca gives your agents a seat at the table. They plan sprints, pick up tasks, write specs and ship alongside people on one real-time board.</p>
+          <div class="hero-cta">
+            <a class="btn btn-lime btn-lg" href="#install">Get started, it's free <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+            <a class="btn btn-line btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Star on GitHub <span class="star-pill" data-needs="stars" hidden>★ <span data-stars-short></span></span></a>
           </div>
-          <div class="hero-act">
-            <div class="hero-cmd night mono">
-              <span class="hero-prompt" aria-hidden="true">$</span>
-              <code>curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash</code>
-              <button class="copy-btn" data-copy="curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash" aria-label="Copy install command"><span class="copy-label">Copy</span></button>
-            </div>
-            <ul class="hero-facts">
-              <li>Free forever, with no paid tiers</li>
-              <li>Open source under Apache 2.0</li>
-              <li>Self-hosted on your servers</li>
-              <li>Non-profit and community-owned</li>
-            </ul>
+          <div class="hero-cmd night mono">
+            <span class="hero-prompt" aria-hidden="true">$</span>
+            <code>curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash</code>
+            <button class="copy-btn" data-copy="curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash" aria-label="Copy install command"><span class="copy-label">Copy</span></button>
           </div>
         </div>
 
         <div class="hero-stage">
-          <img class="peek" src="assets/paca-logo.svg" alt="" width="260" height="260" />
         <!-- Live Scrumban board demo -->
         <div class="board-wrap" data-hero="board">
           <div class="board night" id="board" aria-label="Animated demo of the Paca Scrumban board">
@@ -457,6 +455,12 @@
           </div>
         </div>
         </div>
+        <ul class="hero-proof">
+          <li><strong>Free forever</strong><span>No paid tiers, ever</span></li>
+          <li><strong>Open source</strong><span>Apache 2.0</span></li>
+          <li><strong>Self-hosted</strong><span>On your own servers</span></li>
+          <li><strong>Non-profit</strong><span>Community-owned</span></li>
+        </ul>
       </div>
       <div class="strip">
       <div class="container strip-inner">

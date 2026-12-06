@@ -9,6 +9,8 @@
 @font-face { font-family: "Bricolage Fallback"; font-weight: 400 599; src: local("Arial"), local("Liberation Sans"), local("Helvetica"); size-adjust: 95%; }
 @font-face { font-family: "Bricolage Fallback"; font-weight: 600 699; src: local("Arial Bold"), local("Arial"), local("Liberation Sans Bold"), local("Helvetica Bold"); size-adjust: 91%; }
 @font-face { font-family: "Bricolage Fallback"; font-weight: 700 800; src: local("Arial Bold"), local("Arial"), local("Liberation Sans Bold"), local("Helvetica Bold"); size-adjust: 83%; }
+@font-face { font-family: "Syne"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../assets/fonts/syne-latin.woff2") format("woff2"); }
+@font-face { font-family: "Syne Fallback"; font-weight: 700 800; src: local("Arial Bold"), local("Arial"), local("Liberation Sans Bold"), local("Helvetica Bold"); size-adjust: 115%; }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2"); }
 
 :root {
@@ -2319,30 +2321,33 @@ body.menu-open .mobile-menu { display: flex; }
 
 /* ---------- hero: the product, lit from behind ---------- */
 .hero { position: relative; padding-top: 112px; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 42% at 50% 66%, rgba(158, 217, 87, 0.2), transparent 70%); }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 36% at 50% 14%, rgba(158, 217, 87, 0.16), transparent 70%), radial-gradient(60% 34% at 50% 78%, rgba(158, 217, 87, 0.14), transparent 70%); }
 .hero > .container { position: relative; }
-.hero-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; align-items: start; }
-.hero-title { grid-column: 1 / -1; max-width: 22ch; font-size: clamp(2.7rem, 6vw, 5rem); font-weight: 750; font-stretch: 90%; font-variation-settings: "opsz" 96; line-height: 1.02; letter-spacing: -0.018em; text-wrap: balance; }
-.hero-lead { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.hero-sub { max-width: 42ch; font-size: clamp(17px, 1.7vw, 19px); line-height: 1.55; color: #b6c2b0; }
-.hero-act { min-width: 0; }
-.hero-cmd { display: flex; align-items: flex-start; gap: 12px; padding: 14px 12px 14px 18px; border: 1px solid rgba(158, 217, 87, 0.4); border-radius: 12px; background: rgba(158, 217, 87, 0.05); text-align: left; }
-.hero-prompt { flex-shrink: 0; color: var(--lime); font-size: 13px; line-height: 1.7; }
-.hero-cmd code { flex: 1; min-width: 0; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.hero-top { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-chip { display: inline-flex; align-items: center; gap: 9px; padding: 6px 16px 6px 12px; border: 1px solid rgba(158, 217, 87, 0.3); border-radius: 999px; background: rgba(158, 217, 87, 0.07); font-size: 14px; font-weight: 500; color: #d3e6c1; }
+.hero-chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); animation: live-ping 1.8s ease-in-out infinite; }
+.hero-title { margin-top: 28px; max-width: 16ch; font-family: "Syne", "Syne Fallback", var(--font-display); font-size: clamp(2.4rem, 6.4vw, 4.6rem); font-weight: 700; font-stretch: normal; font-variation-settings: normal; line-height: 1.06; letter-spacing: -0.025em; }
+.hero-title > span { display: block; white-space: nowrap; }
+.hero-title .lime { display: inline; color: var(--lime); }
+.hero-sub { max-width: 56ch; margin-top: 26px; font-size: clamp(17px, 1.7vw, 19px); line-height: 1.6; color: #b6c2b0; text-wrap: balance; }
+.hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
+.hero-cmd { display: flex; align-items: flex-start; gap: 12px; max-width: 100%; margin-top: 20px; padding: 7px 7px 7px 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: rgba(255, 255, 255, 0.03); text-align: left; }
+.hero-prompt { flex-shrink: 0; margin-top: 6px; color: var(--lime); font-size: 12.5px; line-height: 1.7; }
+.hero-cmd code { flex: 1; min-width: 0; margin-top: 6px; font-size: 12.5px; line-height: 1.7; color: #cfd8c9; overflow-wrap: anywhere; }
 .hero-cmd .copy-btn { flex-shrink: 0; padding-inline: 14px; }
-.hero-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin-top: 22px; font-size: 14.5px; color: #b6c2b0; }
-.hero-facts li::before { content: "✓"; margin-right: 8px; font-weight: 700; color: var(--lime); }
-.hero-stage { position: relative; margin-top: 96px; }
+.hero-proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1072px; margin: 44px auto 0; padding-top: 28px; border-top: 1px solid var(--line); text-align: center; }
+.hero-proof li { display: flex; flex-direction: column; gap: 2px; padding-inline: 12px; }
+.hero-proof li + li { border-left: 1px solid var(--line); }
+.hero-proof strong { font-size: 16px; font-weight: 650; color: var(--fg); }
+.hero-proof span { font-size: 14px; color: var(--muted-fg); }
+.hero-stage { position: relative; margin-top: 56px; }
 .board-wrap { position: relative; z-index: 1; margin-top: 0; }
 .hero .board { position: relative; max-width: 1072px; border-color: rgba(158, 217, 87, 0.28); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 80px -20px rgba(158, 217, 87, 0.22); }
-/* The alpaca looks over the top of the board */
 /* live cursors: an agent and a teammate working the same board */
 .cursor { position: absolute; left: 0; top: 0; z-index: 9; --cursor: var(--lime); color: var(--cursor); opacity: 0; visibility: hidden; pointer-events: none; will-change: transform; }
 .cursor svg { display: block; width: 18px; height: 18px; fill: currentColor; stroke: #0a0a0a; stroke-width: 1; stroke-linejoin: round; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5)); transform-origin: 0 0; }
-.cursor-tag { position: absolute; left: 14px; top: 16px; padding: 2px 9px; border-radius: 999px; background: var(--cursor); font-size: 11px; font-weight: 700; line-height: 1.5; white-space: nowrap; box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.5); }
-.cursor-tag { color: #0a0a0a; }
+.cursor-tag { position: absolute; left: 14px; top: 16px; padding: 2px 9px; border-radius: 999px; background: var(--cursor); color: #0a0a0a; font-size: 11px; font-weight: 700; line-height: 1.5; white-space: nowrap; box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.5); }
 .cursor-human { --cursor: var(--blue); }
-.peek { position: absolute; right: 48px; bottom: calc(100% - 38px); width: 124px; height: auto; transform: rotate(5deg); }
 
 /* ---------- section headings ---------- */
 .sec-head { max-width: 780px; margin-bottom: clamp(40px, 5vw, 64px); }
@@ -2440,12 +2445,6 @@ body.menu-open .mobile-menu { display: flex; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
-  .hero-top { grid-template-columns: minmax(0, 1fr); }
-  /* phones and tablets: description, install command, then the GitHub link */
-  .hero-lead { display: contents; }
-  .hero-sub { order: 1; }
-  .hero-act { order: 2; }
-  .hero-lead .btn { order: 3; justify-self: start; }
   .split, .why-cols { grid-template-columns: minmax(0, 1fr); }
   .split { gap: 36px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -2467,10 +2466,12 @@ body.menu-open .mobile-menu { display: flex; }
 }
 @media (max-width: 640px) {
   .hero { padding-top: 96px; }
-  .hero-stage { margin-top: 84px; }
-  .hero-lead .btn { justify-self: stretch; }
-  .peek { right: 10px; width: 92px; bottom: calc(100% - 28px); }
-  .hero-facts { grid-template-columns: minmax(0, 1fr); }
+  .hero-title { font-size: clamp(1.5rem, 7.2vw, 2.4rem); }
+  .hero-stage { margin-top: 44px; }
+  .hero-cta { width: 100%; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .hero-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 0; }
+  .hero-proof li:nth-child(odd) { border-left: 0; }
   /* the comparison stacks: aspect on top, the two answers side by side */
   .cmp, .cmp tbody { display: block; }
   .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

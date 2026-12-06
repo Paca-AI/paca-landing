@@ -198,9 +198,6 @@
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    /* ---------- Hero: the alpaca rises from behind the board ---------- */
-    gsap.from(".peek", { y: 90, rotate: -4, duration: 1.1, delay: 0.35, ease: "back.out(1.4)" });
-
     /* ---------- Board simulation ---------- */
     let boardTl = null;
     if (window.initBoardDemo) boardTl = window.initBoardDemo();

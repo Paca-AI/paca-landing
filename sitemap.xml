@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://paca-ai.org/</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://paca-ai.org/assets/og-image.png</image:loc></image:image></url>
-  <url><loc>https://paca-ai.org/llms.txt</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://paca-ai.org/llms-full.txt</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://paca-ai.org/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>https://paca-ai.org/assets/og-image.png</image:loc></image:image></url>
+  <url><loc>https://paca-ai.org/alternatives/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paca-ai.org/jira-alternative/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paca-ai.org/trello-alternative/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paca-ai.org/clickup-alternative/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paca-ai.org/monday-alternative/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paca-ai.org/ai-project-management/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://paca-ai.org/self-hosted-project-management/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://paca-ai.org/mcp-server/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://paca-ai.org/open-source-project-management/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://paca-ai.org/llms.txt</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://paca-ai.org/llms-full.txt</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>

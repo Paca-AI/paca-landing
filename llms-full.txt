@@ -1,7 +1,7 @@
 # Paca — full project summary for LLMs and AI agents
 
 Source of truth: https://github.com/Paca-AI/paca (README.md and docs/). Website: https://paca-ai.org/
-Last reviewed against release v0.22.0.
+Last reviewed against release v0.22.2.
 
 ## What Paca is
 Paca is a self-hosted project management platform in which AI agents and humans collaborate as equal teammates inside a Scrum team, not as chatbots bolted on the side. Agents join sprint planning, pick up tasks from the board, write BDD (Gherkin) scenarios, contribute to System Design Documents, review pull requests and adapt alongside humans in real time. Everything about Paca (workflow, data model, UI) is configurable and extendable through plugins.
@@ -27,27 +27,90 @@ Paca is positioned as the AI-native, lightweight, fully customizable alternative
 - Weight: feature sprawl there; lightweight core in Paca.
 - Source: closed/proprietary there; 100% open source (Apache-2.0) in Paca.
 
-## Core features
-- Unified Scrumban board shared by humans and agents, with real-time updates (Socket.IO).
-- In-app AI chat at project level: plan work, create or update epics, stories, tasks and docs in plain English.
-- Activity diff and revert: before/after diff for every field change, one-click revert.
-- BDD collaboration: Gherkin scenario editor co-authored by POs, BAs and agents.
-- System Design Documents: living architecture docs that ground agents; real-time collaborative editing (v0.21.0).
-- Gantt view on the Roadmap, with task links and zoom (v0.21.0).
-- Unified documentation and files (v0.22.0): documents and uploaded files in one drive-style tree with folders, rename/move, concurrent uploads and live file updates.
-- Note view (v0.22.0): a view that holds a single document, manageable over MCP.
-- Signed-in devices (v0.22.0): list and revoke the devices signed in to an account.
-- Event-driven automation engine: visual Trigger -> Condition -> Action graphs, cron and due-date triggers, inbound webhooks, AI-agent dispatch, external API calls, run history, dependency map (v0.11.0).
-- Role-based authorization (v0.19.0): IAM-style JSON policies that allow or deny actions on resources, per project, sprint, task, doc, view, environment, agent or conversation. Nothing is allowed by default; an explicit Deny always wins.
-- Git integration (v0.20.0): connect GitHub (GitLab, Bitbucket, Gitea, Azure DevOps via plugins). Mention an agent on a pull/merge request or issue; it replies, pushes commits, reviews and fixes CI as a bot identity with least-privilege credentials.
-- Multi-factor authentication, account lockout, login throttling, IP allow-lists, SSO-only mode (v0.20.0-v0.21.0).
-- Jev AI integration (v0.17.0): opt-in agent auto-routing, task auto-fill, auto-assign and a Jev condition node in automations.
-- Browser extension (v0.15.0): comment on a running environment's preview page and turn comments into tasks.
-- `provider_cli` agents (v0.15.0): run Claude Code, Codex, Gemini CLI or Cursor CLI inside a static environment.
-- Static environments (v0.14.0): long-lived containers with in-browser terminal, SSH and port forwards, on Docker Compose and Kubernetes.
-- ACP agent support (v0.10.0): connect any Agent Client Protocol coding CLI through the local `paca-acp-bridge`.
-- Workspace branding (v0.12.0): logo, favicon and accent colors.
-- WASM plugin sandbox: backend plugins compiled to WebAssembly (Go, Rust, AssemblyScript, anything with a WASM target) with capability-based permissions; frontend plugins as module bundles; a Plugin Marketplace inside the UI (Settings -> Plugins -> Marketplace).
+## Complete feature list
+
+### AI agents on the team
+Agents are project members. They hold tasks, answer mentions and work on the same board as everyone else.
+- Agents as teammates: Assign agents tasks, mention them in comments or chat with them. They update status and report progress on the board.
+- Built-in agents: Each conversation runs in its own sandbox container (powered by Goose) with your LLM API key, skills, MCP servers and system prompt.
+- Bring your own coding agent: Connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol (ACP) server through paca-acp-bridge, using your local logins and git credentials.
+- CLI agents: Run a logged-in Claude Code, Codex, Gemini CLI or Cursor CLI inside a static environment, with your MCP servers synced into it.
+- Project and global agents: Keep an agent inside one project, or manage shared agents for the whole workspace.
+- Conversations: Direct chats, task runs and automation runs in one place, with live progress, history and stop or continue controls.
+- PM and business analyst agent: It talks a request or bug through, reads the code and drafts tasks in a Refinement status for a human to approve.
+- Static environments: Named containers whose files and processes survive across chats, with an in-browser terminal, per-environment SSH keys and port forwards, on Docker or Kubernetes.
+- Jev AI (optional): Bring your own key to route chats to the best agent, fill blank task fields, pick assignees and branch automations. It never overwrites what a person set.
+
+### Planning and tracking
+A Scrum backlog and board that you shape to fit how your team already works.
+- Projects, backlog and sprints: Many projects per workspace, each with a product backlog and sprints you create, start and complete.
+- Board, table and Gantt views: A shared Scrumban board with drag and drop, a table, and a Gantt roadmap with dependency arrows, zoom and drag to reschedule.
+- Calendar and note views: Month, week and day calendars with a panel of undated tasks, plus a view that holds a single document.
+- View settings: Column grouping, swimlanes, sorting, manual ordering, field visibility, slicing and field aggregation, saved per view.
+- Tasks: Custom task types, statuses and fields, epics, subtasks, comments, mentions and attachments.
+- Linked tasks: Mark tasks as blocking, blocked, related or duplicate, and see scheduling conflicts on the roadmap.
+- Activity history: Before and after diffs for task and document changes, with one-click revert.
+- Search and shortcuts: Workspace-wide search and keyboard shortcuts with a built-in cheat sheet.
+- Real-time updates: People and agents see changes as they happen.
+
+### Documents and files
+Specs, designs and uploads live next to the work, where agents can read them.
+- Collaborative documents: Several people and agents edit one document at once, with Mermaid diagrams and version snapshots.
+- System Design Documents: Living architecture docs that keep agents grounded in your project.
+- File drive: Documents and uploads in one folder tree, with drag and drop, rename, move, folder sizes and fast concurrent uploads.
+- Previews and recovery: Preview PDF, Office, image, text and media files in the browser. Find recent and starred files, or restore from trash.
+- BDD scenarios: Given, When, Then acceptance criteria on any task, through the BDD plugin.
+- Docs as local files: Pull docs as Markdown, edit them in any editor and push them back with conflict detection.
+
+### Event-driven automation
+Draw what should happen when work changes, then watch each run step by step.
+- Flows: Trigger, Condition and Action graphs with multi-branch switches and an Else path.
+- Triggers: Task events, status changes, due-date offsets, UTC cron schedules, dependency gates and inbound webhooks with a secret token.
+- Actions: Update tasks, fan out to parents, children or blockers, send an AI agent with a custom prompt, or call an external API.
+- Run history: A trace of every step in every run.
+- Dependency map: See how automations connect tasks across a project.
+- Plugin nodes: Plugins can add their own triggers, conditions and actions.
+
+### MCP, skills and Git
+Work with Paca from your editor, your terminal and your pull requests.
+- MCP server: The @paca-ai/paca-mcp npm package gives any MCP client your projects, tasks, sprints, documents, members, views and automations.
+- Agent Skills: Installed from your own Paca instance, so they always match its version. Plugins can contribute more.
+- Git connections: Connect a GitHub App, bot user or access token for a workspace or one project, then link repositories. GitHub and GitLab arrive as provider plugins.
+- Agents on pull requests: Mention an agent on a pull request or issue and it replies, pushes commits, reviews and fixes CI under a bot identity with least-privilege credentials.
+- Task references: Branches and pull requests show up on the tasks they mention.
+- Browser extension: Annotate a running environment preview using your existing Paca session, with console errors and failed requests captured.
+- Skill commands: /paca (anything, in plain English), /paca-analyst (draft tasks from an idea or bug), /paca-epic (requirements to epic and stories), /paca-clarify (resolve a vague spec), /paca-breakdown (split a task into sub-tasks), /paca-sprint (plan a sprint), /paca-estimate (estimate story points), /paca-prioritize (rank the backlog), /paca-do (carry out a task), /paca-test (verify a task), /paca-doc (write documentation), /paca-review (review a pull request), /paca-triage (sort new tasks), /paca-retro (run a retrospective), /paca-feedback (page comments to tasks), /paca-board (set up statuses and views), /paca-team (manage project access), /paca-automation (build automations), /paca-setup (connect the MCP server).
+
+### Security and administration
+Decide exactly who, human or agent, can do what.
+- Roles and policies: IAM-style Allow and Deny statements with conditions. Nothing is allowed by default and an explicit Deny wins.
+- Policy editors: A simple permission list or a JSON editor with autocomplete and validation.
+- Single sign-on: OpenID Connect with Google, Microsoft Entra ID, Okta, Keycloak and others, plus an SSO-only mode limited by group or role.
+- Account protection: Multi-factor authentication, account lockout, login throttling and IP allow-lists.
+- Signed-in devices: See every device on your account and revoke any of them.
+- API access: Personal API keys, and service accounts for CI and integrations.
+- Administration: User management, workspace branding and project export to CSV and Markdown.
+- Notifications: In-app and web push notifications.
+- Languages: English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Vietnamese and Simplified Chinese.
+
+### Plugins
+A small core, extended by what your team installs from the in-app marketplace.
+- Plugin system: WebAssembly backend plugins and frontend modules in a capability-scoped sandbox. Add views, routes, automation nodes, MCP tools and skills.
+- GitHub: GitHub App or token connections, repository access and webhooks for Git integration.
+- GitLab: Access-token identities, project access and webhooks for Git integration.
+- BDD: Given, When, Then acceptance criteria on tasks.
+- Checklist: Named checklists with checkable items on tasks.
+- Dashboard: Panel-based dashboards with charts, tables and text.
+- Time Logging: Log time on tasks and see totals per member.
+- Webhook: Send HTTP webhooks when task activity happens.
+- SMTP email: Email invites, assignments and mentions through your own SMTP server.
+
+### Self-hosting
+Paca runs on your servers, so your data stays with you.
+- Docker Compose: One install script on any Linux server, with a non-interactive mode for scripts and AI agents.
+- Kubernetes: A Helm chart, including a sandbox backend that runs agent conversations as Kubernetes jobs.
+- Your data: PostgreSQL and S3-compatible object storage that you control, with backup and restore tooling.
+- Hardware: Images for amd64 and ARM64.
 
 ## The P-A-C-A cycle
 Plan -> Act -> Check -> Adapt. Plan: POs, BAs and agents refine the backlog and write BDD and SDD together. Act: humans and agents pull tasks and post updates. Check: QA agents verify, humans review AI output. Adapt: sprint data informs the next cycle and the team retrospects together. Rooted in the Cynefin/Stacey view that complex work needs adaptive teams, not rigid pipelines.
@@ -81,12 +144,15 @@ Agent Skills (slash commands) are served by a running Paca instance at GET /api/
 - apps/extension: browser extension for page comments
 - services/api: Go + Gin, core business logic and REST API
 - services/realtime: Node.js + Socket.IO
-- services/agent-runner: Go, AI agent execution
+- services/agent-runner: Go, AI agent execution (Goose over ACP)
 - apps/e2e: Playwright end-to-end tests
 - Data: PostgreSQL (persistent), Valkey (cache and async event streams)
 Detail: docs/architecture/overview.md
 
 ## FAQ
+Q: Is Paca a Jira alternative? A: Yes. Paca is a free, open-source, self-hosted alternative to Jira, Trello, ClickUp and Monday, with backlog, sprints, boards, Gantt and calendar views, automation and role-based permissions, plus AI agents that work as members of the team.
+Q: Can AI coding agents like Claude Code use Paca? A: Yes. Claude Code and other MCP clients connect through the @paca-ai/paca-mcp server. Claude Code, Codex, Gemini CLI or any Agent Client Protocol server can also join a project as a Paca agent, take assigned tasks and report progress on the board.
+Q: Does Paca support single sign-on? A: Yes. Paca supports OpenID Connect providers such as Google Workspace, Microsoft Entra ID, Okta and Keycloak, along with an SSO-only mode, multi-factor authentication and IP allow-lists.
 Q: Is Paca really free? A: Yes, forever. It is non-profit and community-owned, with no paid editions or paywalled features.
 Q: Who owns Paca? A: The community of contributors. No company sells it.
 Q: Is there a hosted/cloud version? A: No. Paca is self-hosted; your data stays on your infrastructure.

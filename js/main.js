@@ -7,7 +7,6 @@
   const hasGsap = typeof window.gsap !== "undefined";
   if (hasGsap) {
     if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-    if (window.SplitText) gsap.registerPlugin(SplitText);
     if (window.Flip) gsap.registerPlugin(Flip);
   }
 
@@ -55,18 +54,139 @@
     });
   });
 
-  // GitHub star count (graceful fallback)
-  fetch("https://api.github.com/repos/Paca-AI/paca")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (!data || typeof data.stargazers_count !== "number") return;
-      const n = data.stargazers_count;
-      const fmt = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
-      const pill = $("#star-count");
-      pill.textContent = "★ " + fmt;
-      pill.hidden = false;
-    })
-    .catch(() => {});
+  // GitHub stars and contributors, read from data/github.json. A daily GitHub
+  // Action keeps that file current (.github/workflows/update-github-data.yml).
+  (function () {
+    const set = (sel, text) => $$(sel).forEach((el) => { el.textContent = text; });
+
+    function person({ login, id }) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "https://github.com/" + encodeURIComponent(login);
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.title = login;
+      const img = document.createElement("img");
+      img.src = "https://avatars.githubusercontent.com/u/" + Number(id) + "?s=112&v=4";
+      img.alt = "";
+      img.width = img.height = 56;
+      img.loading = "lazy";
+      const name = document.createElement("span");
+      name.textContent = login;
+      a.append(img, name);
+      li.append(a);
+      return li;
+    }
+
+    function render({ stars, contributors, downloads }) {
+      set("[data-stars]", stars.toLocaleString("en-US"));
+      set("[data-stars-short]", stars >= 1000 ? (stars / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(stars));
+      set("[data-contributors]", String(contributors.length));
+      if (downloads) set("[data-downloads]", downloads.total.toLocaleString("en-US"));
+      const list = $("#people");
+      if (list) {
+        list.replaceChildren(...contributors.map(person));
+        list.hidden = false;
+        $("#people-status").hidden = true;
+      }
+      const have = { stars, contributors: contributors.length, downloads };
+      $$("[data-needs]").forEach((el) => { el.hidden = !el.dataset.needs.split(" ").every((k) => have[k]); });
+    }
+
+    function fail() {
+      document.documentElement.classList.add("no-stars");
+      if (!$("#people-status")) return;
+      const link = document.createElement("a");
+      link.className = "wn-link";
+      link.href = "https://github.com/Paca-AI/paca/graphs/contributors";
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "See every contributor on GitHub";
+      $("#people-status").replaceChildren(link);
+    }
+
+    fetch("/data/github.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(render)
+      .catch(fail);
+  })();
+
+  // Page scrollbar drawn over the page, so each section shows through behind it.
+  // (A native scrollbar keeps its own strip, which stays white beside dark sections.)
+  // Touch devices already overlay theirs; without JS the native one remains.
+  if (window.matchMedia("(pointer: fine)").matches) {
+    const root = document.documentElement;
+    const bar = document.createElement("div");
+    bar.className = "scrollbar";
+    bar.setAttribute("aria-hidden", "true");
+    const thumb = document.createElement("div");
+    thumb.className = "scrollbar-thumb";
+    bar.append(thumb);
+    document.body.append(bar);
+    root.classList.add("own-scrollbar");
+
+    const size = () => {
+      const view = window.innerHeight;
+      const track = bar.clientHeight;
+      const range = root.scrollHeight - view;
+      const length = Math.max(48, (track * view) / root.scrollHeight);
+      return { view, range, length, travel: track - length };
+    };
+    const draw = () => {
+      const { range, length, travel } = size();
+      bar.hidden = range <= 0;
+      if (range <= 0) return;
+      thumb.style.height = length + "px";
+      thumb.style.transform = "translateY(" + (Math.min(1, window.scrollY / range) * travel) + "px)";
+    };
+    const jump = (top) => window.scrollTo({ top, behavior: "instant" });
+
+    let drag = null;
+    bar.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      if (e.target !== thumb) { // click on the track: move one screen
+        const down = e.clientY > thumb.getBoundingClientRect().top;
+        window.scrollBy({ top: (down ? 1 : -1) * window.innerHeight * 0.9 });
+        return;
+      }
+      drag = { y: e.clientY, from: window.scrollY };
+      bar.setPointerCapture(e.pointerId);
+      bar.classList.add("dragging");
+    });
+    bar.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const { range, travel } = size();
+      jump(drag.from + ((e.clientY - drag.y) * range) / travel);
+    });
+    const stop = () => { drag = null; bar.classList.remove("dragging"); };
+    bar.addEventListener("pointerup", stop);
+    bar.addEventListener("pointercancel", stop);
+
+    window.addEventListener("scroll", draw, { passive: true });
+    window.addEventListener("resize", draw);
+    new ResizeObserver(draw).observe(document.body);
+    draw();
+  }
+
+  // Feature index: mark the area currently being read
+  const areaLinks = $$(".fx-index a");
+  if (areaLinks.length) {
+    const areas = areaLinks.map((a) => $(a.getAttribute("href")));
+    let current = null;
+    const markArea = () => {
+      let next = 0;
+      areas.forEach((el, i) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.35) next = i; });
+      if (next === current) return;
+      current = next;
+      areaLinks.forEach((a, i) => a.setAttribute("aria-current", String(i === next)));
+      // keep the active item in view in the horizontal (mobile) strip
+      const list = areaLinks[next].closest("ul");
+      list.scrollTo({ left: areaLinks[next].offsetLeft - 24 });
+    };
+    window.addEventListener("scroll", markArea, { passive: true });
+    markArea();
+  }
 
   if (!hasGsap) return; // static page still fully works
 
@@ -80,89 +200,13 @@
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    /* ---------- Hero intro (waits for webfonts so SplitText
-       measures the real glyphs) ---------- */
-    const heroTitle = $("#hero-title");
-    const heroBits = ['.kicker-chip', '[data-hero="sub"]', '[data-hero="cta"]', ".board"];
-    gsap.set(heroBits, { autoAlpha: 0 });
-    gsap.set(heroTitle, { autoAlpha: 0 });
-
-    // Explicitly kick off the display-font loads — fonts.ready alone can
-    // resolve before lazily-loaded webfonts are requested.
-    const fontsLoaded = Promise.race([
-      Promise.all([
-        document.fonts.load('700 1rem "Syne"'),
-        document.fonts.load('400 1rem "DM Sans"'),
-        document.fonts.load('600 1rem "JetBrains Mono"'),
-      ]).then(() => document.fonts.ready),
-      new Promise((res) => setTimeout(res, 1800)),
-    ]);
-
-    fontsLoaded.then(() => {
-      const introTl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-      introTl.to(".kicker-chip", { autoAlpha: 1, y: 0, duration: 0.7, startAt: { y: 18 } }, 0.1);
-
-      if (window.SplitText && heroTitle) {
-        const split = new SplitText(heroTitle, { type: "words", wordsClass: "ht-word" });
-        gsap.set(heroTitle, { perspective: 600, autoAlpha: 1 });
-        introTl.from(
-          split.words,
-          {
-            autoAlpha: 0,
-            yPercent: 65,
-            rotateX: -28,
-            transformOrigin: "50% 100%",
-            duration: 0.85,
-            stagger: 0.05,
-          },
-          0.25
-        );
-      } else {
-        introTl.to(heroTitle, { autoAlpha: 1, y: 0, duration: 0.9, startAt: { y: 26 } }, 0.25);
-      }
-
-      introTl.to('[data-hero="sub"]', { autoAlpha: 1, y: 0, duration: 0.7, startAt: { y: 22 } }, 0.8);
-      introTl.to('[data-hero="cta"]', { autoAlpha: 1, y: 0, duration: 0.6, startAt: { y: 18 } }, 0.95);
-      introTl.to(
-        ".board",
-        {
-          autoAlpha: 1,
-          y: 0,
-          rotateX: 0,
-          duration: 1.1,
-          ease: "power3.out",
-          startAt: { y: 56, rotateX: 7, transformOrigin: "50% 0%" },
-          clearProps: "transform",
-        },
-        1.1
-      );
-    });
-
     /* ---------- Board simulation ---------- */
     let boardTl = null;
     if (window.initBoardDemo) boardTl = window.initBoardDemo();
 
-    /* ---------- What's-new demos (chat + diff/revert) ---------- */
+    /* ---------- Feature demos ---------- */
     let wnTls = null;
     if (window.initWhatsNewDemos) wnTls = window.initWhatsNewDemos();
-
-    /* ---------- Generic scroll reveals ---------- */
-    const revealEls = $$("[data-reveal]");
-    revealEls.forEach((el) => gsap.set(el, { autoAlpha: 0, y: 26 }));
-    ScrollTrigger.batch(revealEls, {
-      start: "top 88%",
-      once: true,
-      onEnter: (batch) =>
-        gsap.to(batch, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          stagger: 0.09,
-          overwrite: true,
-        }),
-    });
 
     /* ---------- Terminal typing ---------- */
     const CMD =
@@ -171,6 +215,8 @@
     const outLines = $$(".term-out-line");
 
     if (cmdEl) {
+      cmdEl.textContent = CMD;
+      cmdEl.parentElement.style.minHeight = cmdEl.parentElement.offsetHeight + "px";
       cmdEl.textContent = "";
       gsap.set(outLines, { autoAlpha: 0, x: -8 });
 
@@ -209,8 +255,4 @@
     };
   });
 
-  /* Reduced motion: show everything as-is; board stays static */
-  mm.add("(prefers-reduced-motion: reduce)", () => {
-    gsap.set("[data-reveal]", { clearProps: "all" });
-  });
 })();

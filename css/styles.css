@@ -2335,11 +2335,13 @@ body.menu-open .mobile-menu { display: flex; }
 .hero-prompt { flex-shrink: 0; margin-top: 6px; color: var(--lime); font-size: 12.5px; line-height: 1.7; }
 .hero-cmd code { flex: 1; min-width: 0; margin-top: 6px; font-size: 12.5px; line-height: 1.7; color: #cfd8c9; overflow-wrap: anywhere; }
 .hero-cmd .copy-btn { flex-shrink: 0; padding-inline: 14px; }
-.hero-proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1072px; margin: 44px auto 0; padding-top: 28px; border-top: 1px solid var(--line); text-align: center; }
+.hero-proof { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-width: 1072px; margin: 44px auto 0; padding-top: 28px; border-top: 1px solid var(--line); text-align: center; }
+.hero-proof li[hidden] { display: none; }
 .hero-proof li { display: flex; flex-direction: column; gap: 2px; padding-inline: 12px; }
 .hero-proof li + li { border-left: 1px solid var(--line); }
 .hero-proof strong { font-size: 16px; font-weight: 650; color: var(--fg); }
 .hero-proof span { font-size: 14px; color: var(--muted-fg); }
+.hero-proof strong span { font-size: inherit; color: inherit; }
 .hero-stage { position: relative; margin-top: 56px; }
 .board-wrap { position: relative; z-index: 1; margin-top: 0; }
 .hero .board { position: relative; max-width: 1072px; border-color: rgba(158, 217, 87, 0.28); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 80px -20px rgba(158, 217, 87, 0.22); }
@@ -2470,8 +2472,9 @@ body.menu-open .mobile-menu { display: flex; }
   .hero-stage { margin-top: 44px; }
   .hero-cta { width: 100%; }
   .hero-cta .btn { flex: 1 1 100%; }
-  .hero-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 0; }
+  .hero-proof { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 0; }
   .hero-proof li:nth-child(odd) { border-left: 0; }
+  .hero-proof li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* the comparison stacks: aspect on top, the two answers side by side */
   .cmp, .cmp tbody { display: block; }
   .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -78,17 +78,19 @@
       return li;
     }
 
-    function render({ stars, contributors }) {
+    function render({ stars, contributors, downloads }) {
       set("[data-stars]", stars.toLocaleString("en-US"));
       set("[data-stars-short]", stars >= 1000 ? (stars / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(stars));
       set("[data-contributors]", String(contributors.length));
+      if (downloads) set("[data-downloads]", downloads.total.toLocaleString("en-US"));
       const list = $("#people");
       if (list) {
         list.replaceChildren(...contributors.map(person));
         list.hidden = false;
         $("#people-status").hidden = true;
       }
-      $$("[data-needs]").forEach((el) => { el.hidden = false; });
+      const have = { stars, contributors: contributors.length, downloads };
+      $$("[data-needs]").forEach((el) => { el.hidden = !el.dataset.needs.split(" ").every((k) => have[k]); });
     }
 
     function fail() {

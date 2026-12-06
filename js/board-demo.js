@@ -35,6 +35,29 @@ window.initBoardDemo = function initBoardDemo() {
   const progFill = $(".tprog-fill", cards.oauth);
   const check = $(".tcheck", cards.oauth);
   const allCards = Object.values(cards);
+  const cursors = { ai: $('[data-cursor="ai"]', board), human: $('[data-cursor="human"]', board) };
+
+  /* ---------- cursors: positions are measured when used, so any layout works ---------- */
+  function spot(el, fx, fy, dx = 0, dy = 0) {
+    const b = board.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return { x: r.left - b.left + r.width * fx + dx, y: r.top - b.top + r.height * fy + dy };
+  }
+  function showCursor(c, from, to, dur) {
+    gsap.killTweensOf(c);
+    gsap.set(c, { x: from.x, y: from.y, autoAlpha: 0 });
+    gsap.to(c, { autoAlpha: 1, duration: 0.25 });
+    gsap.to(c, { x: to.x, y: to.y, duration: dur, ease: "power2.inOut" });
+  }
+  function moveCursor(c, to, dur = 0.75, ease = "power3.inOut") {
+    gsap.to(c, { x: to.x, y: to.y, duration: dur, ease, overwrite: "auto" });
+  }
+  function press(c) {
+    gsap.fromTo(c.querySelector("svg"), { scale: 0.78 }, { scale: 1, duration: 0.3, ease: "back.out(3)" });
+  }
+  function hideCursor(c) {
+    gsap.to(c, { autoAlpha: 0, duration: 0.3 });
+  }
 
   /* ---------- helpers ---------- */
 
@@ -112,6 +135,8 @@ window.initBoardDemo = function initBoardDemo() {
 
     if (feedList) feedList.innerHTML = "";
     typingLine = null;
+
+    Object.values(cursors).forEach((c) => { gsap.killTweensOf(c); gsap.set(c, { autoAlpha: 0 }); });
   }
 
   /* ---------- the loop ---------- */
@@ -183,6 +208,19 @@ window.initBoardDemo = function initBoardDemo() {
   tl.call(() => {
     addFeed("sys", "↺", "Sprint burndown updated");
   }, null, 11.2);
+
+  // cursors: the agent works the first card, then a teammate follows
+  tl.call(() => showCursor(cursors.ai, spot(slots.doing, 0.9, 0, 0, 250), spot(cards.oauth, 0.78, 0.6), 0.6), null, 0.1);
+  tl.call(() => press(cursors.ai), null, 0.72);
+  tl.call(() => moveCursor(cursors.ai, spot(slots.doing, 0.72, 0, 0, 48)), null, 1.7);
+  tl.call(() => moveCursor(cursors.ai, spot(slots.doing, 0.8, 0, 0, 84), 1.2, "power2.inOut"), null, 3.0);
+  tl.call(() => moveCursor(cursors.ai, spot(slots.done, 0.72, 0, 0, 48)), null, 7.7);
+  tl.call(() => { press(cursors.ai); moveCursor(cursors.ai, spot(slots.done, 0.9, 0, 0, 150), 0.8, "power2.inOut"); }, null, 8.55);
+  tl.call(() => hideCursor(cursors.ai), null, 9.1);
+  tl.call(() => showCursor(cursors.human, spot(slots.todo, 1, 0, 10, 250), spot(cards.bug, 0.8, 0.7), 0.6), null, 8.9);
+  tl.call(() => press(cursors.human), null, 9.52);
+  tl.call(() => moveCursor(cursors.human, spot(slots.doing, 0.72, 0, 0, 48)), null, 9.6);
+  tl.call(() => hideCursor(cursors.human), null, 11.0);
 
   // 8 — fade + reset for seamless loop
   tl.to([".board-cols", ".board-feed"], { autoAlpha: 0, duration: 0.45, ease: "power2.in" }, 13.2);

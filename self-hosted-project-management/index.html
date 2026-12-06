@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Self-hosted project management with Docker or Kubernetes | Paca</title>
+  <meta name="description" content="Self-hosted project management: install Paca with one script on Docker Compose, or Helm on Kubernetes, with PostgreSQL, S3-compatible storage and SSO." />
+  <link rel="canonical" href="https://paca-ai.org/self-hosted-project-management/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="The Paca contributors" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta property="og:title" content="Self-hosted project management with Docker or Kubernetes | Paca" />
+  <meta property="og:description" content="Self-hosted project management: install Paca with one script on Docker Compose, or Helm on Kubernetes, with PostgreSQL, S3-compatible storage and SSO." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paca" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paca-ai.org/self-hosted-project-management/" />
+  <meta property="og:image" content="https://paca-ai.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Self-hosted project management with Docker or Kubernetes | Paca" />
+  <meta name="twitter:description" content="Self-hosted project management: install Paca with one script on Docker Compose, or Helm on Kubernetes, with PostgreSQL, S3-compatible storage and SSO." />
+  <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable project summary" />
+  <link rel="icon" type="image/svg+xml" href="/assets/paca-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/paca-logo-192.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://paca-ai.org/self-hosted-project-management/#webpage",
+      "url": "https://paca-ai.org/self-hosted-project-management/",
+      "name": "Self-hosted project management with Docker or Kubernetes | Paca",
+      "description": "Self-hosted project management: install Paca with one script on Docker Compose, or Helm on Kubernetes, with PostgreSQL, S3-compatible storage and SSO.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-06",
+      "isPartOf": {
+        "@id": "https://paca-ai.org/#website"
+      },
+      "about": {
+        "@id": "https://paca-ai.org/#software"
+      },
+      "breadcrumb": {
+        "@id": "https://paca-ai.org/self-hosted-project-management/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paca-ai.org/self-hosted-project-management/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Paca",
+          "item": "https://paca-ai.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Self-hosted project management",
+          "item": "https://paca-ai.org/self-hosted-project-management/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://paca-ai.org/self-hosted-project-management/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I self-host Paca?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run the install script on a Linux server with Docker, or install the Helm chart on Kubernetes. Both are covered in the getting-started guide on GitHub."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a cloud version of Paca?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Paca is self-hosted only, and your data stays on infrastructure you control."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Paca store data in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PostgreSQL for data, S3-compatible object storage for files, and Valkey for caching and event streams."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I upgrade Paca?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download upgrade.sh from the latest release and run it in the directory that holds docker-compose.yml and .env. Database migrations run automatically on API startup."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body id="top">
+
+  <header class="nav night" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Paca home">
+        <img src="/assets/paca-logo.svg" alt="" width="30" height="30" />
+        <span class="brand-name">Paca</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#why">Why Paca</a>
+        <a href="/#cycle">How it works</a>
+        <a href="/#features">Features</a>
+        <a href="/#install">Install</a>
+        <a href="/#compare">Compare</a>
+        <a href="/#thanks">Thank you</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+          <span class="star-pill" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        </a>
+        <a class="btn btn-lime btn-sm nav-get-started" href="/#install">Install</a>
+        <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu night" id="mobile-menu">
+    <nav aria-label="Mobile">
+      <a href="/#why">Why Paca</a>
+      <a href="/#cycle">How it works</a>
+      <a href="/#features">Features</a>
+      <a href="/#install">Install</a>
+      <a href="/#compare">Compare</a>
+      <a href="/#thanks">Thank you</a>
+      <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <a class="btn btn-lime" href="/#install">Install Paca</a>
+  </div>
+
+
+  <main>
+    <section class="page-hero night">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Paca</a></li><li aria-current="page">Self-hosted project management</li></ol></nav>
+        <h1 class="page-title">Self-hosted project management you can run in minutes</h1>
+        <p class="page-lead">Paca runs on your servers, so your tasks, documents and agent conversations stay with you. Install it with one script on any Linux server, or deploy it on Kubernetes with Helm.</p>
+        <div class="page-actions">
+          <a class="btn btn-lime btn-lg" href="/#install">Install Paca</a>
+          <a class="btn btn-line btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">View on GitHub <span class="star-pill" data-needs="stars" hidden>★ <span data-stars-short></span></span></a>
+        </div>
+      </div>
+    </section>
+<section class="doc section"><div class="container split"><div class="sec-head"><h2 class="sec-title">Install</h2></div><div class="doc-body"><p>On a Linux server with Docker, one command downloads and sets everything up. It pins compatible image tags and generates secrets in the expected format.</p>
+<pre class="code-block"><code>curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash</code></pre>
+<p>For scripts and AI agents there is a non-interactive mode. Set PACA_YES=1 and run the same script. Upgrades use the upgrade script from the latest release, and database migrations run automatically when the API starts.</p></div></div></section>
+<section class="doc section"><div class="container split"><div class="sec-head"><h2 class="sec-title">Where it runs</h2></div><div class="doc-body"><dl class="flist"><div><dt>Docker Compose</dt><dd>One install script on any Linux server, with images for amd64 and ARM64.</dd></div><div><dt>Kubernetes</dt><dd>A Helm chart, including a sandbox backend that runs agent conversations as Kubernetes jobs. The public URL and required secrets must be set, because there are no defaults.</dd></div><div><dt>Your data</dt><dd>PostgreSQL and S3-compatible object storage that you control, with backup and restore tooling. Valkey handles caching and event streams.</dd></div></dl></div></div></section>
+<section class="doc section"><div class="container split"><div class="sec-head"><h2 class="sec-title">Built for teams that need control</h2></div><div class="doc-body"><dl class="flist"><div><dt>Single sign-on</dt><dd>OpenID Connect with Google, Microsoft Entra ID, Okta, Keycloak and others, plus an SSO-only mode limited by group or role.</dd></div><div><dt>Account protection</dt><dd>Multi-factor authentication, lockout, login throttling and IP allow-lists. See and revoke every signed-in device.</dd></div><div><dt>Access control</dt><dd>IAM-style roles and policies for people, agents and service accounts.</dd></div><div><dt>Your own email</dt><dd>Invites, assignments and mentions go through your own SMTP server.</dd></div><div><dt>Branding and export</dt><dd>Workspace branding, and project export to CSV and Markdown.</dd></div></dl></div></div></section>
+<section class="doc section"><div class="container split"><div class="sec-head"><h2 class="sec-title">What self-hosted means here</h2></div><div class="doc-body"><p>There is no hosted version of Paca. That is deliberate: no company sells it, and nobody else holds your data. The trade-off is that your team runs the server, applies upgrades and keeps backups.</p></div></div></section>
+
+<section class="faq doc section"><div class="container split">
+<div class="sec-head"><h2 class="sec-title">Questions, answered.</h2></div>
+<div class="faq-list"><details class="faq-item"><summary>How do I self-host Paca?</summary><p>Run the install script on a Linux server with Docker, or install the Helm chart on Kubernetes. Both are covered in the getting-started guide on GitHub.</p></details><details class="faq-item"><summary>Is there a cloud version of Paca?</summary><p>No. Paca is self-hosted only, and your data stays on infrastructure you control.</p></details><details class="faq-item"><summary>What does Paca store data in?</summary><p>PostgreSQL for data, S3-compatible object storage for files, and Valkey for caching and event streams.</p></details><details class="faq-item"><summary>How do I upgrade Paca?</summary><p>Download upgrade.sh from the latest release and run it in the directory that holds docker-compose.yml and .env. Database migrations run automatically on API startup.</p></details></div></div></section>
+<section class="doc section"><div class="container split">
+<div class="sec-head"><h2 class="sec-title">Keep reading</h2></div>
+<dl class="flist"><div><dt><a class="wn-link" href="/open-source-project-management/">Open-source project management</a></dt><dd>Apache 2.0, no paid tiers, and no open-core switch.</dd></div><div><dt><a class="wn-link" href="/mcp-server/">MCP server</a></dt><dd>Let Claude Code and other MCP clients read and update your projects.</dd></div><div><dt><a class="wn-link" href="/jira-alternative/">Jira alternative</a></dt><dd>Backlog, sprints and boards without per-seat pricing, on your own servers.</dd></div></dl></div></section>
+<section class="cta section"><div class="container"><div class="cta-panel">
+<h2 class="cta-title">Give your agents a seat at the table.</h2>
+<div class="cta-actions">
+<a class="btn btn-dark btn-lg" href="/#install">Install Paca</a>
+<a class="btn btn-outline-dark btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">View on GitHub</a>
+</div></div></div></section>
+  </main>
+
+  <footer class="footer night">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Paca</span>
+          </a>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
+        </div>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
+        <nav class="footer-col" aria-label="Documentation">
+          <h3>Docs</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/getting-started.md" target="_blank" rel="noopener">Getting started</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/mcp-server-setup.md" target="_blank" rel="noopener">MCP server</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/install-skills.md" target="_blank" rel="noopener">Agent skills</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h3>Community</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

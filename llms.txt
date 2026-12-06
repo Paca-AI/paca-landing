@@ -51,6 +51,17 @@ Key facts an agent should know:
 - [Security policy](https://github.com/Paca-AI/paca/blob/master/SECURITY.md)
 - [Code of conduct](https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md)
 
+## Guides on paca-ai.org
+- [Alternatives](https://paca-ai.org/alternatives/): Paca compared with Jira, Trello, ClickUp and monday.com.
+- [Jira alternative](https://paca-ai.org/jira-alternative/): what carries over from Jira, where Paca differs, and when Jira is still the better fit.
+- [Trello alternative](https://paca-ai.org/trello-alternative/): boards that grow into backlogs, sprints and automation.
+- [ClickUp alternative](https://paca-ai.org/clickup-alternative/): fields, views, docs and automation in a lighter core.
+- [monday.com alternative](https://paca-ai.org/monday-alternative/): boards, dashboards and automation for delivery teams.
+- [AI project management](https://paca-ai.org/ai-project-management/): agents as Scrum teammates, with roles, diffs and revert.
+- [Self-hosted project management](https://paca-ai.org/self-hosted-project-management/): Docker Compose, Helm, PostgreSQL and S3-compatible storage.
+- [Open-source project management](https://paca-ai.org/open-source-project-management/): Apache 2.0, no paid tiers, no open-core switch.
+- [MCP server](https://paca-ai.org/mcp-server/): connect Claude Code and other MCP clients with @paca-ai/paca-mcp.
+
 ## Optional
 - [Landing page](https://paca-ai.org/)
 - [Artifact Hub listing](https://artifacthub.io/packages/helm/paca/paca)

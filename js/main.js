@@ -78,32 +78,22 @@
       return li;
     }
 
-    function render() {
-      if (data.stars) {
-        const n = data.stars;
-        set("[data-stars]", n.toLocaleString("en-US"));
-        set("[data-stars-short]", n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n));
-      }
-      if (data.people && data.people.length) {
-        set("[data-contributors]", String(data.people.length));
-        $("#people").replaceChildren(...data.people.map(person));
-        $("#people").hidden = false;
-        $("#people-status").hidden = true;
-      }
-      reveal();
-    }
-
     function render({ stars, contributors }) {
       set("[data-stars]", stars.toLocaleString("en-US"));
       set("[data-stars-short]", stars >= 1000 ? (stars / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(stars));
       set("[data-contributors]", String(contributors.length));
-      $("#people").replaceChildren(...contributors.map(person));
-      $("#people").hidden = false;
-      $("#people-status").hidden = true;
+      const list = $("#people");
+      if (list) {
+        list.replaceChildren(...contributors.map(person));
+        list.hidden = false;
+        $("#people-status").hidden = true;
+      }
       $$("[data-needs]").forEach((el) => { el.hidden = false; });
     }
 
     function fail() {
+      document.documentElement.classList.add("no-stars");
+      if (!$("#people-status")) return;
       const link = document.createElement("a");
       link.className = "wn-link";
       link.href = "https://github.com/Paca-AI/paca/graphs/contributors";
@@ -113,7 +103,7 @@
       $("#people-status").replaceChildren(link);
     }
 
-    fetch("data/github.json", { cache: "no-cache" })
+    fetch("/data/github.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then(render)
       .catch(fail);

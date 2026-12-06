@@ -261,11 +261,8 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body id="top">
@@ -320,15 +317,16 @@
     <section class="hero night">
       <div class="container">
         <div class="hero-top">
-          <div class="hero-copy">
-            <h1 class="hero-title">Project management where AI agents pull their weight.</h1>
+          <h1 class="hero-title">Project management where AI agents pull their weight.</h1>
+          <div class="hero-lead">
             <p class="hero-sub">Paca puts agents and people on one Scrum board. They plan sprints, pick up tasks, write specs and ship together, on your own servers.</p>
-            <div class="hero-actions">
-              <div class="hero-cmd night mono">
-                  <code>curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash</code>
-                  <button class="copy-btn" data-copy="curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash" aria-label="Copy install command"><span class="copy-label">Copy</span></button>
-                </div>
-              <a class="btn btn-line btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">View on GitHub <span class="star-pill" data-needs="stars" hidden>★ <span data-stars-short></span></span></a>
+            <a class="btn btn-line btn-lg" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">View on GitHub <span class="star-pill" data-needs="stars" hidden>★ <span data-stars-short></span></span></a>
+          </div>
+          <div class="hero-act">
+            <div class="hero-cmd night mono">
+              <span class="hero-prompt" aria-hidden="true">$</span>
+              <code>curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash</code>
+              <button class="copy-btn" data-copy="curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash" aria-label="Copy install command"><span class="copy-label">Copy</span></button>
             </div>
             <ul class="hero-facts">
               <li>Free forever, with no paid tiers</li>
@@ -365,7 +363,7 @@
                         <span class="badge badge-story">Story</span>
                         <span class="tid mono">PACA-128</span>
                       </div>
-                      <h4 class="tcard-title">OAuth login with PKCE flow</h4>
+                      <p class="tcard-title">OAuth login with PKCE flow</p>
                       <div class="tcard-meta">
                         <span class="tprog" aria-hidden="true"><span class="tprog-fill"></span></span>
                         <span class="tcheck" aria-hidden="true">
@@ -380,7 +378,7 @@
                         <span class="badge badge-bug">Bug</span>
                         <span class="tid mono">PACA-131</span>
                       </div>
-                      <h4 class="tcard-title">Board drag ghost offset</h4>
+                      <p class="tcard-title">Board drag ghost offset</p>
                       <div class="tcard-meta">
                         <span class="avatar avatar-h1" aria-hidden="true">M</span>
                       </div>
@@ -391,7 +389,7 @@
                         <span class="badge badge-spec">Spec</span>
                         <span class="tid mono">PACA-127</span>
                       </div>
-                      <h4 class="tcard-title">BDD: sprint rollover rules</h4>
+                      <p class="tcard-title">BDD: sprint rollover rules</p>
                       <div class="tcard-meta">
                         <span class="avatar avatar-empty" aria-hidden="true"></span>
                       </div>
@@ -412,7 +410,7 @@
                         <span class="badge badge-story">Story</span>
                         <span class="tid mono">PACA-119</span>
                       </div>
-                      <h4 class="tcard-title">Realtime presence cursors</h4>
+                      <p class="tcard-title">Realtime presence cursors</p>
                       <div class="tcard-meta">
                         <span class="avatar avatar-h2" aria-hidden="true">T</span>
                       </div>
@@ -433,7 +431,7 @@
                         <span class="badge badge-chore">Chore</span>
                         <span class="tid mono">PACA-112</span>
                       </div>
-                      <h4 class="tcard-title">Upgrade Valkey to v8</h4>
+                      <p class="tcard-title">Upgrade Valkey to v8</p>
                       <div class="tcard-meta">
                         <span class="tcheck on" aria-hidden="true">
                           <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
@@ -454,6 +452,8 @@
                 <div class="feed-list" id="feed-list"></div>
               </aside>
             </div>
+            <span class="cursor cursor-ai" data-cursor="ai" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1.5 1 7 14.5l2.1-5.4 5.4-2.1z"/></svg><span class="cursor-tag">Paca Agent</span></span>
+            <span class="cursor cursor-human" data-cursor="human" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1.5 1 7 14.5l2.1-5.4 5.4-2.1z"/></svg><span class="cursor-tag">Mai</span></span>
           </div>
         </div>
         </div>
@@ -507,14 +507,14 @@
             </svg>
           </a>
           <a href="https://m.do.co/c/cce1c135acd1" target="_blank" rel="noopener sponsored">
-            <img src="https://opensource.nyc3.cdn.digitaloceanspaces.com/attribution/assets/PoweredByDO/DO_Powered_by_Badge_blue.svg" alt="Powered by DigitalOcean" width="150" height="32" />
+            <img src="https://opensource.nyc3.cdn.digitaloceanspaces.com/attribution/assets/PoweredByDO/DO_Powered_by_Badge_blue.svg" alt="Powered by DigitalOcean" width="150" height="32" loading="lazy" decoding="async" />
           </a>
           <a class="sponsor-virtuals" href="https://app.virtuals.io/referral?code=rXZ9nf" target="_blank" rel="noopener sponsored">
-            <img src="https://os.virtuals.io/favicon.png" alt="" width="32" height="32" />
+            <img src="assets/virtuals-logo.webp" alt="" width="32" height="32" loading="lazy" decoding="async" />
             <span>Virtuals Protocol</span>
           </a>
           <a class="sponsor-fluxion" href="https://fluxionai.world/register?source=github&campaign=github-paca&promo=PACA" target="_blank" rel="noopener sponsored" aria-label="Sponsored by Fluxion AI">
-            <img src="assets/fluxion-ai-logo.png" alt="Fluxion AI" width="157" height="32" />
+            <img src="assets/fluxion-ai-logo.webp" alt="Fluxion AI" width="157" height="32" loading="lazy" decoding="async" />
           </a>
         </div>
       </div>
@@ -1528,6 +1528,7 @@
             </tbody>
           </table>
         </div>
+        <p class="cmp-more">Using one of them today? Read what carries over and what changes: <a class="wn-link" href="/jira-alternative/">Jira</a>, <a class="wn-link" href="/trello-alternative/">Trello</a>, <a class="wn-link" href="/clickup-alternative/">ClickUp</a> or <a class="wn-link" href="/monday-alternative/">monday.com</a>.</p>
       </div>
     </section>
 
@@ -1659,24 +1660,32 @@
           <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
         </div>
         <nav class="footer-col" aria-label="Project">
-          <h4>Project</h4>
+          <h3>Project</h3>
           <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
           <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
         </nav>
         <nav class="footer-col" aria-label="Documentation">
-          <h4>Docs</h4>
+          <h3>Docs</h3>
           <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/getting-started.md" target="_blank" rel="noopener">Getting started</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/mcp-server-setup.md" target="_blank" rel="noopener">MCP server</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/install-skills.md" target="_blank" rel="noopener">Agent skills</a>
         </nav>
         <nav class="footer-col" aria-label="Community">
-          <h4>Community</h4>
+          <h3>Community</h3>
           <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
         </nav>
       </div>
       <div class="footer-base">

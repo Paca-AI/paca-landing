@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-08T14:27:47.754Z",
-  "stars": 2164,
+  "updatedAt": "2026-12-09T16:46:17.312Z",
+  "stars": 2169,
   "downloads": {
-    "total": 47433,
-    "dockerHub": 42979,
-    "ghcr": 4454
+    "total": 47926,
+    "dockerHub": 43402,
+    "ghcr": 4524
   },
   "contributors": [
     {
@@ -122,6 +122,10 @@
     {
       "login": "sinbumu",
       "id": 21115111
+    },
+    {
+      "login": "GodYtteria",
+      "id": 132059162
     },
     {
       "login": "HCH-hash",

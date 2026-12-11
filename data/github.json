@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10T18:13:12.998Z",
-  "stars": 2177,
+  "updatedAt": "2026-12-11T19:36:10.265Z",
+  "stars": 2182,
   "downloads": {
-    "total": 48348,
-    "dockerHub": 43745,
-    "ghcr": 4603
+    "total": 48837,
+    "dockerHub": 44160,
+    "ghcr": 4677
   },
   "contributors": [
     {
@@ -94,6 +94,10 @@
     {
       "login": "AyhamJo7",
       "id": 140757050
+    },
+    {
+      "login": "Galaxy-ht",
+      "id": 92734579
     },
     {
       "login": "tridev-tej",

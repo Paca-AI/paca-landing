@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-14T19:17:49.718Z",
-  "stars": 2192,
+  "updatedAt": "2026-12-15T23:08:24.496Z",
+  "stars": 2200,
   "downloads": {
-    "total": 50194,
-    "dockerHub": 45288,
-    "ghcr": 4906
+    "total": 50711,
+    "dockerHub": 45683,
+    "ghcr": 5028
   },
   "contributors": [
     {
@@ -48,6 +48,10 @@
       "id": 54643926
     },
     {
+      "login": "sant1ago-da-hanoi",
+      "id": 109862891
+    },
+    {
       "login": "dhananjay6561",
       "id": 133662894
     },
@@ -62,10 +66,6 @@
     {
       "login": "s7952452",
       "id": 62583981
-    },
-    {
-      "login": "sant1ago-da-hanoi",
-      "id": 109862891
     },
     {
       "login": "goul4rt",
@@ -164,10 +164,6 @@
       "id": 16068109
     },
     {
-      "login": "yashgupta-11",
-      "id": 133487725
-    },
-    {
       "login": "TAJD",
       "id": 11210290
     },
@@ -182,6 +178,10 @@
     {
       "login": "pujitha24",
       "id": 10557236
+    },
+    {
+      "login": "p-w",
+      "id": 1020226
     },
     {
       "login": "PavelVinogradov",

@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-15T23:08:24.496Z",
-  "stars": 2200,
+  "updatedAt": "2026-12-16T14:25:27.439Z",
+  "stars": 2202,
   "downloads": {
-    "total": 50711,
-    "dockerHub": 45683,
-    "ghcr": 5028
+    "total": 50958,
+    "dockerHub": 45849,
+    "ghcr": 5109
   },
   "contributors": [
     {
@@ -16,12 +16,12 @@
       "id": 23148275
     },
     {
-      "login": "kayahk",
-      "id": 80452889
-    },
-    {
       "login": "XAE-A-Xii",
       "id": 95303961
+    },
+    {
+      "login": "kayahk",
+      "id": 80452889
     },
     {
       "login": "gorlix",
@@ -36,6 +36,10 @@
       "id": 1434034
     },
     {
+      "login": "sant1ago-da-hanoi",
+      "id": 109862891
+    },
+    {
       "login": "nkh0x01",
       "id": 11364877
     },
@@ -48,16 +52,20 @@
       "id": 54643926
     },
     {
-      "login": "sant1ago-da-hanoi",
-      "id": 109862891
-    },
-    {
       "login": "dhananjay6561",
       "id": 133662894
     },
     {
+      "login": "Galaxy-ht",
+      "id": 92734579
+    },
+    {
       "login": "swim2sun",
       "id": 6499288
+    },
+    {
+      "login": "hedigrrr1",
+      "id": 116796824
     },
     {
       "login": "sarankumar1325",
@@ -70,14 +78,6 @@
     {
       "login": "goul4rt",
       "id": 38509926
-    },
-    {
-      "login": "hedigrrr1",
-      "id": 116796824
-    },
-    {
-      "login": "Galaxy-ht",
-      "id": 92734579
     },
     {
       "login": "Yushu-Li",
@@ -186,6 +186,10 @@
     {
       "login": "PavelVinogradov",
       "id": 331811
+    },
+    {
+      "login": "NginxL",
+      "id": 8777777
     },
     {
       "login": "Cha0os",

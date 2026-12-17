@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-16T14:25:27.439Z",
-  "stars": 2202,
+  "updatedAt": "2026-12-17T09:52:22.220Z",
+  "stars": 2204,
   "downloads": {
-    "total": 50958,
-    "dockerHub": 45849,
-    "ghcr": 5109
+    "total": 51239,
+    "dockerHub": 46031,
+    "ghcr": 5208
   },
   "contributors": [
     {
@@ -78,6 +78,10 @@
     {
       "login": "goul4rt",
       "id": 38509926
+    },
+    {
+      "login": "751836594",
+      "id": 15062343
     },
     {
       "login": "Yushu-Li",
@@ -186,6 +190,10 @@
     {
       "login": "PavelVinogradov",
       "id": 331811
+    },
+    {
+      "login": "heydryft",
+      "id": 48842933
     },
     {
       "login": "NginxL",

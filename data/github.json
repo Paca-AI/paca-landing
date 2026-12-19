@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-18T09:38:11.540Z",
-  "stars": 2206,
+  "updatedAt": "2026-12-19T09:14:17.850Z",
+  "stars": 2211,
   "downloads": {
-    "total": 51864,
-    "dockerHub": 46474,
-    "ghcr": 5390
+    "total": 52306,
+    "dockerHub": 46823,
+    "ghcr": 5483
   },
   "contributors": [
     {
@@ -40,16 +40,16 @@
       "id": 2587236
     },
     {
+      "login": "751836594",
+      "id": 15062343
+    },
+    {
       "login": "nkh0x01",
       "id": 11364877
     },
     {
       "login": "officialasishkumar",
       "id": 87874775
-    },
-    {
-      "login": "751836594",
-      "id": 15062343
     },
     {
       "login": "vhervatin",
@@ -126,6 +126,10 @@
     {
       "login": "jeeva-m-21",
       "id": 146186034
+    },
+    {
+      "login": "PHLIH",
+      "id": 150607401
     },
     {
       "login": "megazoll",

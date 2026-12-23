@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-22T10:15:15.199Z",
-  "stars": 2218,
+  "updatedAt": "2026-12-23T10:01:18.124Z",
+  "stars": 2223,
   "downloads": {
-    "total": 53704,
-    "dockerHub": 47855,
-    "ghcr": 5849
+    "total": 54316,
+    "dockerHub": 48334,
+    "ghcr": 5982
   },
   "contributors": [
     {
@@ -24,7 +24,7 @@
       "id": 80452889
     },
     {
-      "login": "751836594",
+      "login": "junwen-lu",
       "id": 15062343
     },
     {
@@ -44,6 +44,10 @@
       "id": 2587236
     },
     {
+      "login": "Galaxy-ht",
+      "id": 92734579
+    },
+    {
       "login": "nkh0x01",
       "id": 11364877
     },
@@ -60,12 +64,12 @@
       "id": 33902750
     },
     {
-      "login": "Galaxy-ht",
-      "id": 92734579
-    },
-    {
       "login": "dhananjay6561",
       "id": 133662894
+    },
+    {
+      "login": "hedigrrr1",
+      "id": 116796824
     },
     {
       "login": "goul4rt",
@@ -74,10 +78,6 @@
     {
       "login": "swim2sun",
       "id": 6499288
-    },
-    {
-      "login": "hedigrrr1",
-      "id": 116796824
     },
     {
       "login": "sarankumar1325",
@@ -100,136 +100,136 @@
       "id": 254387816
     },
     {
-      "login": "claude",
-      "id": 81847
-    },
-    {
-      "login": "phootako630",
-      "id": 114458211
-    },
-    {
-      "login": "lukeab",
-      "id": 265588
+      "login": "nkmakes",
+      "id": 69584238
     },
     {
       "login": "chavanRk",
       "id": 109240176
     },
     {
-      "login": "nkmakes",
-      "id": 69584238
+      "login": "lukeab",
+      "id": 265588
     },
     {
-      "login": "AyhamJo7",
-      "id": 140757050
+      "login": "phootako630",
+      "id": 114458211
     },
     {
-      "login": "tridev-tej",
-      "id": 188414140
-    },
-    {
-      "login": "tlq5l",
-      "id": 186405119
-    },
-    {
-      "login": "megazoll",
-      "id": 347306
-    },
-    {
-      "login": "PHLIH",
-      "id": 150607401
-    },
-    {
-      "login": "jeeva-m-21",
-      "id": 146186034
-    },
-    {
-      "login": "laithalenooz",
-      "id": 71704013
-    },
-    {
-      "login": "octo-patch",
-      "id": 266937838
-    },
-    {
-      "login": "rzea",
-      "id": 9065326
+      "login": "claude",
+      "id": 81847
     },
     {
       "login": "sinbumu",
       "id": 21115111
     },
     {
-      "login": "GodYtteria",
-      "id": 132059162
+      "login": "rzea",
+      "id": 9065326
     },
     {
-      "login": "HCH-hash",
-      "id": 278330872
+      "login": "octo-patch",
+      "id": 266937838
     },
     {
-      "login": "Cha0os",
-      "id": 6191763
+      "login": "laithalenooz",
+      "id": 71704013
     },
     {
-      "login": "mursalhayat1",
-      "id": 325261834
+      "login": "jeeva-m-21",
+      "id": 146186034
     },
     {
-      "login": "NginxL",
-      "id": 8777777
+      "login": "PHLIH",
+      "id": 150607401
     },
     {
-      "login": "heydryft",
-      "id": 48842933
+      "login": "megazoll",
+      "id": 347306
     },
     {
-      "login": "PavelVinogradov",
-      "id": 331811
+      "login": "tlq5l",
+      "id": 186405119
     },
     {
-      "login": "p-w",
-      "id": 1020226
+      "login": "tridev-tej",
+      "id": 188414140
     },
     {
-      "login": "pujitha24",
-      "id": 10557236
+      "login": "AyhamJo7",
+      "id": 140757050
     },
     {
-      "login": "RiccardoBifulco",
-      "id": 154237075
-    },
-    {
-      "login": "Soham1660",
-      "id": 73072748
-    },
-    {
-      "login": "TAJD",
-      "id": 11210290
-    },
-    {
-      "login": "beastyrabbit",
-      "id": 16068109
-    },
-    {
-      "login": "gioboa",
-      "id": 35845425
-    },
-    {
-      "login": "hieuvu0611",
-      "id": 162115380
-    },
-    {
-      "login": "khushvir",
-      "id": 25701322
+      "login": "x0doit",
+      "id": 79484567
     },
     {
       "login": "prakruthi2411",
       "id": 308632160
     },
     {
-      "login": "x0doit",
-      "id": 79484567
+      "login": "khushvir",
+      "id": 25701322
+    },
+    {
+      "login": "hieuvu0611",
+      "id": 162115380
+    },
+    {
+      "login": "gioboa",
+      "id": 35845425
+    },
+    {
+      "login": "beastyrabbit",
+      "id": 16068109
+    },
+    {
+      "login": "TAJD",
+      "id": 11210290
+    },
+    {
+      "login": "Soham1660",
+      "id": 73072748
+    },
+    {
+      "login": "RiccardoBifulco",
+      "id": 154237075
+    },
+    {
+      "login": "pujitha24",
+      "id": 10557236
+    },
+    {
+      "login": "p-w",
+      "id": 1020226
+    },
+    {
+      "login": "PavelVinogradov",
+      "id": 331811
+    },
+    {
+      "login": "heydryft",
+      "id": 48842933
+    },
+    {
+      "login": "NginxL",
+      "id": 8777777
+    },
+    {
+      "login": "mursalhayat1",
+      "id": 325261834
+    },
+    {
+      "login": "Cha0os",
+      "id": 6191763
+    },
+    {
+      "login": "HCH-hash",
+      "id": 278330872
+    },
+    {
+      "login": "GodYtteria",
+      "id": 132059162
     }
   ]
 }

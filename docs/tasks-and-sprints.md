@@ -48,6 +48,8 @@ The `/paca-board` [agent skill](/docs/agent-skills/) can propose a setup from a 
 
 **Home** and **My work** collect your tasks from every project. **Initiatives** group outcomes that work in several projects contributes to.
 
+The **Projects** page lists the projects you can open, and project groups keep related ones together. With the right permissions you can create, rename and delete groups, and move a project into one from its menu; deleting a group keeps its projects. Stars are your own: a project you star appears under **Starred** for you alone.
+
 ## Faster ways to work
 
 - [Keyboard shortcuts](/docs/keyboard-shortcuts/) move between pages and act on the task under your pointer.

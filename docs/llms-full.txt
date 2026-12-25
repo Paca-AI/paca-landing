@@ -1,0 +1,3194 @@
+# Paca documentation
+
+> Every page of https://paca-ai.org/docs/ in one file. Paca is a free, open-source (Apache-2.0), self-hosted project management platform where AI agents and humans work as one team.
+
+---
+
+# Paca documentation
+
+Source: https://paca-ai.org/docs/ (last updated 2026-12-25)
+
+Paca is a free, open-source (Apache-2.0), self-hosted project management platform where AI agents and people work on the same board. These guides cover installing it, using it, connecting coding agents and running it for a team.
+
+## Install in one line
+
+On a Linux server with Docker, this downloads the installer, asks a few questions and starts Paca:
+
+```bash
+curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash
+```
+
+Then follow the [quickstart](https://paca-ai.org/docs/quickstart/) to create your first project. On Kubernetes, use the [Helm chart](https://paca-ai.org/docs/kubernetes/) instead.
+
+## What do you want to do?
+
+| I want to… | Read |
+|---|---|
+| Run Paca on my own server | [Install](https://paca-ai.org/docs/install/), [configuration](https://paca-ai.org/docs/configuration/), [upgrades and backups](https://paca-ai.org/docs/upgrade-and-backup/) |
+| Plan and track work | [Tasks and sprints](https://paca-ai.org/docs/tasks-and-sprints/), [documents and files](https://paca-ai.org/docs/documents-and-files/) |
+| Put an AI agent on the team | [How agents work](https://paca-ai.org/docs/agents/), [run Claude Code, Codex or Gemini CLI](https://paca-ai.org/docs/coding-agents/) |
+| Work from a terminal or a script | [Paca CLI](https://paca-ai.org/docs/cli/), [command reference](https://paca-ai.org/docs/cli/commands/) |
+| Connect Claude or another MCP client | [MCP server](https://paca-ai.org/docs/mcp-server/), [agent skills](https://paca-ai.org/docs/agent-skills/) |
+| Control who can do what | [Roles and permissions](https://paca-ai.org/docs/roles-and-permissions/), [single sign-on](https://paca-ai.org/docs/single-sign-on/), [account security](https://paca-ai.org/docs/security/) |
+| Build a plugin | [Plugin SDK](https://paca-ai.org/docs/plugin-sdk/), [your first plugin](https://paca-ai.org/docs/plugin-sdk/quickstart/) |
+
+## Questions
+
+### Is Paca free?
+
+Yes. Paca is a non-profit, community-owned project under the Apache-2.0 license. There are no paid editions and no paywalled features.
+
+### Is there a hosted version of Paca?
+
+No. You run Paca on your own infrastructure, with Docker Compose or Kubernetes, and your data stays there.
+
+### Which AI agents work with Paca?
+
+Built-in agents that call a model API with your key, coding CLIs you run on your own computer (Claude Code, Codex, Gemini CLI, OpenCode, Goose or any Agent Client Protocol server), CLI agents inside Paca environments, and any MCP client.
+
+### Can I read these docs as plain text?
+
+Yes. Add `.md` to a page's address, for example `/docs/install.md`, or read [every page in one file](https://paca-ai.org/docs/llms-full.txt).
+
+---
+
+# Paca quickstart
+
+Source: https://paca-ai.org/docs/quickstart/ (last updated 2026-12-25)
+
+This takes you from a fresh install to a project with tasks, teammates and an agent. You need a running instance; see [install](https://paca-ai.org/docs/install/).
+
+## 1. Sign in
+
+Open your Paca address and sign in as `admin` (or your `ADMIN_USERNAME`) with the password from the installer or from `.env`.
+
+## 2. Create a project
+
+Choose **New project** in the project switcher. A new project starts with:
+
+- Task types **Task**, **Bug**, **Story** and **Epic**.
+- Statuses **Refinement**, **Backlog**, **Todo**, **In Progress** and **Done**.
+- Project roles **Admin**, **Editor**, **Analyst** and **Viewer**.
+
+Change types, statuses and custom fields under **Settings** in the project.
+
+## 3. Add work and start a sprint
+
+Add tasks in the **Product backlog**. Each one gets a key from the project's prefix, such as `PACA-12`, that you can quote anywhere. Then create a sprint, move tasks into it and start it. More in [tasks and sprints](https://paca-ai.org/docs/tasks-and-sprints/).
+
+## 4. Invite your team
+
+1. In **Administration → Users**, choose **New User**. Paca generates a temporary password that the person changes at first sign-in.
+2. In the project, open **Team**, choose **Add Member** and give them a role.
+
+You can instead let people sign in with your identity provider through [single sign-on](https://paca-ai.org/docs/single-sign-on/).
+
+## 5. Add an AI agent
+
+Open **Agents** in the project and create one. Pick how it runs:
+
+- **LLM (API key)**: Paca calls a model API with your key and runs the agent in a sandbox on your server.
+- **ACP (local CLI)**: a coding CLI on your own computer, such as Claude Code, does the work. See [run your coding agent](https://paca-ai.org/docs/coding-agents/).
+- **Provider CLI**: Claude Code, Codex, Cursor or Gemini CLI inside a Paca [environment](https://paca-ai.org/docs/environments/).
+
+Then assign it a task or mention it in a comment. More in [how agents work](https://paca-ai.org/docs/agents/).
+
+## Work from the terminal
+
+The [Paca CLI](https://paca-ai.org/docs/cli/) does the same things from a shell:
+
+```bash
+paca auth login --server https://paca.example.com
+paca task list --project PACA --status "In Progress"
+```
+
+---
+
+# Tasks, sprints and views in Paca
+
+Source: https://paca-ai.org/docs/tasks-and-sprints/ (last updated 2026-12-25)
+
+Each project has a product backlog, sprints and a shared set of tasks. People and agents work on the same tasks, and changes appear on every open screen as they happen.
+
+## Tasks
+
+A task has a type, a status, assignees, a priority, dates, story points, tags and your own custom fields. It can have:
+
+- an **epic** and **subtasks**;
+- **comments** with @mentions of people and agents;
+- **attachments**;
+- **links** to other tasks: blocking, blocked, related or duplicate;
+- **branches and pull requests**, once the project has a [linked repository](https://paca-ai.org/docs/git-integration/).
+
+Every change to a task is kept in its activity history, with a before and after comparison and one-click revert.
+
+## Backlog and sprints
+
+The **product backlog** holds work that is not in a sprint. Create a sprint, move tasks into it, start it and complete it when it ends. The **timeline** shows tasks across dates, with dependencies.
+
+## Views
+
+Add as many views as you need to the backlog, the timeline or a sprint. Each one saves its own settings.
+
+| Layout | Use it for |
+|---|---|
+| Board | Moving work through columns by drag and drop |
+| Table | Reading and editing many fields at once |
+| Gantt | A roadmap with dependency arrows; drag to reschedule |
+| Calendar | Month, week and day, with a panel for undated tasks |
+| Note | A single document inside the view |
+| Plugin | A layout added by a [plugin](https://paca-ai.org/docs/plugins/) |
+
+In view settings, choose what to **column by**, add **swimlanes**, **sort by** a field, total a number field, choose which fields show and filter with quick filters.
+
+## Shape it to your process
+
+In the project's **Settings**, edit **Task Types**, **Task Statuses** and **Custom Fields**. Each status belongs to a category, which is how Paca knows what is still being refined, what is in progress and what is done. Automations and roles can use these.
+
+The `/paca-board` [agent skill](https://paca-ai.org/docs/agent-skills/) can propose a setup from a description of how your team works.
+
+## Across projects
+
+**Home** and **My work** collect your tasks from every project. **Initiatives** group outcomes that work in several projects contributes to.
+
+## Faster ways to work
+
+- [Keyboard shortcuts](https://paca-ai.org/docs/keyboard-shortcuts/) move between pages and act on the task under your pointer.
+- [`paca task`](https://paca-ai.org/docs/cli/commands/#paca-task) lists, creates and edits tasks from a terminal.
+- [Automations](https://paca-ai.org/docs/automation/) update tasks when something happens.
+
+---
+
+# Documents and files in Paca
+
+Source: https://paca-ai.org/docs/documents-and-files/ (last updated 2026-12-25)
+
+Specs, designs and uploads live in the same project as the work, where people and agents can read them. Documents and files share one folder tree.
+
+## Documents
+
+Several people and agents can edit one document at once. Documents support Mermaid diagrams, keep earlier versions you can return to and record a history of changes. Keeping system design documents here gives agents the context they need before they act.
+
+## Work on documents as local files
+
+The [CLI](https://paca-ai.org/docs/cli/) mirrors documents to Markdown so you can use your own editor. Paca detects conflicting edits instead of overwriting them.
+
+```bash
+paca doc read Guides/Deploying
+paca doc write Notes/Today --file notes.md
+paca doc pull      # mirror the project's documents to Markdown files
+```
+
+`doc pull`, `push`, `edit` and `grep` need Node.js 22 or later.
+
+## Files
+
+Open **Files** in a project, or the global **Files** page for everything you may read. You can:
+
+- upload files and folders by drag and drop, up to 5 GiB per file;
+- preview PDF, Office, image, text, code, video and audio files in the browser (files over 50 MiB download instead);
+- search by name and type, star files and find recent ones;
+- restore deleted files from the trash for 30 days.
+
+Each project has locked folders for task attachments, document files and annotation screenshots, so every upload can be found. Deleting a file that a task or document still uses removes it for good, after Paca asks you to confirm.
+
+## Permissions
+
+`docs:read` and `docs:write` control documents, `files:read` and `files:write` control files. See [roles and permissions](https://paca-ai.org/docs/roles-and-permissions/).
+
+---
+
+# Automate work in Paca
+
+Source: https://paca-ai.org/docs/automation/ (last updated 2026-12-25)
+
+An automation is a graph: a **trigger** starts it, **conditions** choose a branch and **actions** do the work. You draw it on the project's **Automation** page and can read every run step by step.
+
+## Triggers
+
+| Group | Triggers |
+|---|---|
+| Tasks | Task created, status changed, assignee changed, priority changed, tag added, field changed, comment added, link added, attachment added, subtask changed |
+| Time | Due date reached, cron schedule (UTC) |
+| Dependencies | Predecessors done |
+| Sprints | Sprint created, started, completed, deleted |
+| Outside | Webhook with a secret token |
+
+[Plugins](https://paca-ai.org/docs/plugins/) can add their own.
+
+## Actions
+
+Update a task, create a subtask, link tasks, add a comment, send a notification, update or complete a sprint, wait, call an HTTP API or trigger an AI agent with your own prompt. An action can reach related work, such as a task's parent, subtasks or the tasks it blocks.
+
+## Read what happened
+
+**Run history** shows each step of every run. The **Dependency map** shows how automations connect tasks across the project.
+
+## Permissions to grant with care
+
+Automations run with the system's authority: they are not checked against anyone's roles. Whoever holds `workflows:write` can change tasks and sprints, start any agent in the project and send HTTP requests from your server. Grant it as carefully as the access it opens.
+
+## Build one from a description
+
+With the [MCP server](https://paca-ai.org/docs/mcp-server/) connected, the `/paca-automation` [skill](https://paca-ai.org/docs/agent-skills/) designs and fixes automations from a plain-English request. From a terminal, see [`paca automation`](https://paca-ai.org/docs/cli/commands/#paca-automation).
+
+---
+
+# Paca keyboard shortcuts
+
+Source: https://paca-ai.org/docs/keyboard-shortcuts/ (last updated 2026-12-25)
+
+Press `Ctrl` + `/` (`⌘` + `/` on macOS) in Paca to see this list. Below, **Mod** means `⌘` on macOS and `Ctrl` elsewhere. Shortcuts do nothing while you are typing in a field.
+
+## Go to a page
+
+| Shortcut | Opens |
+|---|---|
+| `Mod` + `Shift` + `H` | Home |
+| `Mod` + `I` | Product backlog |
+| `Mod` + `Shift` + `A` | Active sprint |
+| `Mod` + `Shift` + `L` | Timeline |
+| `Mod` + `D` | Documents |
+| `Mod` + `G` | Agents |
+| `Mod` + `Shift` + `X` | Conversations |
+| `Mod` + `Shift` + `W` | Automation |
+| `Mod` + `J` | Team |
+| `Mod` + `Shift` + `,` | Project settings |
+
+## On a backlog, sprint or timeline
+
+| Shortcut | Action |
+|---|---|
+| `Mod` + `[` or `]` | Previous or next view |
+| `Mod` + `F` | Search tasks |
+| `Mod` + `Shift` + `F` | Show or hide view settings |
+| `Mod` + `Enter` | Add a task |
+
+## On the task under your pointer
+
+| Shortcut | Action |
+|---|---|
+| `Mod` + `O` | Open it |
+| `Mod` + `E` | Choose its epic |
+| `Mod` + `←` or `→` | Move it to the previous or next column |
+| `Mod` + `Backspace` | Delete it |
+
+Right-click a task for status, assignee, type and priority.
+
+## Everywhere
+
+| Shortcut | Action |
+|---|---|
+| `Mod` + `K` | Search everywhere |
+| `Mod` + `B` | Show or hide the sidebar |
+| `Mod` + `S` | Save the description or document you are editing |
+| `Esc` | Close the dialog or search |
+
+---
+
+# Paca browser extension for page comments
+
+Source: https://paca-ai.org/docs/browser-extension/ (last updated 2026-12-25)
+
+The browser extension lets you comment on an element of a running [environment](https://paca-ai.org/docs/environments/) preview, then turn the comment into a task. Console errors and failed requests are captured with it.
+
+## Install
+
+The extension is not on the Chrome Web Store. Each release ships it as a zip.
+
+1. Download [paca-extension.zip](https://github.com/Paca-AI/paca/releases/latest/download/paca-extension.zip) and unzip it.
+2. Open `chrome://extensions`, turn on **Developer mode** and choose **Load unpacked**, then pick the `paca-extension` folder.
+3. Sign in to Paca in a normal tab.
+
+Open a forwarded preview and the toolbar appears. There is nothing else to configure and the extension never reads your sign-in token.
+
+## When the toolbar does not appear
+
+The preview must be on the same host name as Paca, on a different port. Set `PORT_FORWARD_HOST` to the host name your Paca app uses.
+
+## Why it asks for access to all sites
+
+A self-hosted Paca can be at any address, so the extension requests access to all sites. It stays inactive unless it finds the cookie your Paca instance sets.
+
+## Update
+
+Download the new zip over the same folder and click reload on the extension's card.
+
+---
+
+# Roles and permissions in Paca
+
+Source: https://paca-ai.org/docs/roles-and-permissions/ (last updated 2026-12-25)
+
+Nothing is allowed in Paca unless a role allows it. A role is a policy made of statements that allow or deny actions on resources, the same model for people, agents and service accounts.
+
+## The rules
+
+1. Permissions are the sum of what each of your roles allows.
+2. A `Deny` limits only the role that contains it.
+3. Role names mean nothing; only the policy counts.
+4. A change applies on the next request.
+
+## Where a role applies
+
+| Attached | Where you set it | Reaches |
+|---|---|---|
+| Platform-wide | Administration | Everything the role's resources name |
+| To one project | The project's **Team** page | That project only |
+
+New projects come with **Admin**, **Editor**, **Analyst** and **Viewer** roles. The workspace starts with `SUPER_ADMIN`, `ADMIN` and `USER`.
+
+## A policy
+
+Edit roles as a permission list, or as JSON with autocomplete and validation.
+
+```json
+{
+  "version": "2026-10-01",
+  "statements": [
+    { "effect": "Allow",
+      "actions": ["tasks:read", "sprints:read"],
+      "resources": ["project/<projectId>/*"] },
+    { "effect": "Deny",
+      "actions": ["environments:connect"],
+      "resources": ["project/*/environment/*"] }
+  ]
+}
+```
+
+Actions are written `domain:verb`, such as `tasks:write` or `docs:read`. Conditions narrow a statement, for example to one sprint.
+
+## Treat these as full access
+
+`roles:write`, `roles:assign` (unscoped), `settings.sso:write` and `settings.security:write` let their holder give themselves anything.
+
+## Read more
+
+- [Writing roles and policies](https://github.com/Paca-AI/paca/blob/master/docs/guides/roles-and-policies.md), with worked examples such as read-only access or restricting an agent.
+- [How a request is decided](https://github.com/Paca-AI/paca/blob/master/docs/guides/iam-authorization.md), with every action and resource.
+
+---
+
+# Single sign-on (OpenID Connect) in Paca
+
+Source: https://paca-ai.org/docs/single-sign-on/ (last updated 2026-12-25)
+
+Paca signs people in with any OpenID Connect identity provider: Google Workspace, Microsoft Entra ID, Okta, Keycloak, Authentik, Auth0, GitLab and others. Password sign-in keeps working unless you turn on SSO-only mode.
+
+## Before you start
+
+Set `PUBLIC_URL` to the address people use and `ENCRYPTION_KEY` so client secrets are encrypted. Adding providers needs `settings.sso:write`, which only `SUPER_ADMIN` holds by default.
+
+## Add a provider
+
+1. Go to **Administration → Settings → Single sign-on (SSO)**, choose **Add provider** and name it.
+2. Copy the callback URL shown, `{PUBLIC_URL}/api/v1/auth/sso/{slug}/callback`.
+3. At your identity provider, create an OpenID Connect web application with that redirect URI.
+4. Enter the issuer URL, client ID and client secret in Paca and save.
+
+| Provider | Issuer URL |
+|---|---|
+| Google | `https://accounts.google.com` |
+| Microsoft Entra ID | `https://login.microsoftonline.com/{tenant-id}/v2.0` |
+| Okta | `https://{your-org}.okta.com` |
+| Keycloak | `https://{host}/realms/{realm}` |
+| GitLab | `https://gitlab.com` |
+
+## Options
+
+| Option | Effect |
+|---|---|
+| Create accounts automatically | A first-time user gets an account with the default role |
+| Link existing accounts by email | A verified email that matches signs in as that account. Only for providers you fully trust |
+| Allowed email domains | Limits who may sign in |
+| Require a group or role | Only people whose ID token carries an allowed group may sign in |
+
+Microsoft Entra ID does not send `email_verified`. Add the `email` and `xms_edov` optional claims to the ID token, or emails are treated as unverified.
+
+## SSO-only mode
+
+Turn it on under **Administration → Settings → Login security**. Password sign-in is then refused for every account except the default administrator, who signs in at `/?admin=1` if your identity provider is down.
+
+## Errors
+
+A failed sign-in returns to the sign-in page with `?sso_error=` and a code such as `exchange_failed` (usually a wrong secret or redirect URI) or `no_account`. Every code is listed in the [SSO guide](https://github.com/Paca-AI/paca/blob/master/docs/guides/sso-oidc.md).
+
+---
+
+# Account security in Paca
+
+Source: https://paca-ai.org/docs/security/ (last updated 2026-12-25)
+
+Each person protects their account under **Account → Security**, and administrators can require the protections for chosen roles.
+
+## Protect your account
+
+| Feature | What it does |
+|---|---|
+| Two-step verification | A code from an authenticator app after your password, with one-time recovery codes |
+| Passkeys | Fingerprint, face, screen lock or security key as the second step |
+| Signed-in devices | Every browser and device signed in to your account; sign any of them out |
+| Connected apps | Apps you let use Paca with OAuth, including MCP clients, the CLI and agents on your computers; disconnect any of them |
+| API keys | Keys for scripts, under **Account → API keys** |
+
+## Require it for a team
+
+In **Administration → Settings → Login security**, choose the protected roles and:
+
+- require two-step verification before password sign-in;
+- limit password sign-in to an IP allow-list;
+- turn on [SSO-only sign-in](https://paca-ai.org/docs/single-sign-on/).
+
+Sign-in attempts are rate limited, and accounts lock after repeated failures.
+
+## Protect the server
+
+- Serve Paca over [HTTPS](https://paca-ai.org/docs/install/#https).
+- Keep `ENCRYPTION_KEY` set and backed up.
+- Do not expose the database, cache or object storage.
+
+## Report a vulnerability
+
+Follow the [security policy](https://github.com/Paca-AI/paca/blob/master/SECURITY.md). Please do not open a public issue.
+
+---
+
+# Extend Paca with plugins
+
+Source: https://paca-ai.org/docs/plugins/ (last updated 2026-12-25)
+
+Paca keeps a small core and adds the rest through plugins. A plugin can add views and panels, API routes, automation nodes, MCP tools and agent skills.
+
+## Install a plugin
+
+Open **Administration → Plugins → Marketplace** and install the plugin you want. If it asks for the key that decrypts stored secrets, you are asked to approve that first.
+
+## Official plugins
+
+| Plugin | Adds |
+|---|---|
+| GitHub | GitHub App or token connections, repository access and webhooks |
+| GitLab | Access-token identities, project access and webhooks |
+| Gitea / Forgejo | Access-token identities and repository access |
+| Bitbucket Cloud | API-token and access-token identities and repository access |
+| BDD Scenarios | Given, When, Then acceptance criteria on tasks |
+| Checklist | Named checklists on tasks |
+| Dashboard | Panels with charts, tables and text |
+| Time Logging | Time on tasks, with totals per member |
+| Webhooks | HTTP webhooks on task activity |
+| SMTP Email | Invites, assignments and mentions through your mail server |
+
+## What a plugin can reach
+
+Install only plugins you trust. Backend code runs as WebAssembly with no access to the server's files and no direct network access, but it is not limited to one project: it can read data across all of them. Screens run in the web app itself. A plugin cannot reach private network addresses unless you list the host in `PLUGIN_FETCH_PRIVATE_HOSTS`.
+
+[What installing a plugin trusts it with](https://paca-ai.org/docs/plugin-sdk/#what-installing-a-plugin-trusts-it-with) has the details.
+
+## Build one
+
+The [Plugin SDK](https://paca-ai.org/docs/plugin-sdk/) docs take you from the example plugin to the marketplace.
+
+---
+
+# Install Paca with Docker Compose
+
+Source: https://paca-ai.org/docs/install/ (last updated 2026-12-25)
+
+The install script is the quickest way to self-host Paca. It downloads the Compose file and Caddyfile of the latest release, writes a `.env` with strong random secrets and starts the stack. You do not need to clone the repository.
+
+## Requirements
+
+- A Linux server with Docker and Docker Compose.
+- For HTTPS on a public domain: DNS pointing at the server, with ports 80 and 443 reachable from the internet.
+
+## Run the installer
+
+```bash
+curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh -o install.sh
+bash install.sh
+```
+
+The installer asks about the database, storage, address and HTTPS, and AI agents. It installs into `./paca` and prints the web address and admin username at the end. If it generated the admin password or encryption key, it prints them too.
+
+> **Save your encryption key.** `ENCRYPTION_KEY` in `.env` encrypts stored API keys and plugin secrets. You need the same key to restore or move the database.
+
+Next: [sign in and create your first project](https://paca-ai.org/docs/quickstart/).
+
+## Unattended install
+
+Set `PACA_YES=1` to skip every prompt. It is required for CI, scripts and AI agents, because without it the script waits for keyboard input.
+
+```bash
+PACA_YES=1 bash <(curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh)
+```
+
+Set variables to change the defaults:
+
+```bash
+PACA_YES=1 \
+PACA_ADDRESS=paca.example.com \
+ADMIN_PASSWORD='a-strong-password' \
+bash install.sh
+```
+
+| Variable | What it sets | Default |
+|---|---|---|
+| `PACA_DIR` | Installation directory | `./paca` |
+| `PACA_VERSION` | Release to install | `latest` |
+| `PACA_ADDRESS` | Domain or IP address Paca is reached at | `localhost` |
+| `PACA_HTTPS` | `yes` or `no` (ignored for `localhost`) | `yes` |
+| `ADMIN_USERNAME` | First administrator | `admin` |
+| `ADMIN_PASSWORD` | Its password, at least 8 characters | generated |
+| `DATABASE_URL` | Use an external PostgreSQL | bundled PostgreSQL |
+| `REDIS_URL` | Use an external Redis or Valkey | bundled Valkey |
+| `STORAGE_PROVIDER` | `rustfs` or `s3` for files | `rustfs` |
+| `PACA_AGENT_RUNNER` | Include the service that runs agents | `yes` |
+| `PACA_REMOTE_MCP` | Serve `/mcp` for [Claude connectors](https://paca-ai.org/docs/mcp-server/) | `yes` |
+
+Every other setting is listed in [configuration](https://paca-ai.org/docs/configuration/).
+
+## HTTPS
+
+Give the installer a real domain and Caddy gets and renews a Let's Encrypt certificate. For an IP address or a private name, Caddy signs one with its own local authority, and browsers will warn that it is not trusted. Choose plain HTTP when another proxy in front of Paca already handles TLS.
+
+## Manual Docker Compose setup
+
+Use this if you prefer to write `.env` yourself. Download the two files:
+
+```bash
+mkdir -p paca/caddy && cd paca
+curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/docker-compose.yml -o docker-compose.yml
+curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/Caddyfile -o caddy/Caddyfile
+```
+
+Create `.env` next to them. Generate each secret with `openssl rand -hex 32`.
+
+```bash
+JWT_SECRET=
+ADMIN_PASSWORD=
+POSTGRES_PASSWORD=
+VALKEY_PASSWORD=
+STORAGE_ACCESS_KEY_ID=
+STORAGE_SECRET_ACCESS_KEY=
+INTERNAL_API_KEY=
+ENCRYPTION_KEY=
+PUBLIC_URL=http://your-domain-or-ip
+```
+
+Start the stack:
+
+```bash
+docker compose --env-file .env up -d
+```
+
+To leave a bundled service out, scale it to zero, for example with an external database and no agents:
+
+```bash
+docker compose --env-file .env up -d --scale postgres=0 --scale agent-runner=0
+```
+
+## Questions
+
+### How do I install Paca without answering prompts?
+
+Run the installer with `PACA_YES=1`. Every unset value gets a safe default and random secrets are generated.
+
+### Where does the installer keep my settings?
+
+In `.env` inside the installation directory (`./paca` unless you set `PACA_DIR`). Running the installer again keeps that file.
+
+### Does Paca run on ARM servers?
+
+Yes. Release images are built for amd64 and ARM64.
+
+---
+
+# Deploy Paca on Kubernetes with Helm
+
+Source: https://paca-ai.org/docs/kubernetes/ (last updated 2026-12-25)
+
+The Paca Helm chart deploys the same services as the Docker Compose stack: PostgreSQL, Valkey, object storage, the API, web and realtime services, a gateway and the agent runner. It is published as an OCI artifact, so you do not need the repository.
+
+## Install the chart
+
+1. Create a values file with your address and secrets. The chart refuses to render without them.
+
+```yaml
+publicUrl: "https://paca.example.com"
+
+secrets:
+  jwtSecret: "<openssl rand -hex 32>"
+  adminPassword: "<a strong password>"
+  encryptionKey: "<openssl rand -hex 32>"       # exactly 64 hex characters
+  internalApiKey: "<openssl rand -hex 32>"
+  postgresPassword: "<a strong password>"
+  valkeyPassword: "<openssl rand -hex 32>"
+  oauthHmacSecret: "<openssl rand -base64 48>"  # lets the CLI sign in with OAuth
+
+rustfs:
+  secret:
+    rustfs:
+      access_key: "<access key>"
+      secret_key: "<secret key>"
+```
+
+2. Install into its own namespace.
+
+```bash
+kubectl create namespace paca
+helm install paca oci://ghcr.io/paca-ai/charts/paca -n paca -f my-values.yaml
+```
+
+Add `--version` with a [release number](https://github.com/Paca-AI/paca/releases) without the leading `v` to pin a version.
+
+3. Expose it: set `ingress.enabled: true` with `ingress.host`, or set `gateway.service.type: LoadBalancer`.
+
+## Use your own database, cache or storage
+
+| Service | Turn off the bundled one | Point at yours |
+|---|---|---|
+| PostgreSQL | `postgres.enabled: false` | `externalDatabaseUrl` |
+| Valkey or Redis | `valkey.enabled: false` | `externalRedisUrl` |
+| Object storage | `rustfs.enabled: false` and `storage.provider: s3` | `storage.endpoint` and storage credentials |
+
+## Agent sandboxes
+
+On Kubernetes, each agent conversation runs as a Job in a dedicated namespace (`<release-name>-sandbox` by default), and the chart grants the agent runner access to that namespace only. Sandbox containers run as root, so the namespace needs the Baseline Pod Security Standard or looser. Agents that are allowed to run Docker need a privileged sidecar; set `agentRunner.sandbox.dockerInSandbox: false` if your cluster forbids it.
+
+## Remote MCP
+
+Set `mcp.enabled: true` to serve `/mcp` for [Claude connectors](https://paca-ai.org/docs/mcp-server/). It needs an https `publicUrl` and `secrets.oauthHmacSecret`.
+
+## Backups
+
+The chart has no backup job. Use your cluster's own tooling for PostgreSQL and object storage, and keep a copy of `encryptionKey`.
+
+## Reference
+
+Every value is documented in the [chart's README](https://github.com/Paca-AI/paca/blob/master/deploy/helm/README.md) and listed on [Artifact Hub](https://artifacthub.io/packages/helm/paca/paca).
+
+---
+
+# Paca configuration reference
+
+Source: https://paca-ai.org/docs/configuration/ (last updated 2026-12-25)
+
+A Docker Compose install reads its settings from `.env` in the installation directory. Edit the file, then apply it with `docker compose --env-file .env up -d`. Helm uses [values](https://paca-ai.org/docs/kubernetes/) for the same settings.
+
+## Address and HTTPS
+
+| Variable | What it does |
+|---|---|
+| `PUBLIC_URL` | The address people use, with no trailing slash. Sign-in callbacks, passkeys and OAuth are built from it |
+| `SITE_ADDRESS` | Domain or IP address Caddy should serve with HTTPS. Unset or `:80` serves plain HTTP |
+| `COOKIE_SECURE` | `true` when Paca is served over HTTPS |
+| `CORS_ORIGINS` | Extra origins allowed to open the live-update connection with your session, for example when the web app is served from elsewhere |
+| `GIT_WEBHOOK_PUBLIC_URL` | Where Git platforms send webhooks, if it differs from `PUBLIC_URL` |
+| `PASSKEY_RP_ID` | Set only to share passkeys across subdomains. Changing it invalidates registered passkeys |
+
+## Secrets
+
+| Variable | What it does |
+|---|---|
+| `JWT_SECRET` | Signs sessions |
+| `ENCRYPTION_KEY` | 64 hex characters. Encrypts model API keys and plugin secrets at rest. Back it up |
+| `INTERNAL_API_KEY` | Shared between the API and the agent runner. Required even without the agent runner |
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | The first administrator. Changing the password here does not change an existing account |
+
+## Database, cache and storage
+
+| Variable | What it does |
+|---|---|
+| `DATABASE_URL` | External PostgreSQL. Scale the bundled `postgres` to 0 |
+| `POSTGRES_PASSWORD` | Password of the bundled PostgreSQL |
+| `REDIS_URL` | External Redis 6.2+ or Valkey. Scale the bundled `valkey` to 0 |
+| `VALKEY_PASSWORD` | Password of the bundled Valkey |
+| `STORAGE_PROVIDER` | `rustfs` (bundled) or `s3` |
+| `STORAGE_BUCKET`, `STORAGE_REGION` | Where files go |
+| `STORAGE_ACCESS_KEY_ID`, `STORAGE_SECRET_ACCESS_KEY` | Storage credentials. With S3, leave both empty to use the server's IAM role |
+| `BACKUP_ENABLED`, `BACKUP_DIR`, `BACKUP_CRON`, `BACKUP_RETENTION_DAYS` | [Database backups](https://paca-ai.org/docs/upgrade-and-backup/) |
+
+## OAuth sign-in and remote MCP
+
+The install and upgrade scripts turn OAuth on when `PUBLIC_URL` is https or a loopback address. It is how the [CLI](https://paca-ai.org/docs/cli/), agents on your computer and Claude connectors sign in.
+
+| Variable | What it does |
+|---|---|
+| `PACA_OAUTH` | `no` keeps OAuth off. API keys and bridge tokens keep working |
+| `OAUTH_ENABLED` | Turns OAuth on in the API |
+| `OAUTH_HMAC_SECRET` | Signs OAuth tokens, at least 32 bytes (`openssl rand -base64 48`) |
+| `OAUTH_HMAC_SECRET_PREVIOUS` | Retired secrets still accepted while you rotate |
+| `PACA_REMOTE_MCP` | `yes` or `no`: serve `/mcp` for [Claude connectors](https://paca-ai.org/docs/mcp-server/) |
+
+With `OAUTH_ENABLED=true`, a plain http `PUBLIC_URL` on a real host or a short secret stops the API from starting.
+
+## Agent environments
+
+| Variable | What it does | Default |
+|---|---|---|
+| `SSH_BASTION_PORT_RANGE_START`, `_END` | Host ports for SSH into [environments](https://paca-ai.org/docs/environments/) | off |
+| `PORT_FORWARD_RANGE_START`, `_END` | Host ports for port forwards | off |
+| `PORT_FORWARD_HOST` | Host name shown for forwarded ports | your public host |
+| `ENVIRONMENT_ALLOWED_IMAGES` | Custom images people may use, comma-separated | any |
+| `ENVIRONMENT_MAX_CPU` | Largest CPU limit | `8` |
+| `ENVIRONMENT_MAX_MEMORY` | Largest memory limit | `16Gi` |
+| `ENVIRONMENT_MAX_DISK_GB` | Largest disk (enforced on Kubernetes) | `100` |
+
+## Private network access
+
+Plugins and Jev AI cannot reach private addresses unless you list the host.
+
+| Variable | What it does |
+|---|---|
+| `PLUGIN_FETCH_PRIVATE_HOSTS` | Hosts plugins may reach, such as a self-hosted GitLab |
+| `JEV_PRIVATE_HOSTS` | Hosts allowed as a Jev AI base URL |
+
+The full list, with the reasoning behind each, is in the [deployment guide](https://github.com/Paca-AI/paca/blob/master/deploy/README.md).
+
+---
+
+# Upgrade, back up and restore Paca
+
+Source: https://paca-ai.org/docs/upgrade-and-backup/ (last updated 2026-12-25)
+
+Upgrade with the `upgrade.sh` script of the release you want. It saves copies of your Compose file, Caddyfile and `.env`, fetches the new ones, pulls images and restarts. Database migrations run automatically when the API starts.
+
+## Upgrade
+
+Back up first, then run this in the directory that holds `docker-compose.yml` and `.env`:
+
+```bash
+curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/upgrade.sh -o upgrade.sh
+bash upgrade.sh
+```
+
+| Do this | Command |
+|---|---|
+| Upgrade to a given release | `PACA_VERSION=v1.2.3 bash upgrade.sh` |
+| Upgrade without prompts | `PACA_YES=1 bash upgrade.sh` |
+| See current and target version, change nothing | `PACA_YES=1 PACA_PROCEED=no bash upgrade.sh` |
+
+The script re-applies your earlier choices, such as an external database or no agent runner, so you do not pass `--scale` again.
+
+> Read the [release notes](https://github.com/Paca-AI/paca/releases) and the [upgrade notes](https://github.com/Paca-AI/paca/blob/master/docs/deployment/README.md) before moving across several releases.
+
+## Upgrade on Kubernetes
+
+```bash
+helm upgrade paca oci://ghcr.io/paca-ai/charts/paca -n paca -f my-values.yaml
+```
+
+## Backups
+
+A `db-backup` service writes a compressed `pg_dump` on a schedule and deletes old dumps. It works with the bundled or an external PostgreSQL.
+
+```bash
+BACKUP_ENABLED=true
+BACKUP_DIR=./backups
+BACKUP_CRON=0 2 * * *      # every day at 02:00 UTC
+BACKUP_RETENTION_DAYS=7
+```
+
+The dumps cover the database only. Also back up your object storage (the uploaded files) and `.env`, which holds `ENCRYPTION_KEY`.
+
+## Restore
+
+With the bundled PostgreSQL:
+
+```bash
+gunzip -c backups/paca-<timestamp>.sql.gz | docker compose exec -T postgres psql -U paca -d paca
+```
+
+With an external database:
+
+```bash
+gunzip -c backups/paca-<timestamp>.sql.gz | psql "$DATABASE_URL"
+```
+
+---
+
+# Troubleshoot Paca
+
+Source: https://paca-ai.org/docs/troubleshooting/ (last updated 2026-12-25)
+
+Start with the logs of the service that fails:
+
+```bash
+docker compose logs --tail 100 api
+```
+
+## Questions
+
+### Why won't the API start?
+
+Check the log for the named setting. Common causes are a missing `JWT_SECRET`, `ADMIN_PASSWORD` or `INTERNAL_API_KEY`, or OAuth turned on with a plain http `PUBLIC_URL` on a real host, or an `OAUTH_HMAC_SECRET` shorter than 32 bytes.
+
+### Why does signing in send me back to the sign-in page?
+
+Over plain http, the browser drops a secure cookie. Serve Paca over HTTPS, or set `COOKIE_SECURE=false` if it really is plain http.
+
+### Why does my browser warn about the certificate?
+
+You reach Paca by IP address or a private name, so Caddy signed the certificate itself. Use a public domain to get a Let's Encrypt certificate.
+
+### Why does `paca auth login` fail with an OAuth error?
+
+The server has OAuth off, usually because it is plain http. Sign in with an API key instead: `paca auth login --server <url> --with-api-key`.
+
+### What do the CLI's exit codes mean?
+
+`2` is a conflict, `3` means the server is unreachable and `4` means you are not signed in. See [scripting](https://paca-ai.org/docs/cli/scripting/).
+
+### Why does my agent show as not connected?
+
+`paca agent bridge` must be running on the computer. Run it again and read its output. If the sign-in was removed under **Connected apps** or a new bridge token was generated, run `paca agent login` again.
+
+### Why can't my agent or API key do something?
+
+A `403` means none of the account's roles allows the action. See [roles and permissions](https://paca-ai.org/docs/roles-and-permissions/).
+
+### Why don't pull requests show up on tasks?
+
+The repository must be linked to the project, and the branch name or title must contain the task key. Check that the platform can reach `PUBLIC_URL`, or set `GIT_WEBHOOK_PUBLIC_URL`, and look for a webhook warning on the repository under **Settings → Git**.
+
+### Why is live updating not working behind my proxy?
+
+The proxy must pass WebSocket connections and keep the `Host` header. If it rewrites it, or the web app is on another origin, add that origin to `CORS_ORIGINS`.
+
+## Still stuck?
+
+Search or open an [issue on GitHub](https://github.com/Paca-AI/paca/issues). Include your Paca version, how you installed it and the log lines, with secrets removed.
+
+---
+
+# How AI agents work in Paca
+
+Source: https://paca-ai.org/docs/agents/ (last updated 2026-12-25)
+
+A Paca agent is a member of a project, like a person. You can assign it a task, mention it in a comment or chat with it, and it updates the board and reports back in the same places your team does.
+
+## Three kinds of agent
+
+| Type | Where it runs | What pays for the model |
+|---|---|---|
+| **LLM (API key)** | A sandbox container that Paca starts on your server for each conversation | Your model provider's API key, stored encrypted |
+| **ACP (local CLI)** | A coding CLI on your own computer, connected by [`paca agent bridge`](https://paca-ai.org/docs/coding-agents/) | The CLI's own sign-in, such as your Claude or ChatGPT account |
+| **Provider CLI** | Claude Code, Codex, Cursor or Gemini CLI inside a long-lived [environment](https://paca-ai.org/docs/environments/) | The CLI's own sign-in, done once in the environment |
+
+Built-in (LLM) agents have their own system prompt, skills, MCP servers and environment variables. A local coding CLI keeps the configuration you already have, plus the Paca tools.
+
+## What starts an agent
+
+- **Assigning a task** to it.
+- **Mentioning** its handle in a comment.
+- **Chatting** with it directly.
+- An [**automation**](https://paca-ai.org/docs/automation/).
+- Activity on a [**linked repository**](https://paca-ai.org/docs/git-integration/), such as a mention on a pull request.
+
+Each run is a **conversation** with live progress, history and controls to stop or continue.
+
+## Project and global agents
+
+A project agent belongs to one project. A global agent is managed in **Administration** and can be added to many.
+
+## Limit what an agent can do
+
+An agent has [roles](https://paca-ai.org/docs/roles-and-permissions/), checked on every request like anyone else's. Give it a narrow role. Note that whoever can chat with an agent can ask it to do anything its roles allow, so limit who may talk to a powerful one.
+
+## The analyst agent
+
+The **Analyst** role makes a product manager or business analyst agent: it talks a request through, reads the code without being able to push, and drafts tasks in **Refinement** for a person to approve. It cannot approve its own drafts.
+
+## Jev AI
+
+Jev AI is optional and uses your own key. It can route chats to the best agent, fill blank task fields, pick assignees and branch automations. It never overwrites what a person set.
+
+---
+
+# Run Claude Code, Codex or Gemini CLI as a Paca agent
+
+Source: https://paca-ai.org/docs/coding-agents/ (last updated 2026-12-25)
+
+An **ACP** agent runs on your machine, in your project's directory, with your own git access. Paca sends it work and it reports back to the board. Nothing is cloned into a cloud sandbox.
+
+It works with Claude Code, Codex, Gemini CLI, OpenCode, Goose or any [Agent Client Protocol](https://agentclientprotocol.com) server.
+
+## Before you start
+
+1. [Install the Paca CLI](https://paca-ai.org/docs/cli/). The coding CLI also needs Node.js 22 or later.
+2. In your project, open **Agents** and create an agent of type **ACP (local CLI)**. The dialog shows the steps below with your agent's details filled in.
+
+## 1. Sign the coding CLI in
+
+Skip this if it is already signed in. It uses your account with the model provider, so no API key is needed, and Paca never sees it.
+
+```bash
+paca agent auth claude-code     # or codex, gemini-cli, goose, opencode
+```
+
+## 2. Connect this computer as the agent
+
+```bash
+paca agent login <agent> --project <project> --server https://paca.example.com
+```
+
+Your browser opens so you can approve it. You need permission to manage the agent.
+
+## 3. Run the bridge
+
+```bash
+cd /path/to/your/project
+paca agent bridge
+```
+
+Keep it running. The agent page shows **Connected**. The bridge gives the coding CLI the Paca tools itself, acting as the agent, so there is no MCP server to add and no key in the CLI's configuration. Use `--no-mcp` to turn that off.
+
+To disconnect, open **Account → Security → Connected apps** in Paca, or run `paca auth logout --agent <agent-id>`.
+
+## Use a bridge token instead
+
+A server without OAuth (plain http on a real host) uses a token generated on the Agents page:
+
+```bash
+paca agent bridge --agent-id <agent-id> --token <token> --server <url>
+```
+
+The variables `PACA_ACP_AGENT_ID`, `PACA_ACP_TOKEN` and `PACA_ACP_SERVER` do the same. A token only connects the agent: add the [Paca MCP server](https://paca-ai.org/docs/mcp-server/) to the coding CLI yourself, with the agent's own API key.
+
+## Run several agents at once
+
+One bridge can run several agents of one server:
+
+```json
+{
+  "server": "https://paca.example.com",
+  "agents": [
+    { "agent_id": "550e8400-e29b-41d4-a716-446655440000", "workspace": "../backend" },
+    { "agent_id": "550e8400-e29b-41d4-a716-446655440001", "workspace": "../frontend" }
+  ]
+}
+```
+
+```bash
+paca agent bridge --config agents.json
+```
+
+Sign in as each agent first with `paca agent login`, or give an entry a `token_file`.
+
+## Questions
+
+### Does Paca see my Claude or ChatGPT credentials?
+
+No. The coding CLI keeps its own sign-in on your computer. Paca only receives the replies and the tool activity it streams back.
+
+### Does the agent ask before running commands?
+
+No. Nobody is there to answer a permission prompt, so the bridge asks the coding CLI to skip them and approves the rest. Run it in a directory and account you are comfortable giving it.
+
+### What happened to paca-acp-bridge?
+
+`paca agent bridge` replaces it. The CLI installer adds a `paca-acp-bridge` link, so existing commands and services keep working.
+
+---
+
+# Static environments for agents in Paca
+
+Source: https://paca-ai.org/docs/environments/ (last updated 2026-12-25)
+
+A static environment is a named container that stays. Files and running processes survive from one chat to the next, unlike the throwaway sandbox a built-in agent normally gets.
+
+## What you can do with one
+
+- Let agents work in it across many conversations, with several folders or repositories.
+- Open a **terminal in the browser**.
+- Connect over **SSH** to pair with an agent.
+- **Forward ports** to open a dev server running inside it.
+- Run **Provider CLI** agents, whose sign-in has to persist.
+
+Create one under **Environments** in a project, then pick it when you start a chat or set it as an agent's default environment.
+
+## Turn on SSH and port forwards
+
+Both are off by default. On Docker Compose, give each a port range in `.env`:
+
+```bash
+SSH_BASTION_PORT_RANGE_START=2200
+SSH_BASTION_PORT_RANGE_END=2299
+PORT_FORWARD_RANGE_START=2300
+PORT_FORWARD_RANGE_END=2399
+```
+
+Add your public key on the environment's page, then connect with the port it shows:
+
+```bash
+ssh -p <port> root@your-paca-host
+```
+
+After you add or remove a port forward on Docker, restart the environment to apply it.
+
+## Limit what people can create
+
+Anyone with `environments:write` chooses a new environment's image and size, and gets a shell in it. Bound that with `ENVIRONMENT_ALLOWED_IMAGES`, `ENVIRONMENT_MAX_CPU` and `ENVIRONMENT_MAX_MEMORY` ([configuration](https://paca-ai.org/docs/configuration/)). `environments:connect` is the permission for a shell or SSH key.
+
+## Comment on a running preview
+
+The [browser extension](https://paca-ai.org/docs/browser-extension/) lets you pin comments to elements of a forwarded page and turn them into tasks.
+
+---
+
+# Connect GitHub and GitLab to Paca
+
+Source: https://paca-ai.org/docs/git-integration/ (last updated 2026-12-25)
+
+Linking a repository connects your code to your board. Branches and pull requests appear on the tasks they name, and agents can work on pull requests and issues.
+
+## Set it up
+
+1. In **Administration → Plugins**, install the **GitHub** or **GitLab** plugin from the Marketplace.
+2. In the project, open **Settings → Git** and add a **connection**: a GitHub App, a bot user or an access token, for the whole workspace or this project only.
+3. Under **Repositories**, link the repositories the project owns.
+
+Only events from linked repositories reach the project.
+
+## Tasks and branches
+
+Put the task key, such as `PACA-12`, in a branch name or pull request title and Paca links it to the task. A task shows each pull request with its state and CI result, and you can copy a checkout command.
+
+## What starts an agent
+
+| Trigger | Starts when | Default |
+|---|---|---|
+| Mention | Someone mentions the bot in a comment or review | On |
+| Label | The `paca` or `paca:<agent-handle>` label is added | On |
+| Review request | The bot is asked to review | On |
+| Assignment | The bot is assigned | On |
+| Its own pull request | It gets review feedback or a failing check | On |
+| Auto-review | A pull request is opened or updated | Off |
+
+Set triggers on an agent's **Git** tab. Set the default agent, the minimum repository permission needed to start one and a pause switch under **Settings → Git**.
+
+## Credentials stay out of the sandbox
+
+Git credentials are short-lived, created for each use and passed to git through a credential helper. They are never written into a remote URL. An agent's Git access follows its project role: `git:read`, `git:write`, `git:approve` and `git:merge`.
+
+## From the terminal
+
+```bash
+paca repo clone owner/name
+paca pr view owner/name 42
+paca pr diff owner/name 42
+```
+
+`repo clone` sets `paca` as the clone's git credential helper, so no token is stored. See [`paca pr`](https://paca-ai.org/docs/cli/commands/#paca-pr) and [`paca repo`](https://paca-ai.org/docs/cli/commands/#paca-repo).
+
+## Other platforms
+
+Git providers are plugins built on a common interface. To add a platform, see the [Git provider guide](https://github.com/Paca-AI/paca/blob/master/docs/plugins/git-provider-spi.md).
+
+---
+
+# Set up the Paca MCP server
+
+Source: https://paca-ai.org/docs/mcp-server/ (last updated 2026-12-25)
+
+The Paca MCP server gives an AI client your projects, tasks, sprints, documents, members, views, automations and attachments, plus tools from installed plugins. There are three ways to connect.
+
+| Way | Sign-in | Best for |
+|---|---|---|
+| `paca mcp` | Your CLI sign-in | Claude Code and desktop clients on your computer |
+| Remote `/mcp` | OAuth in the client | Claude connectors; nothing to install |
+| `npx @paca-ai/paca-mcp` | API key | CI, servers and custom agents |
+
+Whichever you use, it acts with the permissions of the account that signed in.
+
+## With the Paca CLI (no API key)
+
+[Install the CLI and sign in](https://paca-ai.org/docs/cli/), then:
+
+```bash
+claude mcp add paca -- paca mcp
+```
+
+`paca mcp` runs the server behind a local proxy that adds your current token, so the MCP process never holds a credential. Add `--project` to pin every tool to one project.
+
+## As a Claude connector (remote)
+
+On a Paca instance with a public https address and remote MCP turned on (the installer's default), add a custom connector in Claude with this URL and choose automatic registration:
+
+```
+https://paca.example.com/mcp
+```
+
+In Claude Code:
+
+```bash
+claude mcp add --transport http paca https://paca.example.com/mcp
+```
+
+Then sign in from `/mcp`. To turn remote MCP on or off, set `PACA_REMOTE_MCP` when you [upgrade](https://paca-ai.org/docs/upgrade-and-backup/).
+
+## With an API key
+
+Create a key under **Account → API keys**, then add the server to your client. It needs Node.js 22 or later.
+
+```json
+{
+  "mcpServers": {
+    "paca": {
+      "command": "npx",
+      "args": ["-y", "@paca-ai/paca-mcp"],
+      "env": {
+        "PACA_API_KEY": "<your API key>",
+        "PACA_API_URL": "https://paca.example.com"
+      }
+    }
+  }
+}
+```
+
+Claude Code:
+
+```bash
+claude mcp add paca --env PACA_API_KEY=<key> --env PACA_API_URL=<url> -- npx -y @paca-ai/paca-mcp
+```
+
+Do not commit a configuration file that holds a key.
+
+## Teach the client your workflow
+
+Install the [agent skills](https://paca-ai.org/docs/agent-skills/) to add `/paca` commands for planning, writing and reviewing.
+
+## Troubleshooting
+
+| Problem | Check |
+|---|---|
+| Connection refused | Paca is running and `PACA_API_URL` is right |
+| 401 Unauthorized | The key is valid, or run `paca auth login` again |
+| 403 Forbidden | A [role](https://paca-ai.org/docs/roles-and-permissions/) on the account must allow the action |
+| `npx: command not found` | Install Node.js |
+
+The full tool list is in the [MCP server's README](https://github.com/Paca-AI/paca/blob/master/apps/mcp/README.md).
+
+---
+
+# Install Paca agent skills and slash commands
+
+Source: https://paca-ai.org/docs/agent-skills/ (last updated 2026-12-25)
+
+Paca skills are instructions that teach a coding assistant to work in Paca: read the project's documents first, keep tasks up to date and write documentation back into Paca.
+
+## Install
+
+The installer downloads the skills from your own Paca instance, so they match its version and include skills from your plugins. It needs `jq`.
+
+```bash
+PACA_API_URL=https://paca.example.com \
+  curl -fsSL https://raw.githubusercontent.com/Paca-AI/paca/master/scripts/install-paca-skills.sh | bash
+```
+
+> Read the script before you pipe it into a shell.
+
+It installs for Claude Code, Gemini CLI, Cursor, OpenCode, Goose and AGENTS.md tools such as Codex. To choose, set `PACA_SKILL_PLATFORMS=claude,gemini`. Run it from your project's root to include the per-project targets (Cursor and AGENTS.md).
+
+The skills use the [MCP server](https://paca-ai.org/docs/mcp-server/), so connect that too.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `/paca` | Anything, in plain English |
+| `/paca-analyst` | Draft tasks from an idea or a bug |
+| `/paca-epic` | Turn requirements into an epic and stories |
+| `/paca-clarify` | Resolve a vague spec |
+| `/paca-breakdown` | Split a task into subtasks |
+| `/paca-sprint` | Plan a sprint |
+| `/paca-estimate` | Estimate story points |
+| `/paca-prioritize` | Rank the backlog |
+| `/paca-do` | Carry out a task |
+| `/paca-test` | Verify a task against its criteria |
+| `/paca-doc` | Write documentation |
+| `/paca-review` | Review a pull request |
+| `/paca-triage` | Sort new tasks |
+| `/paca-retro` | Run a retrospective |
+| `/paca-feedback` | Turn page comments into tasks |
+| `/paca-board` | Set up statuses and views |
+| `/paca-team` | Manage project access |
+| `/paca-automation` | Build automations |
+| `/paca-setup` | Connect the MCP server |
+
+For example:
+
+```
+/paca-sprint next sprint, 30 points
+/paca-do PACA-42
+```
+
+---
+
+# Paca REST API, API keys and service accounts
+
+Source: https://paca-ai.org/docs/api/ (last updated 2026-12-25)
+
+Everything in Paca goes through its REST API under `/api/v1`. Scripts and integrations authenticate with an API key, and are limited by the roles of the account that owns it.
+
+## Get a key
+
+| Key | Create it in | Acts as |
+|---|---|---|
+| Personal | **Account → API keys** | You |
+| Service account | **Administration → Service Accounts** | A non-human account with its own roles, for CI and integrations |
+
+A key is shown once. Give it an expiry where you can.
+
+## Call the API
+
+Send the key in the `X-API-Key` header, or as `Authorization: ApiKey <key>`.
+
+```bash
+curl -H "X-API-Key: $PACA_API_KEY" https://paca.example.com/api/v1/users/me
+```
+
+The same call with the [CLI](https://paca-ai.org/docs/cli/):
+
+```bash
+paca api GET /users/me
+```
+
+Successful responses wrap the result:
+
+```json
+{ "success": true, "data": {}, "request_id": "..." }
+```
+
+Errors carry `success: false`, an `error_code` and a message. `403` means no role on the account allows the action.
+
+## Give a service account access to a project
+
+1. Create the service account in **Administration**.
+2. Give it a role, and add it to each project it needs.
+3. Create a key for it and store it as a secret in your CI.
+
+An API key cannot create or list other keys, so a leaked key cannot mint more.
+
+## Reference
+
+The endpoints are described in the [HTTP API design](https://github.com/Paca-AI/paca/blob/master/docs/api/http-design.md). For most tasks the [command reference](https://paca-ai.org/docs/cli/commands/) is quicker.
+
+---
+
+# Paca CLI, install and sign in
+
+Source: https://paca-ai.org/docs/cli/ (last updated 2026-12-25)
+
+`paca` is the command line for Paca: one binary that works with projects, tasks, sprints, documents and agents from a terminal or a script, much as `gh` does for GitHub. It also runs the MCP server without an API key and connects coding CLIs on your computer to Paca.
+
+## Install
+
+On Linux or macOS:
+
+```bash
+curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install-cli.sh | bash
+```
+
+It installs `paca` into `~/.local/bin`. Set `PACA_CLI_INSTALL_DIR` for another directory or `PACA_CLI_VERSION` for a specific release. On Windows, download the `.zip` of the [latest release](https://github.com/Paca-AI/paca/releases/latest).
+
+Most commands need nothing else. `paca mcp`, `paca doc pull|push|edit|grep` and the built-in coding CLIs also need Node.js 22 or later.
+
+## Sign in
+
+```bash
+paca auth login --server https://paca.example.com
+```
+
+Your browser opens and you approve the sign-in (OAuth). On a machine without a browser, open the printed URL elsewhere and paste back the address of the page that fails to load.
+
+A server without OAuth, such as one on plain http, takes an API key from **Account → API keys**:
+
+```bash
+paca auth login --server http://10.0.0.5 --with-api-key < key.txt
+```
+
+Sign-ins are stored in your user config directory with owner-only permissions, never in a repository. `paca auth status` shows who you are and `paca auth logout` signs you out.
+
+## Pick a project
+
+```bash
+paca project list
+paca config set project PACA      # or pass -p PACA, or set PACA_PROJECT_ID
+```
+
+## Everyday commands
+
+```bash
+paca task list --status "In Progress"
+paca task create --title "Fix the login redirect" --type Bug
+paca task view PACA-12
+paca task edit PACA-12 --status Done --assignee @sam
+paca doc read Guides/Deploying
+paca search "login redirect"
+```
+
+Where a command names something, type its name: a task number or `PACA-12`, a document path, or a status, sprint, member, role or agent. An id always works.
+
+## Questions
+
+### Does the CLI do everything the web app does?
+
+It covers projects, tasks, documents, files, automations, agents, Git and administration. Account security (API keys, two-step verification, passkeys, sessions, connected apps and passwords) is changed in the web app only, and `paca account open` takes you there.
+
+### Is this the same as the MCP server?
+
+No. The CLI is for people and scripts. `paca mcp` runs the [MCP server](https://paca-ai.org/docs/mcp-server/) using the CLI's sign-in, so an MCP client needs no API key.
+
+Next: the [command reference](https://paca-ai.org/docs/cli/commands/) and [scripting](https://paca-ai.org/docs/cli/scripting/).
+
+---
+
+# Script Paca with the CLI
+
+Source: https://paca-ai.org/docs/cli/scripting/ (last updated 2026-12-25)
+
+For scripts and CI, set the server and an API key in the environment, ask for JSON and check the exit code.
+
+## Sign in without a browser
+
+```bash
+export PACA_API_URL=https://paca.example.com
+export PACA_API_KEY=paca_your_key
+export PACA_PROJECT_ID=PACA
+```
+
+Use a key of a [service account](https://paca-ai.org/docs/api/) for automation, so it has its own role and does not depend on one person.
+
+## JSON output
+
+`--json` prints the data the API returned. With `--all`, a paged list is read to the end.
+
+```bash
+paca task list --status Todo --all --json | jq -r '.items[].title'
+```
+
+`-o <file>` writes the result to a file instead.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Success |
+| `1` | Error |
+| `2` | Conflict, such as a document that changed since you read it |
+| `3` | Server unreachable |
+| `4` | Not signed in |
+
+## Skip confirmations
+
+Commands that delete ask first. Pass `--yes` when nobody is there to answer.
+
+## Reach any field or endpoint
+
+A command that sends a body takes `--field key=value` (or `key:=json`) and `--data @file.json`. `paca api` calls any endpoint directly:
+
+```bash
+paca api GET /users/me
+```
+
+## Example: file a task when a CI job fails
+
+```bash
+paca task create \
+  --title "Build failed on $GIT_BRANCH" \
+  --type Bug \
+  --description "See the job log: $JOB_URL"
+```
+
+`GIT_BRANCH` and `JOB_URL` stand for the variables your CI system provides.
+
+## Separate configurations
+
+Set `PACA_CONFIG_DIR` to keep a script's sign-in apart from your own.
+
+---
+
+# Paca CLI command reference
+
+Source: https://paca-ai.org/docs/cli/commands/ (last updated 2026-12-25)
+
+The `paca` command line has 448 commands in 39 groups: `paca <noun> <verb>`. This page lists every one, and each group has a page with its arguments and flags. Both come from the CLI's own help, which `paca <command> --help` shows on your machine.
+
+New to the CLI? Start with [installing and signing in](https://paca-ai.org/docs/cli/).
+
+## Flags every command takes
+
+| Flag | What it does |
+|---|---|
+| `--server` | Paca server URL (or `PACA_API_URL`) |
+| `-p`, `--project` | Project id, key or name (or `PACA_PROJECT_ID`) |
+| `--json` | Print the API's data as JSON |
+| `-o`, `--output` | Write the result to a file |
+| `-y`, `--yes` | Do not ask for confirmation |
+| `--agent` | Act as an agent signed in on this computer (or `PACA_AGENT_ID`) |
+
+Commands that send a body also take `--field key=value` and `--data @file`, and `--query key=value` adds a query parameter, so no API field is out of reach.
+
+---
+
+# paca account commands
+
+Source: https://paca-ai.org/docs/cli/commands/account/ (last updated 2026-12-25)
+
+Open the account pages of the web app. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca account open [page]` | Open an account page in the browser | `--no-browser` |
+
+---
+
+# paca admin commands
+
+Source: https://paca-ai.org/docs/cli/commands/admin/ (last updated 2026-12-25)
+
+Administer the workspace. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca admin agent avatar remove <agent>` | Remove its picture |  |
+| `paca admin agent avatar set <agent> <file>` | Set a global agent's picture |  |
+| `paca admin agent create` | Create a global agent | `--acp-command` `--acp-effort` `--acp-model` `--acp-provider` `--allowed-project` `--assigned-comment-trigger` `--assigned-comment-window-minutes` `--description` `--docker` `--git-committer-email` `--git-committer-name` `--handle` `--llm-api-key` `--llm-base-url` `--llm-model` `--llm-provider` `--max-iterations` `--name` `--parallelism` `--system-prompt` `--timeout-minutes` `--trigger-automation-message` `--trigger-chat-message` `--trigger-comment-mention` `--trigger-description-write` `--trigger-task-assigned` `--type` |
+| `paca admin agent delete <agent>` | Delete one |  |
+| `paca admin agent edit <agent>` | Change one | `--acp-command` `--acp-effort` `--acp-model` `--acp-provider` `--allowed-project` `--assigned-comment-trigger` `--assigned-comment-window-minutes` `--cli-api-key` `--cli-auth-mode` `--cli-model` `--cli-provider` `--description` `--docker` `--environment` `--folder` `--git-committer-email` `--git-committer-name` `--handle` `--llm-api-key` `--llm-base-url` `--llm-model` `--llm-provider` `--max-iterations` `--name` `--parallelism` `--system-prompt` `--timeout-minutes` `--trigger-automation-message` `--trigger-chat-message` `--trigger-comment-mention` `--trigger-description-write` `--trigger-task-assigned` |
+| `paca admin agent env add <agent>` | Add one | `--key` `--value` |
+| `paca admin agent env edit <agent> <var>` | Change one | `--value` |
+| `paca admin agent env list <agent>` | Environment variables |  |
+| `paca admin agent env remove <agent> <var>` | Remove one |  |
+| `paca admin agent list` | List global agents |  |
+| `paca admin agent mcp-server add <agent>` | Add one | `--args` `--command` `--env` `--headers` `--name` `--transport` `--url` |
+| `paca admin agent mcp-server edit <agent> <server>` | Change one | `--args` `--command` `--enabled` `--env` `--headers` `--url` |
+| `paca admin agent mcp-server list <agent>` | MCP servers |  |
+| `paca admin agent mcp-server remove <agent> <server>` | Remove one |  |
+| `paca admin agent roles <agent>` | Its global roles |  |
+| `paca admin agent set-roles <agent>` | Replace them | `--role` |
+| `paca admin agent skill add <agent>` | Add one | `--content` `--name` `--source` `--triggers` `--url` |
+| `paca admin agent skill edit <agent> <skill>` | Change one | `--content` `--enabled` `--triggers` |
+| `paca admin agent skill list <agent>` | Skills |  |
+| `paca admin agent skill remove <agent> <skill>` | Remove one |  |
+| `paca admin agent status <agent>` | Whether its bridge is connected |  |
+| `paca admin agent view <agent>` | Show a global agent |  |
+| `paca admin git identity complete` | Finish it | `--params` `--state` |
+| `paca admin git identity delete <identity>` | Remove one |  |
+| `paca admin git identity list` | Workspace Git connections |  |
+| `paca admin git identity setup` | Start a connection | `--host` `--params` `--provider` `--return-url` |
+| `paca admin git provider list` | Git providers |  |
+| `paca admin notification health` | Push delivery health |  |
+| `paca admin oauth redirects reset` | Back to the server's defaults |  |
+| `paca admin oauth redirects set` | Replace them | `--uri` |
+| `paca admin oauth redirects view` | Allowed OAuth redirect URIs |  |
+| `paca admin plugin delete <plugin>` | Uninstall |  |
+| `paca admin plugin edit <plugin>` | Enable, disable or change | `--approve` `--enabled` `--manifest` |
+| `paca admin plugin extension-settings` | Order a plugin's extensions | `--plugin` `--point` `--settings` |
+| `paca admin plugin install` | Install from the marketplace | `--approve` `--enabled` `--name` |
+| `paca admin plugin install-manifest` | Install from a manifest | `--approve` `--enabled` `--manifest` `--name` |
+| `paca admin plugin marketplace` | Plugins you can install |  |
+| `paca admin plugin upgrade <plugin>` | Upgrade | `--approve` |
+| `paca admin role actions` | Actions a role can grant |  |
+| `paca admin role attributes` | Attributes a condition can use |  |
+| `paca admin role create` | Create a role | `--description` `--name` `--policy` |
+| `paca admin role delete <role>` | Delete a role |  |
+| `paca admin role edit <role>` | Replace a role | `--description` `--name` `--policy` |
+| `paca admin role list` | List global roles |  |
+| `paca admin role set-default <role>` | Give it to new users |  |
+| `paca admin role simulate` | What a policy would allow | `--action` `--attributes` `--policy` `--principal` `--resource` |
+| `paca admin role validate` | Check a policy | `--policy` |
+| `paca admin role view <role>` | Show a role |  |
+| `paca admin security set` | Replace the sign-in policy (--data) |  |
+| `paca admin security view` | Sign-in policy |  |
+| `paca admin service-account avatar remove <account>` | Remove its picture |  |
+| `paca admin service-account avatar set <account> <file>` | Set a service account's picture |  |
+| `paca admin service-account create` | Create one | `--description` `--name` |
+| `paca admin service-account delete <account>` | Delete one |  |
+| `paca admin service-account edit <account>` | Change one | `--description` `--name` |
+| `paca admin service-account list` | List service accounts |  |
+| `paca admin service-account roles <account>` | Its roles |  |
+| `paca admin service-account set-roles <account>` | Replace them | `--role` |
+| `paca admin service-account view <account>` | Show one |  |
+| `paca admin settings edit` | Change workspace settings | `--brand-name` `--feedback` `--primary-color-dark` `--primary-color-light` |
+| `paca admin settings favicon remove` | Remove the favicon |  |
+| `paca admin settings favicon set <file>` | Set the workspace favicon |  |
+| `paca admin settings logo remove` | Remove the logo |  |
+| `paca admin settings logo set <file>` | Set the workspace logo |  |
+| `paca admin sso create` | Add a provider | `--allowed-domains` `--allowed-groups` `--auto-provision` `--client-id` `--client-secret` `--display-name` `--enabled` `--group-claim` `--group-policy-enabled` `--issuer-url` `--link-by-email` `--scopes` `--slug` |
+| `paca admin sso delete <provider>` | Remove a provider |  |
+| `paca admin sso edit <provider>` | Replace a provider | `--allowed-domains` `--allowed-groups` `--auto-provision` `--client-id` `--client-secret` `--display-name` `--enabled` `--group-claim` `--group-policy-enabled` `--issuer-url` `--link-by-email` `--scopes` `--slug` |
+| `paca admin sso list` | Single sign-on providers |  |
+| `paca admin user create` | Create a user | `--email` `--name` `--password` `--username` |
+| `paca admin user delete <user>` | Delete a user |  |
+| `paca admin user edit <user>` | Change a user | `--email` `--name` |
+| `paca admin user list` | List users | `--all` `--limit` `--page` `--role` `--search` |
+| `paca admin user networks <user>` | Networks a user may sign in from |  |
+| `paca admin user reset-mfa <user>` | Remove a user's second factors |  |
+| `paca admin user reset-password <user>` | Set a user's password | `--new-password` |
+| `paca admin user roles <user>` | Roles of a user |  |
+| `paca admin user scroll` | List users by cursor | `--all` `--cursor` `--limit` `--role` `--search` |
+| `paca admin user set-networks <user>` | Replace them | `--cidr` |
+| `paca admin user set-roles <user>` | Replace them | `--role` |
+| `paca admin user view <user>` | Show a user |  |
+
+---
+
+# paca agent commands
+
+Source: https://paca-ai.org/docs/cli/commands/agent/ (last updated 2026-12-25)
+
+Agents. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca agent activity <agent>` | What an agent did | `--after` `--all` `--before` `--cursor` `--limit` `--search` |
+| `paca agent auth <provider>` | Sign a coding CLI in with your account instead of an API key | `--list` `--method` |
+| `paca agent avatar remove <agent>` | Remove an agent's picture |  |
+| `paca agent avatar set <agent> <file>` | Set an agent's picture |  |
+| `paca agent bridge [<agent-id>]` | Connect agents to a coding CLI on this computer | `--agent` `--agent-id` `--auth-method` `--config` `--log-level` `--no-mcp` `--server` `--session-idle-minutes` `--session-scope` `--token` `--workspace` |
+| `paca agent cli-login verify <agent>` | Check a CLI agent's login |  |
+| `paca agent create` | Create an agent | `--acp-command` `--acp-effort` `--acp-model` `--acp-provider` `--assigned-comment-trigger` `--assigned-comment-window-minutes` `--cli-api-key` `--cli-auth-mode` `--cli-model` `--cli-provider` `--description` `--docker` `--environment` `--folder` `--git-committer-email` `--git-committer-name` `--handle` `--llm-api-key` `--llm-base-url` `--llm-model` `--llm-provider` `--max-iterations` `--name` `--parallelism` `--role` `--system-prompt` `--timeout-minutes` `--trigger-automation-message` `--trigger-chat-message` `--trigger-comment-mention` `--trigger-description-write` `--trigger-task-assigned` `--type` |
+| `paca agent delete <agent>` | Delete an agent |  |
+| `paca agent edit <agent>` | Change an agent | `--acp-command` `--acp-effort` `--acp-model` `--acp-provider` `--allowed-project` `--assigned-comment-trigger` `--assigned-comment-window-minutes` `--cli-api-key` `--cli-auth-mode` `--cli-model` `--cli-provider` `--description` `--docker` `--environment` `--folder` `--git-committer-email` `--git-committer-name` `--handle` `--llm-api-key` `--llm-base-url` `--llm-model` `--llm-provider` `--max-iterations` `--name` `--parallelism` `--system-prompt` `--timeout-minutes` `--trigger-automation-message` `--trigger-chat-message` `--trigger-comment-mention` `--trigger-description-write` `--trigger-task-assigned` |
+| `paca agent env add <agent>` | Add a variable | `--key` `--value` |
+| `paca agent env edit <agent> <var>` | Change a variable | `--value` |
+| `paca agent env list <agent>` | Environment variables of an agent |  |
+| `paca agent env remove <agent> <var>` | Remove a variable |  |
+| `paca agent git identity access <agent>` | Give the identity access to an owner | `--owner` `--provider` `--return-url` |
+| `paca agent git identity delete <agent>` | Remove the Git identity |  |
+| `paca agent git identity setup <agent>` | Start setting up a Git identity | `--host` `--params` `--provider` `--return-url` |
+| `paca agent git identity view <agent>` | The agent's Git identity |  |
+| `paca agent git trigger set <agent> <kind>` | Turn a Git trigger on or off | `--config` `--enabled` |
+| `paca agent git triggers <agent>` | Git events that start the agent |  |
+| `paca agent list` | List project agents |  |
+| `paca agent login <agent>` | Sign this computer in as an agent that runs on it | `--no-browser` |
+| `paca agent mcp-server add <agent>` | Add an MCP server | `--args` `--command` `--env` `--headers` `--name` `--transport` `--url` |
+| `paca agent mcp-server edit <agent> <server>` | Change an MCP server | `--args` `--command` `--enabled` `--env` `--headers` `--url` |
+| `paca agent mcp-server list <agent>` | MCP servers of an agent |  |
+| `paca agent mcp-server remove <agent> <server>` | Remove an MCP server |  |
+| `paca agent skill add <agent>` | Add a skill | `--content` `--name` `--source` `--triggers` `--url` |
+| `paca agent skill edit <agent> <skill>` | Change a skill | `--content` `--enabled` `--triggers` |
+| `paca agent skill list <agent>` | Skills of an agent |  |
+| `paca agent skill remove <agent> <skill>` | Remove a skill |  |
+| `paca agent status <agent>` | Whether an ACP agent's bridge is connected |  |
+| `paca agent view <agent>` | Show an agent |  |
+
+---
+
+# paca annotation commands
+
+Source: https://paca-ai.org/docs/cli/commands/annotation/ (last updated 2026-12-25)
+
+Page annotations. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca annotation comment <environment> <port> <annotation>` | Comment on an annotation | `--body` |
+| `paca annotation create-task <environment> <port> <annotation>` | Turn it into a task | `--assignee` `--status` `--type` |
+| `paca annotation list` | Annotations of the project | `--all` `--cursor` `--environment` `--limit` `--port-forward` `--search` `--status` |
+| `paca annotation port create <environment> <port>` | Annotate a page | `--body` `--box` `--page-path` `--screenshot` `--selector` `--snapshot` |
+| `paca annotation port list <environment> <port>` | Annotations of a preview | `--page-path` |
+| `paca annotation port view <environment> <port> <annotation>` | Show an annotation |  |
+| `paca annotation reopen <environment> <port> <annotation>` | Reopen it |  |
+| `paca annotation resolve <environment> <port> <annotation>` | Resolve it |  |
+| `paca annotation screenshot url <environment> <port> <annotation>` | Link to the screenshot |  |
+| `paca annotation view <annotation>` | Show an annotation |  |
+
+---
+
+# paca api commands
+
+Source: https://paca-ai.org/docs/cli/commands/api/ (last updated 2026-12-25)
+
+Call any API endpoint. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca api <METHOD> <path>` | Call any API endpoint | `--header` |
+
+---
+
+# paca auth commands
+
+Source: https://paca-ai.org/docs/cli/commands/auth/ (last updated 2026-12-25)
+
+Sign in and out. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca auth login` | Sign in to a Paca server | `--no-browser` `--with-api-key` |
+| `paca auth logout` | Forget the sign-in and revoke it at the server |  |
+| `paca auth status` | Show who you are signed in as |  |
+
+---
+
+# paca automation commands
+
+Source: https://paca-ai.org/docs/cli/commands/automation/ (last updated 2026-12-25)
+
+Automations. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca automation activate <automation>` | Turn an automation on |  |
+| `paca automation create` | Create an automation | `--description` `--name` |
+| `paca automation deactivate <automation>` | Turn an automation off |  |
+| `paca automation delete <automation>` | Delete an automation |  |
+| `paca automation dependencies` | Which automations trigger which |  |
+| `paca automation edge add <automation>` | Connect two nodes | `--from` `--handle` `--to` |
+| `paca automation edge remove <automation> <edge>` | Disconnect two nodes |  |
+| `paca automation edit <automation>` | Rename an automation | `--description` `--name` |
+| `paca automation list` | List automations | `--all` `--cursor` `--limit` `--search` `--status` |
+| `paca automation node add <automation>` | Add a node | `--config` `--kind` `--type` |
+| `paca automation node edit <automation> <node>` | Change a node | `--config` |
+| `paca automation node remove <automation> <node>` | Remove a node |  |
+| `paca automation node webhook-token <automation> <node>` | New webhook token of a node |  |
+| `paca automation node-types` | Node types plugins add |  |
+| `paca automation runs <automation>` | Runs of an automation | `--all` `--cursor` `--limit` |
+| `paca automation steps <automation> <run>` | Steps of a run |  |
+| `paca automation view <automation>` | Show an automation with its graph |  |
+
+---
+
+# paca bundle commands
+
+Source: https://paca-ai.org/docs/cli/commands/bundle/ (last updated 2026-12-25)
+
+Export and import agents and automations. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca bundle apply <file>` | Import a bundle into the project | `--environment-id` `--handle` `--role-id` |
+| `paca bundle export` | Export agents and automations as a configuration bundle | `--agent-id` `--automation-id` |
+| `paca bundle preview <file>` | Show what importing a bundle would do | `--environment-id` `--handle` `--role-id` |
+
+---
+
+# paca catalog commands
+
+Source: https://paca-ai.org/docs/cli/commands/catalog/ (last updated 2026-12-25)
+
+Models and skills. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca catalog llm-models` | Models agents can use |  |
+| `paca catalog skill-templates` | Skills an agent can start from |  |
+| `paca catalog skills` | Skills for coding CLIs | `--target` |
+
+---
+
+# paca chat commands
+
+Source: https://paca-ai.org/docs/cli/commands/chat/ (last updated 2026-12-25)
+
+Chat with project agents. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca chat list <agent>` | Your chats with an agent |  |
+| `paca chat resolve-agent` | Which agent would answer a message | `--message` |
+| `paca chat send <agent> <session>` | Send a message in a chat | `--context` `--message` `--on-busy` |
+| `paca chat start <agent>` | Start a chat with an agent | `--context` `--environment` `--folder` `--message` `--on-busy` |
+
+---
+
+# paca config commands
+
+Source: https://paca-ai.org/docs/cli/commands/config/ (last updated 2026-12-25)
+
+Settings of the CLI. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca config get <server\|project>` | Show a saved setting |  |
+| `paca config set <server\|project> <value>` | Save a setting |  |
+
+---
+
+# paca conversation commands
+
+Source: https://paca-ai.org/docs/cli/commands/conversation/ (last updated 2026-12-25)
+
+Agent conversations. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca conversation delete <conversation>` | Delete a conversation |  |
+| `paca conversation events <conversation>` | Messages and tool calls | `--after` `--before` `--limit` |
+| `paca conversation keep-alive <conversation>` | Keep its sandbox running |  |
+| `paca conversation list` | List conversations | `--agent` `--all` `--cursor` `--limit` `--search` `--status` `--trigger` |
+| `paca conversation pause <conversation>` | Interrupt the current turn |  |
+| `paca conversation rename <conversation>` | Rename a conversation | `--title` |
+| `paca conversation retry <conversation>` | Run a failed conversation again |  |
+| `paca conversation send <conversation>` | Reply in a conversation | `--context` `--message` `--on-busy` |
+| `paca conversation stop <conversation>` | Stop a conversation |  |
+| `paca conversation view <conversation>` | Show a conversation |  |
+
+---
+
+# paca doc commands
+
+Source: https://paca-ai.org/docs/cli/commands/doc/ (last updated 2026-12-25)
+
+Documents. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca doc activity <doc>` | Comments and history of a document | `--all` `--cursor` `--limit` |
+| `paca doc batch` | Read several documents | `--id` |
+| `paca doc changes` | What changed since a cursor | `--since` |
+| `paca doc comment add <doc>` | Comment on a document | `--body` |
+| `paca doc comment delete <doc> <comment>` | Delete a comment |  |
+| `paca doc comment edit <doc> <comment>` | Change a comment | `--body` |
+| `paca doc create` | Create a document | `--content` `--folder` `--note` `--task` `--title` |
+| `paca doc delete <doc>` | Delete a document |  |
+| `paca doc edit <doc>` | Replace text in a document, keeping the rest as it is | `--new` `--note` `--old` `--replace-all` `--task` |
+| `paca doc export <doc>` | The document as a Markdown file |  |
+| `paca doc folder create` | Create a folder | `--name` `--parent` |
+| `paca doc folder delete <folder>` | Delete a folder |  |
+| `paca doc folder edit <folder>` | Rename or move a folder | `--name` `--parent` `--position` |
+| `paca doc folder list` | List folders |  |
+| `paca doc folder path <folder>` | A folder and its parents |  |
+| `paca doc grep <pattern>` | Find lines in the project's documents (needs Node.js) | `--context` `--ignore-case` `--limit` `--path` `--regex` |
+| `paca doc history list <doc>` | Versions of a document |  |
+| `paca doc history view <doc> <snapshot>` | Show a version |  |
+| `paca doc image delete <doc> <file>` | Delete a document's file |  |
+| `paca doc image upload <doc> <file>` | Upload a file that belongs to a document |  |
+| `paca doc image url <doc> <file>` | A link to a document's file |  |
+| `paca doc list` | List documents | `--all` `--cursor` `--folder` `--limit` `--search` |
+| `paca doc pull` | Mirror the project's documents to Markdown files (needs Node.js) | `--dir` `--force` `--images` |
+| `paca doc push <file>` | Write a repository file to a document (needs Node.js) | `--dry-run` `--force` `--lock` `--note` `--path` `--prune-images` `--task` |
+| `paca doc read <doc>` | Print a document as Markdown |  |
+| `paca doc search` | Search documents | `--limit` |
+| `paca doc set <doc>` | Rename, move or lock a document | `--client` `--folder` `--lock` `--note` `--position` `--task` `--title` |
+| `paca doc view <doc>` | Show a document's details |  |
+| `paca doc write <path>` | Create or replace the document at a path from Markdown | `--file` `--if-match` `--note` `--task` |
+
+---
+
+# paca environment commands
+
+Source: https://paca-ai.org/docs/cli/commands/environment/ (last updated 2026-12-25)
+
+Sandbox environments. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca environment browse <environment>` | List a directory | `--path` |
+| `paca environment cli-login verify <environment>` | Check a coding CLI's login | `--provider` |
+| `paca environment config` | Preview domain and SSH host |  |
+| `paca environment create` | Create an environment | `--cpu` `--disk-gb` `--docker` `--image` `--memory` `--name` |
+| `paca environment delete <environment>` | Delete an environment |  |
+| `paca environment edit <environment>` | Change an environment | `--idle-timeout-minutes` `--name` |
+| `paca environment folder add <environment>` | Add a folder | `--path` |
+| `paca environment folder list <environment>` | Working folders |  |
+| `paca environment folder remove <environment> <folder>` | Remove a folder |  |
+| `paca environment keep-alive <environment>` | Keep it running |  |
+| `paca environment list` | List environments |  |
+| `paca environment port add <environment>` | Forward a port | `--label` `--port` |
+| `paca environment port list <environment>` | Forwarded ports |  |
+| `paca environment port remove <environment> <port>` | Stop forwarding |  |
+| `paca environment port resolve` | What a preview address points to | `--host-port` |
+| `paca environment port view <environment> <port>` | Show a port forward |  |
+| `paca environment restart <environment>` | Restart it |  |
+| `paca environment ssh-key add <environment>` | Add a public key | `--key` `--label` |
+| `paca environment ssh-key list <environment>` | SSH keys |  |
+| `paca environment ssh-key remove <environment> <sshkey>` | Remove a key |  |
+| `paca environment start <environment>` | Start it |  |
+| `paca environment stop <environment>` | Stop it |  |
+| `paca environment view <environment>` | Show an environment |  |
+
+---
+
+# paca export commands
+
+Source: https://paca-ai.org/docs/cli/commands/export/ (last updated 2026-12-25)
+
+Project exports. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca export download <export>` | Download it (use -o) |  |
+| `paca export list` | List exports |  |
+| `paca export request` | Ask for a project export |  |
+| `paca export view <export>` | Show an export |  |
+
+---
+
+# paca field commands
+
+Source: https://paca-ai.org/docs/cli/commands/field/ (last updated 2026-12-25)
+
+Custom fields. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca field create` | Create a custom field | `--key` `--name` `--options` `--required` `--rows` `--search` `--type` |
+| `paca field delete <field>` | Delete a custom field |  |
+| `paca field edit <field>` | Change a custom field | `--name` `--options` `--required` `--rows` `--search` `--type` |
+| `paca field list` | List custom fields |  |
+| `paca field view <field>` | Show a custom field |  |
+
+---
+
+# paca file commands
+
+Source: https://paca-ai.org/docs/cli/commands/file/ (last updated 2026-12-25)
+
+Project files. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca file download <file>` | Save a file (--output, else its name) |  |
+| `paca file edit <node>` | Rename or move (--move with --parent) | `--move` `--name` `--parent` |
+| `paca file list` | List project files | `--all` `--limit` `--offset` `--order` `--parent` `--search` `--sort` `--type` |
+| `paca file mkdir` | Create a folder | `--name` `--parent` |
+| `paca file opened <node>` | Record that you opened a file |  |
+| `paca file path <node>` | A file and its parents |  |
+| `paca file purge <node>` | Delete for good |  |
+| `paca file recent` | Recently opened files |  |
+| `paca file relations <node>` | Where a file is used |  |
+| `paca file restore <node>` | Restore from the trash |  |
+| `paca file star <node>` | Star or unstar | `--starred` |
+| `paca file starred` | Starred files |  |
+| `paca file trash <node>` | Move a file to the trash |  |
+| `paca file trashed` | Files in the trash |  |
+| `paca file upload <file>...` | Upload files to the project | `--parent` |
+| `paca file url <node>` | A download link | `--download` |
+| `paca file view <node>` | Show a file or folder |  |
+
+---
+
+# paca git commands
+
+Source: https://paca-ai.org/docs/cli/commands/git/ (last updated 2026-12-25)
+
+Git. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca git access begin` | Ask for access to an owner | `--host` `--identity` `--owner` `--provider` `--return-url` |
+| `paca git access complete` | Finish asking | `--params` `--state` |
+| `paca git connection complete` | Finish connecting | `--params` `--state` |
+| `paca git connection delete <identity>` | Remove a connection |  |
+| `paca git connection list` | Connections of the project |  |
+| `paca git connection repos <identity>` | Repositories a connection can see | `--all` `--cursor` `--search` |
+| `paca git connection setup` | Start connecting a provider | `--host` `--params` `--provider` `--return-url` |
+| `paca git provider list` | Git providers you can link |  |
+| `paca git runs` | Agent runs started by Git events | `--limit` |
+| `paca git settings set` | Change them | `--min-actor-permission` `--paused` `--responder` |
+| `paca git settings view` | Git automation settings |  |
+
+---
+
+# paca global-chat commands
+
+Source: https://paca-ai.org/docs/cli/commands/global-chat/ (last updated 2026-12-25)
+
+Chat with global agents. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca global-chat agents` | Global agents you can pick | `--chattable` |
+| `paca global-chat conversations` | Your conversations | `--agent` `--all` `--cursor` `--limit` `--search` `--status` `--trigger` |
+| `paca global-chat delete <conversation>` | Delete a conversation |  |
+| `paca global-chat events <conversation>` | Messages and tool calls | `--after` `--before` `--limit` |
+| `paca global-chat keep-alive <conversation>` | Keep its sandbox running |  |
+| `paca global-chat list <agent>` | Your chats with a global agent |  |
+| `paca global-chat pause <conversation>` | Interrupt the current turn |  |
+| `paca global-chat rename <conversation>` | Rename a conversation | `--title` |
+| `paca global-chat reply <conversation>` | Reply in a conversation | `--context` `--message` `--on-busy` |
+| `paca global-chat resolve-agent` | Which agent would answer a message | `--message` |
+| `paca global-chat send <session>` | Send a message | `--context` `--message` `--on-busy` |
+| `paca global-chat start <agent>` | Start a chat | `--context` `--environment` `--folder` `--message` `--on-busy` |
+| `paca global-chat stop <conversation>` | Stop a conversation |  |
+| `paca global-chat view <conversation>` | Show a conversation |  |
+
+---
+
+# paca initiative commands
+
+Source: https://paca-ai.org/docs/cli/commands/initiative/ (last updated 2026-12-25)
+
+Initiatives. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca initiative create` | Create an initiative | `--description` `--importance` `--metric` `--owner` `--start-date` `--status` `--target-date` `--title` |
+| `paca initiative delete <initiative>` | Delete an initiative |  |
+| `paca initiative edit <initiative>` | Change an initiative | `--description` `--importance` `--metric` `--owner` `--start-date` `--status` `--target-date` `--title` |
+| `paca initiative list` | List initiatives | `--all` `--cursor` `--limit` `--owner` `--status` |
+| `paca initiative project add <initiative> <project>` | Add a project |  |
+| `paca initiative project remove <initiative> <project>` | Remove a project |  |
+| `paca initiative task add <initiative> <project> <task>` | Add a task |  |
+| `paca initiative task remove <initiative> <id>` | Remove a task |  |
+| `paca initiative tasks <initiative>` | Tasks of an initiative | `--all` `--cursor` `--limit` |
+| `paca initiative view <initiative>` | Show an initiative |  |
+
+---
+
+# paca issue commands
+
+Source: https://paca-ai.org/docs/cli/commands/issue/ (last updated 2026-12-25)
+
+Issues at the Git provider. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca issue list <repo>` | Issues at the provider | `--all` `--cursor` `--state` |
+| `paca issue view <repo> <number>` | Show an issue |  |
+
+---
+
+# paca mcp commands
+
+Source: https://paca-ai.org/docs/cli/commands/mcp/ (last updated 2026-12-25)
+
+Run the Paca MCP server with the CLI's sign-in. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca mcp` | Run the Paca MCP server with the CLI's sign-in |  |
+| `paca mcp call <tool>` | Call one MCP tool |  |
+| `paca mcp tools` | List the MCP tools, plugins' included |  |
+
+---
+
+# paca member commands
+
+Source: https://paca-ai.org/docs/cli/commands/member/ (last updated 2026-12-25)
+
+Project members. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca member add` | Add a user, agent or service account | `--agent` `--description` `--role` `--service-account` `--user` |
+| `paca member check` | Check whether you may do something | `--checks` |
+| `paca member edit <member>` | Change a member's description | `--description` |
+| `paca member list` | List project members | `--all` `--cursor` `--limit` `--role` `--search` `--type` |
+| `paca member permissions` | Your permissions in the project |  |
+| `paca member remove <member>` | Remove a member |  |
+| `paca member roles <member>` | Roles of a member |  |
+| `paca member set-roles <member>` | Replace the roles of a member | `--role` |
+
+---
+
+# paca notification commands
+
+Source: https://paca-ai.org/docs/cli/commands/notification/ (last updated 2026-12-25)
+
+Notifications. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca notification dnd` | Do not disturb | `--indefinite` `--until` |
+| `paca notification list` | Your notifications | `--all` `--cursor` `--limit` |
+| `paca notification read <notification>` | Mark one as read |  |
+| `paca notification read-all` | Mark all as read |  |
+| `paca notification set` | Change a preference | `--enabled` `--type` |
+| `paca notification settings` | Push notification settings |  |
+
+---
+
+# paca plugin commands
+
+Source: https://paca-ai.org/docs/cli/commands/plugin/ (last updated 2026-12-25)
+
+Plugins. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca plugin list` | Enabled plugins |  |
+
+---
+
+# paca pr commands
+
+Source: https://paca-ai.org/docs/cli/commands/pr/ (last updated 2026-12-25)
+
+Pull and merge requests. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca pr approve <repo> <number>` | Approve |  |
+| `paca pr check-logs <repo> <check>` | Log of a check |  |
+| `paca pr checks <repo>` | Checks of a ref | `--change-request` `--ref` |
+| `paca pr diff <repo> <number>` | The diff | `--path` |
+| `paca pr edit <repo> <number>` | Change a pull request | `--body` `--draft` `--state` `--title` |
+| `paca pr files <repo> <number>` | Changed files | `--all` `--cursor` |
+| `paca pr merge <repo> <number>` | Merge | `--head-sha` `--method` |
+| `paca pr open <repo>` | Open a pull request | `--base` `--body` `--draft` `--head` `--label` `--reviewer` `--title` |
+| `paca pr reply <repo> <number> <thread>` | Reply to a thread | `--body` |
+| `paca pr request-review <repo> <number>` | Ask for reviews | `--login` |
+| `paca pr rerun <repo>` | Run checks again | `--check` `--ref` |
+| `paca pr resolve <repo> <number> <thread>` | Resolve or reopen a thread | `--resolved` |
+| `paca pr review <repo> <number>` | Submit a review | `--comments` `--head-sha` `--summary` `--verdict` |
+| `paca pr reviews <repo> <number>` | Reviews | `--all` `--cursor` |
+| `paca pr threads <repo> <number>` | Review threads | `--all` `--cursor` |
+| `paca pr view <repo> <number>` | Show a pull request |  |
+
+---
+
+# paca profile commands
+
+Source: https://paca-ai.org/docs/cli/commands/profile/ (last updated 2026-12-25)
+
+Your profile. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca profile avatar remove` | Remove your picture |  |
+| `paca profile avatar set <file>` | Set your picture |  |
+| `paca profile edit` | Change your name or email | `--email` `--name` |
+| `paca profile permissions` | Your global permissions |  |
+| `paca profile view` | Who you are |  |
+
+---
+
+# paca project commands
+
+Source: https://paca-ai.org/docs/cli/commands/project/ (last updated 2026-12-25)
+
+Projects. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca project activity [project]` | What happened in a project | `--actor` `--after` `--all` `--before` `--cursor` `--limit` `--search` `--type` |
+| `paca project avatar remove [project]` | Remove a project's picture |  |
+| `paca project avatar set <file>` | Set the project's picture |  |
+| `paca project create` | Create a project | `--description` `--name` `--prefix` `--settings` |
+| `paca project delete [project]` | Delete a project |  |
+| `paca project edit [project]` | Change a project | `--description` `--name` `--prefix` `--settings` |
+| `paca project jev set [project]` | Configure the project's Jev model | `--api-key` `--base-url` `--model` |
+| `paca project jev test [project]` | Test the project's Jev model |  |
+| `paca project list` | List projects | `--all` `--limit` `--page` |
+| `paca project stats` | Task counts across projects |  |
+| `paca project trend` | Created and completed tasks over time | `--days` |
+| `paca project view [project]` | Show a project |  |
+
+---
+
+# paca repo commands
+
+Source: https://paca-ai.org/docs/cli/commands/repo/ (last updated 2026-12-25)
+
+Linked repositories. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca repo assign <repo> <kind> <number>` | Set assignees | `--login` |
+| `paca repo clone <repo> [directory]` | Clone a linked repository |  |
+| `paca repo comment <repo> <kind> <number>` | Comment | `--body` |
+| `paca repo comments <repo> <kind> <number>` | Comments (kind: issue or change_request) | `--all` `--cursor` |
+| `paca repo credential read <repo>` | A short-lived read credential |  |
+| `paca repo credential write <repo>` | A short-lived push credential |  |
+| `paca repo edit <repo>` | Change its description | `--description` |
+| `paca repo file <repo>` | Read a file of the repository | `--path` `--ref` |
+| `paca repo label <repo> <kind> <number>` | Add labels | `--label` |
+| `paca repo link` | Link a repository | `--description` `--host` `--identity` `--path` `--provider` |
+| `paca repo list` | Linked repositories |  |
+| `paca repo reconnect <repo>` | Use another connection | `--identity` |
+| `paca repo search <repo>` | Search the code |  |
+| `paca repo unlink <repo>` | Unlink a repository |  |
+| `paca repo webhook <repo>` | Register its webhook |  |
+
+---
+
+# paca role commands
+
+Source: https://paca-ai.org/docs/cli/commands/role/ (last updated 2026-12-25)
+
+Roles. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca role actions` | Actions a project role can grant |  |
+| `paca role attributes` | Attributes a condition can use |  |
+| `paca role create` | Create a role | `--description` `--name` `--policy` |
+| `paca role delete <role>` | Delete a role |  |
+| `paca role edit <role>` | Replace a role | `--description` `--name` `--policy` |
+| `paca role list` | List project roles |  |
+| `paca role simulate` | What a policy would allow | `--action` `--attributes` `--policy` `--principal` `--resource` |
+| `paca role validate` | Check a policy | `--policy` |
+| `paca role view <role>` | Show a role |  |
+
+---
+
+# paca search commands
+
+Source: https://paca-ai.org/docs/cli/commands/search/ (last updated 2026-12-25)
+
+Search projects, tasks and documents. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca search` | Search projects, tasks and documents | `--limit` |
+
+---
+
+# paca self commands
+
+Source: https://paca-ai.org/docs/cli/commands/self/ (last updated 2026-12-25)
+
+What the signed-in agent can see. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca self conversation <conversation>` | A conversation the agent can read |  |
+| `paca self events <conversation>` | Its messages | `--after` `--before` `--limit` |
+| `paca self permissions` | The signed-in agent's global permissions |  |
+| `paca self projects` | Projects the signed-in agent is in |  |
+
+---
+
+# paca server commands
+
+Source: https://paca-ai.org/docs/cli/commands/server/ (last updated 2026-12-25)
+
+About the server. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca server branding` | Workspace name and colours |  |
+| `paca server health` | Whether the server is up |  |
+| `paca server releases` | Release notes |  |
+| `paca server version` | Server version and updates |  |
+
+---
+
+# paca sprint commands
+
+Source: https://paca-ai.org/docs/cli/commands/sprint/ (last updated 2026-12-25)
+
+Sprints. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca sprint complete <sprint>` | Complete a sprint | `--move-to` |
+| `paca sprint create` | Create a sprint | `--end-date` `--goal` `--name` `--start-date` `--status` |
+| `paca sprint delete <sprint>` | Delete a sprint |  |
+| `paca sprint edit <sprint>` | Change a sprint | `--end-date` `--goal` `--name` `--start-date` `--status` |
+| `paca sprint list` | List sprints | `--all` `--cursor` `--limit` `--search` `--sort` `--status` |
+| `paca sprint view <sprint>` | Show a sprint |  |
+
+---
+
+# paca status commands
+
+Source: https://paca-ai.org/docs/cli/commands/status/ (last updated 2026-12-25)
+
+Task statuses. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca status create` | Create a status | `--category` `--color` `--name` `--position` |
+| `paca status delete <status>` | Delete a status |  |
+| `paca status edit <status>` | Change a status | `--category` `--color` `--name` `--position` |
+| `paca status list` | List task statuses |  |
+| `paca status reorder` | Set the order of statuses | `--status` |
+| `paca status set-default <status>` | Make a status the default |  |
+
+---
+
+# paca task commands
+
+Source: https://paca-ai.org/docs/cli/commands/task/ (last updated 2026-12-25)
+
+Tasks. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca task activity <task>` | Comments and history of a task | `--all` `--cursor` `--limit` |
+| `paca task attach <task> <file>...` | Attach files to a task |  |
+| `paca task attachment delete <task> <attachment>` | Delete an attachment |  |
+| `paca task attachment download <task> <attachment>` | Save a task attachment to a file (--output, else its name) |  |
+| `paca task attachment list <task>` | Files attached to a task |  |
+| `paca task attachment read <task> <attachment>` | Print an attachment |  |
+| `paca task attachment url <task> <attachment>` | A download link |  |
+| `paca task attachment view <task> <attachment>` | Show an attachment |  |
+| `paca task board` | Tasks as a view groups them | `--assignee` `--assignees` `--column-by` `--due-after` `--due-before` `--epic` `--exclude-subtasks` `--group-by` `--group-key` `--importance` `--limit` `--parent` `--reporters` `--search` `--sort` `--sprint` `--sprints` `--start-after` `--start-before` `--status` `--tags` `--type` `--view` |
+| `paca task bulk-delete` | Delete several tasks | `--task` |
+| `paca task bulk-edit` | Change several tasks | `--add-assignee` `--assignee` `--custom-fields` `--due-date` `--importance` `--parent` `--sprint` `--start-date` `--status` `--story-points` `--task` `--type` |
+| `paca task columns` | List the columns a board has by assignee, reporter, tags or a custom field | `--assignee` `--assignees` `--column-by` `--due-after` `--due-before` `--epic` `--exclude-subtasks` `--importance` `--parent` `--reporters` `--search` `--sprint` `--sprints` `--start-after` `--start-before` `--status` `--tags` `--type` |
+| `paca task comment add <task>` | Comment on a task | `--body` |
+| `paca task comment delete <task> <comment>` | Delete a comment |  |
+| `paca task comment edit <task> <comment>` | Change a comment | `--body` |
+| `paca task count` | Count tasks | `--assignee` `--assignees` `--due-after` `--due-before` `--epic` `--exclude-subtasks` `--importance` `--parent` `--reporters` `--search` `--sprint` `--sprints` `--start-after` `--start-before` `--status` `--tags` `--type` |
+| `paca task create` | Create a task | `--assignee` `--assignment-mode` `--custom-fields` `--description` `--due-date` `--importance` `--parent` `--reporter` `--sprint` `--start-date` `--status` `--story-points` `--tags` `--title` `--type` |
+| `paca task delete <task>` | Delete a task |  |
+| `paca task edit <task>` | Change a task ("none" clears a field) | `--assignee` `--assignment-mode` `--custom-fields` `--description` `--due-date` `--importance` `--parent` `--reporter` `--sprint` `--start-date` `--status` `--story-points` `--tags` `--title` `--type` |
+| `paca task git create-branch <task>` | Create a branch for a task | `--branch` `--from` `--repository` |
+| `paca task git link-branch <task>` | Link a branch | `--branch` `--repository` |
+| `paca task git link-pr <task>` | Link a pull request | `--number` `--repository` |
+| `paca task git unlink-branch <task>` | Unlink a branch | `--branch` `--repository` |
+| `paca task git unlink-pr <task> <number>` | Unlink a pull request | `--repository` |
+| `paca task git view <task>` | Pull requests and branches of a task |  |
+| `paca task initiatives <task>` | Initiatives a task belongs to |  |
+| `paca task key <key>` | Show a task by its key, in any project |  |
+| `paca task link add <task>` | Link a task to another | `--to` `--type` |
+| `paca task link all` | Every link between tasks of the project |  |
+| `paca task link list <task>` | Links of a task |  |
+| `paca task link remove <task> <link>` | Remove a link |  |
+| `paca task list` | List tasks | `--all` `--assignee` `--assignees` `--cursor` `--due-after` `--due-before` `--epic` `--exclude-subtasks` `--importance` `--limit` `--parent` `--reporters` `--search` `--sort` `--sprint` `--sprints` `--start-after` `--start-before` `--status` `--tags` `--type` |
+| `paca task mine` | Tasks assigned to you, in every project | `--all` `--cursor` `--limit` |
+| `paca task number <number>` | Show a task by its number |  |
+| `paca task tags` | List the tags in use |  |
+| `paca task view <task>` | Show a task (id, number or KEY-12) |  |
+| `paca task waiting` | Tasks waiting on you | `--limit` |
+| `paca task write-with-ai <task>` | Ask an agent to write the description | `--agent` |
+
+---
+
+# paca type commands
+
+Source: https://paca-ai.org/docs/cli/commands/type/ (last updated 2026-12-25)
+
+Task types. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca type create` | Create a task type | `--color` `--description` `--icon` `--name` |
+| `paca type delete <tasktype>` | Delete a task type |  |
+| `paca type edit <tasktype>` | Change a task type | `--color` `--description` `--icon` `--name` |
+| `paca type list` | List task types |  |
+| `paca type set-default <tasktype>` | Make a task type the default |  |
+
+---
+
+# paca view commands
+
+Source: https://paca-ai.org/docs/cli/commands/view/ (last updated 2026-12-25)
+
+Views. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca view bulk-move <view>` | Move several tasks | `--items` |
+| `paca view config reset <view>` | Drop your own settings of a view |  |
+| `paca view config set <view>` | Save your own settings of a view | `--config` |
+| `paca view create` | Create a view | `--config` `--name` `--position` `--type` |
+| `paca view delete <view>` | Delete a view |  |
+| `paca view edit <view>` | Change a view | `--config` `--name` `--position` `--type` |
+| `paca view list` | List views | `--context` `--sprint` |
+| `paca view move <view> <task>` | Move a task | `--group-key` `--position` |
+| `paca view positions <view>` | Manual task order of a view |  |
+| `paca view reorder` | Set the order of views | `--view` |
+| `paca view view <view>` | Show a view |  |
+
+---
+
+# paca workspace-file commands
+
+Source: https://paca-ai.org/docs/cli/commands/workspace-file/ (last updated 2026-12-25)
+
+Workspace files. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
+
+| Command | What it does | Flags |
+|---|---|---|
+| `paca workspace-file download <file>` | Save a file (--output, else its name) |  |
+| `paca workspace-file edit <node>` | Rename or move | `--move` `--name` `--parent` |
+| `paca workspace-file list` | List workspace files | `--all` `--limit` `--offset` `--order` `--parent` `--search` `--sort` `--type` |
+| `paca workspace-file mkdir` | Create a folder | `--name` `--parent` |
+| `paca workspace-file opened <node>` | Record that you opened a file |  |
+| `paca workspace-file path <node>` | A file and its parents |  |
+| `paca workspace-file purge <node>` | Delete for good |  |
+| `paca workspace-file recent` | Recently opened files |  |
+| `paca workspace-file relations <node>` | Where a file is used |  |
+| `paca workspace-file restore <node>` | Restore from the trash |  |
+| `paca workspace-file roots` | The file areas you can see |  |
+| `paca workspace-file star <node>` | Star or unstar | `--starred` |
+| `paca workspace-file starred` | Starred files |  |
+| `paca workspace-file trash <node>` | Move to the trash |  |
+| `paca workspace-file trashed` | Files in the trash |  |
+| `paca workspace-file upload <file>...` | Upload files to the workspace | `--parent` |
+| `paca workspace-file url <node>` | A download link | `--download` |
+| `paca workspace-file view <node>` | Show a file or folder |  |
+
+---
+
+# Paca Plugin SDK
+
+Source: https://paca-ai.org/docs/plugin-sdk/ (last updated 2026-12-25)
+
+A Paca plugin adds features without forking Paca. It is one [`plugin.json` manifest](https://paca-ai.org/docs/plugin-sdk/manifest/) plus any of four parts, so you build only what you need.
+
+| Part | What it adds | Written with |
+|---|---|---|
+| [Backend](https://paca-ai.org/docs/plugin-sdk/backend/) | HTTP routes, database tables, event handlers, automation nodes | Go compiled to WebAssembly, `github.com/Paca-AI/plugin-sdk-go` |
+| [Screens](https://paca-ai.org/docs/plugin-sdk/frontend/) | Panels, tabs, views and pages in the web app | React, `@paca-ai/plugin-sdk-react` |
+| [MCP tools](https://paca-ai.org/docs/plugin-sdk/mcp-tools/) | Tools that AI clients can call | TypeScript, `@paca-ai/plugin-sdk-mcp` |
+| [Agent skills](https://paca-ai.org/docs/plugin-sdk/skills/) | Instructions that agents load | `SKILL.md` files, no code |
+
+A [Git provider](https://paca-ai.org/docs/plugin-sdk/git-providers/) is a special kind of backend that connects another source-control platform to Paca.
+
+## Start from the example
+
+[paca-plugin-example](https://github.com/Paca-AI/paca-plugin-example) uses every part of the SDK and installs as it is. [Build your first plugin](https://paca-ai.org/docs/plugin-sdk/quickstart/) starts from it.
+
+## Where plugins appear
+
+| Extension point | Where it renders |
+|---|---|
+| `sidebar.general.section` | The main sidebar |
+| `sidebar.project.section` | A project's sidebar |
+| `task.detail.section` | Below a task's description |
+| `task.detail.tab` | A tab next to Activity on a task |
+| `view` | A view of a project, next to the board and table views |
+| `project.settings.tab` | A tab in project settings |
+| `user.settings.tab` | A person's own preferences |
+| `project.page` | A full page in a project's sidebar |
+| `admin.page` | A full page in the administration sidebar |
+| `app.page` | A page reached only by its address, for sign-in callbacks |
+
+## What installing a plugin trusts it with
+
+Install only plugins whose authors you trust.
+
+- **Backend code** runs as WebAssembly. It has no access to the server's files and no direct network access. Outbound requests go through Paca, to the hosts its manifest lists.
+- **It is not limited to one project.** A plugin can read core data across every project, and it writes only to its own tables. Sensitive columns such as password hashes come back as `***`, unless the manifest asks for them in `requestedSensitiveFields`.
+- **Screens** run in the signed-in web app, in the same page as Paca.
+- **MCP modules** run inside the MCP server process, with no sandbox.
+
+Before installing a plugin that is not in the [marketplace catalog](https://github.com/Paca-AI/paca-plugins), read its `plugin.json`.
+
+## Questions
+
+### What language are Paca plugins written in?
+
+The backend is Go, compiled to WebAssembly. Screens are React with TypeScript, MCP tools are TypeScript, and agent skills are Markdown.
+
+### Does a plugin need all four parts?
+
+No. A plugin can be a folder of skills with a manifest, or screens with no backend.
+
+### Can I use a plugin without publishing it?
+
+Yes. Install it on your own instance from a folder. Publishing to the [marketplace](https://paca-ai.org/docs/plugin-sdk/publish/) is a separate step.
+
+---
+
+# Build your first Paca plugin
+
+Source: https://paca-ai.org/docs/plugin-sdk/quickstart/ (last updated 2026-12-25)
+
+You will install the example plugin on a local Paca, see it on a task, and learn what to change to make it yours.
+
+## What you need
+
+- Go 1.24 or later and [TinyGo](https://tinygo.org/getting-started/install/), to build the backend
+- [Bun](https://bun.sh), to build the screens and MCP tools
+- `jq`, which the install script uses
+- Paca running locally from a clone of its repository, so the plugin folders are on your machine
+- An [API key](https://paca-ai.org/docs/api/) of an account that can manage plugins
+
+```bash
+git clone https://github.com/Paca-AI/paca.git
+git clone https://github.com/Paca-AI/paca-plugin-example.git
+cd paca
+docker compose -f deploy/docker-compose.dev.yml up -d
+```
+
+This development stack serves Paca at `http://localhost:3000`.
+
+## Install the example
+
+From the `paca` folder:
+
+```bash
+./scripts/install-local-plugin.sh ../paca-plugin-example --api-url http://localhost:3000 --api-key <your-api-key>
+```
+
+The script builds each part, copies the results into `plugins/local/`, and registers the plugin through the API. Run it again after a change. It asks before updating a plugin that is already installed.
+
+Open a task: a **Hello Task Detail** panel sits below the description. The plugin also adds sidebar sections, a project view and a settings tab.
+
+## What is in the folder
+
+```
+paca-plugin-example/
+  plugin.json          the manifest
+  backend/             Go: main.go, plugin.go, migrations/
+  frontend/            React components, built with Module Federation
+  mcp/                 MCP tools
+  skills/              one folder per skill, each with a SKILL.md
+```
+
+## Add a route
+
+A route has to be declared in the manifest and registered in code. Paca refuses a request that matches no declared route.
+
+```json
+"backend": {
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/projects/:projectId/greeting",
+      "middlewares": [
+        { "name": "authn" },
+        { "name": "requireFreshPassword" },
+        { "name": "requireActions", "scope": "project", "actions": ["projects:read"] }
+      ]
+    }
+  ]
+}
+```
+
+```go
+func (p *examplePlugin) Init(ctx *plugin.Context) error {
+    ctx.Route("GET", "/greeting", p.greeting) // matches /projects/:projectId/greeting
+    return nil
+}
+
+func (p *examplePlugin) greeting(req *plugin.Request, res *plugin.Response) {
+    res.JSON(200, map[string]any{
+        "success": true,
+        "data":    "Hello from project " + req.Caller.ProjectID,
+    })
+}
+```
+
+The route answers at `/api/v1/plugins/com.paca.example/projects/<project-id>/greeting`. Wrap results in `success` and `data` as above: the React and MCP clients return what is in `data`.
+
+## Show it on a task
+
+```tsx
+import { PluginApiClient } from "@paca-ai/plugin-sdk-react";
+import { useEffect, useState } from "react";
+
+export default function Greeting({ projectId }: { projectId: string }) {
+  const [text, setText] = useState("");
+
+  useEffect(() => {
+    const api = new PluginApiClient({
+      baseUrl: `${window.location.origin}/api/v1`,
+      projectId,
+      fetch: (url, init) => window.fetch(url, { ...init, credentials: "include" }),
+    });
+    api.pluginGet<string>("com.paca.example", `/projects/${projectId}/greeting`).then(setText);
+  }, [projectId]);
+
+  return <p>{text}</p>;
+}
+```
+
+Export it in `frontend/vite.config.ts` under `exposes`, then add it to `frontend.extensionPoints` in the manifest:
+
+```json
+{ "point": "task.detail.section", "component": "Greeting", "order": 20 }
+```
+
+## Test the backend without Paca
+
+The `plugintest` package gives your handlers an in-memory database, key-value store and config:
+
+```go
+func TestGreeting(t *testing.T) {
+    tc := plugintest.NewContext(t)
+
+    var p examplePlugin
+    if err := p.Init(tc.PluginContext()); err != nil {
+        t.Fatal(err)
+    }
+
+    res := tc.Call("GET", "/greeting", plugintest.Request{
+        Caller: plugin.CallerIdentity{ProjectID: "proj-1"},
+    })
+    if res.StatusCode != 200 {
+        t.Fatalf("got %d: %s", res.StatusCode, res.BodyString())
+    }
+}
+```
+
+```bash
+cd backend && go test ./...
+```
+
+## Make it yours
+
+Give the plugin its own id before you publish it. Replace `com.paca.example` everywhere, rename the `example:manage` permission to match the last part of the new id (`com.acme.time-sheet` gives `time_sheet:manage`), and prefix your skills with `paca-`.
+
+Next: the [manifest](https://paca-ai.org/docs/plugin-sdk/manifest/), the [backend](https://paca-ai.org/docs/plugin-sdk/backend/) and the [screens](https://paca-ai.org/docs/plugin-sdk/frontend/).
+
+---
+
+# The plugin.json manifest
+
+Source: https://paca-ai.org/docs/plugin-sdk/manifest/ (last updated 2026-12-25)
+
+`plugin.json` tells Paca what a plugin is and what it adds. Paca reads it when the plugin is installed or updated, and refuses a manifest that breaks the rules below.
+
+```json
+{
+  "id": "com.acme.time-sheet",
+  "displayName": "Time sheet",
+  "description": "Weekly time sheets for a project.",
+  "version": "0.1.0",
+  "minCoreVersion": "0.20.0",
+
+  "customPermissions": [
+    { "key": "time_sheet:manage", "label": "Manage time sheets", "scope": "project" }
+  ],
+
+  "backend": {
+    "routes": [{ "method": "GET", "path": "/projects/:projectId/entries" }],
+    "eventSubscriptions": ["task.deleted"]
+  },
+
+  "frontend": {
+    "remoteEntryUrl": "/plugins/com.acme.time-sheet/assets/remoteEntry.js",
+    "extensionPoints": [{ "point": "task.detail.section", "component": "TaskTime", "order": 20 }]
+  },
+
+  "mcp": { "remoteEntryUrl": "/plugins-mcp/com.acme.time-sheet/mcp.js" },
+
+  "skills": {
+    "baseUrl": "/plugins-skills/com.acme.time-sheet",
+    "names": ["paca-time-report"]
+  }
+}
+```
+
+## Identity
+
+| Field | Meaning |
+|---|---|
+| `id` | Reverse-domain id: dot-separated parts of letters, digits, `_` and `-`, at most 128 characters. It appears in URLs, folder names and the database schema, so keep it stable. |
+| `displayName` | The name shown in the app |
+| `description` | One line about the plugin |
+| `version` | Semantic version of the plugin |
+| `minCoreVersion` | Lowest Paca version it works with, as `X.Y.Z`. Older instances refuse the install with `PLUGIN_INCOMPATIBLE_HOST_VERSION`. |
+| `capabilities` | Special roles, such as `git-provider` |
+
+## Permissions
+
+| Field | Meaning |
+|---|---|
+| `customPermissions` | Permissions your plugin adds to the role editor. Each `key` is `<namespace>:<verb>`, where the namespace is the last part of your id with `-` turned into `_`. `scope` is `project` (default), `global` or `both`. |
+| `permissions` | Host capabilities. Paca checks two of them: `email.send` and `users.password_set_token.issue`. |
+
+`customPermissions` entries also take `description`, and `labels` and `descriptions` maps with translations.
+
+## Backend
+
+| Field | Meaning |
+|---|---|
+| `routes` | The HTTP routes Paca serves under `/api/v1/plugins/{id}/`. See [route policy](#route-policy). |
+| `eventSubscriptions` | [Event](https://paca-ai.org/docs/plugin-sdk/backend/#events) names your backend receives, exactly as written: no wildcards |
+| `allowedOutboundDomains` | Hostnames the backend may call. `*` allows any public HTTPS host. |
+| `allowedConfigKeys` | Host settings the backend may read: `PUBLIC_URL`, `ENCRYPTION_KEY`. The key needs an administrator's approval. |
+| `sensitiveFields` | Columns of your own tables, by table, that other plugins read as `***` |
+| `requestedSensitiveFields` | Masked columns elsewhere that you need, as `table.column` or `pluginId:table.column` |
+| `concurrency` | How many [instances](https://paca-ai.org/docs/plugin-sdk/backend/#concurrency-and-limits) may run at once, 0 to 16 |
+
+Database migrations are not listed: Paca runs the SQL files shipped with the plugin.
+
+## Route policy
+
+Each route takes a `method`, a `path` with `:name` parameters, and a `middlewares` chain that Paca applies before your code runs.
+
+| Middleware | Effect |
+|---|---|
+| `authn` | The caller must be signed in or use an API key |
+| `optionalAuthn` | Identifies the caller if it can, and lets anonymous requests through |
+| `requireFreshPassword` | Refuses accounts that must change their password |
+| `requireJWTAuth` | Refuses API keys |
+| `requireActions` | The caller needs every action in `actions`. `scope` is `global` (default) or `project`, and `projectParam` names the path parameter (default `projectId`). |
+
+A route with no `middlewares` gets `authn` and `requireFreshPassword`: any signed-in account can call it. Add `requireActions` whenever a route reads or changes something a role should control. Paths under `/_git` are reserved for [Git providers](https://paca-ai.org/docs/plugin-sdk/git-providers/).
+
+## Frontend
+
+| Field | Meaning |
+|---|---|
+| `remoteEntryUrl` | The Module Federation entry: a path under `/plugins/`, or an `https://` URL |
+| `extensionPoints[]` | `point`, `component`, `label`, `order`, `requiredPermission`, and `labels` for translations |
+| `navItems[]` | A sidebar entry and URL for a full page: `scope` (`project`, `admin` or `app`), `slug`, `label`, `icon`, `component`, `order`, `requiredPermission` |
+
+`requiredPermission` is an action such as `tasks:write` or your own `time_sheet:manage`. The app hides the item from people who lack it. Your routes still have to check it.
+
+## MCP and skills
+
+| Field | Meaning |
+|---|---|
+| `mcp.remoteEntryUrl` | The [MCP module](https://paca-ai.org/docs/plugin-sdk/mcp-tools/) |
+| `mcp.toolContextHooks` | Core tools, such as `get_task`, whose results your module adds to |
+| `skills.baseUrl`, `skills.names` | Where the [skills](https://paca-ai.org/docs/plugin-sdk/skills/) are served, and their folder names |
+| `skills.routes` | Rows that point the core `paca` skill to yours |
+
+## Automation
+
+`automation.triggers`, `automation.conditions` and `automation.actions` add [automation nodes](https://paca-ai.org/docs/plugin-sdk/backend/#automation-nodes). Each entry has a `type` that starts with your namespace and a dot (`time_sheet.entry_added`), a `label`, an optional `configSchema` (JSON Schema for the node's form), and for triggers an `eventTopic`.
+
+---
+
+# Plugin backends in Go
+
+Source: https://paca-ai.org/docs/plugin-sdk/backend/ (last updated 2026-12-25)
+
+A backend is a Go program compiled to WebAssembly. Paca loads it, serves its routes, delivers events to it and gives it a database schema of its own.
+
+```bash
+go get github.com/Paca-AI/plugin-sdk-go
+```
+
+## Entry point
+
+Implement `Init` and `Shutdown`, and call `plugin.Run` from `init()`:
+
+```go
+//go:build wasip1
+
+package main
+
+import plugin "github.com/Paca-AI/plugin-sdk-go"
+
+type timeSheet struct {
+    db  *plugin.DB
+    log *plugin.Logger
+}
+
+func (p *timeSheet) Init(ctx *plugin.Context) error {
+    p.db = ctx.DB()
+    p.log = ctx.Log()
+
+    ctx.Route("GET", "/entries", p.list)
+    ctx.On("task.deleted", p.onTaskDeleted)
+    return nil
+}
+
+func (p *timeSheet) Shutdown() {}
+
+func init() { plugin.Run(&timeSheet{}) }
+func main() {}
+```
+
+Build it with TinyGo:
+
+```bash
+tinygo build -target=wasip1 -buildmode=c-shared -o backend.wasm .
+```
+
+`-buildmode=c-shared` is required. Without it the plugin compiles but fails on its first call. Standard Go also works (`GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared`) when TinyGo lacks a part of the standard library you need, at the cost of a much larger module and more memory on the server.
+
+## Routes, requests and responses
+
+Declare each route in the [manifest](https://paca-ai.org/docs/plugin-sdk/manifest/#route-policy) and register it with `ctx.Route`. It is served at `/api/v1/plugins/{pluginId}/{path}`. A handler registered as `/entries` also answers `/projects/:projectId/entries`.
+
+```go
+func (p *timeSheet) list(req *plugin.Request, res *plugin.Response) {
+    rows, err := p.db.Query(
+        "SELECT id, minutes FROM entries WHERE project_id = $1",
+        req.Caller.ProjectID,
+    )
+    if err != nil {
+        p.log.Error("list entries: " + err.Error())
+        res.Error(500, "could not list entries")
+        return
+    }
+    res.JSON(200, map[string]any{"success": true, "data": rows.Rows})
+}
+```
+
+| On the request | Gives you |
+|---|---|
+| `req.PathParam("id")` | A `:id` path parameter |
+| `req.QueryParam("from")` | A query parameter |
+| `plugin.JSONBody[T](req)` | The body decoded into `T` |
+| `req.Caller` | `UserID`, `CallerID` (the project member), `CallerRole` and `ProjectID` |
+
+`Caller.ProjectID` is filled in on routes with a project-scoped `requireActions`. Answer with `res.JSON`, `res.Text`, `res.NoContent` or `res.Error`.
+
+## Database
+
+Your plugin has its own PostgreSQL schema, and table names without a schema resolve there first.
+
+- `db.Query(sql, args...)` returns `Columns` and `Rows`. It runs read-only.
+- `db.Exec(sql, args...)` returns the number of rows changed, and can write only to your own tables.
+- Use `$1`, `$2` placeholders for every value.
+- Core tables can be read, with sensitive columns masked.
+
+A query is not limited to the current project, so filter by `project_id` yourself.
+
+### Migrations
+
+Put numbered SQL files in `backend/migrations/`, for example `0001_create_entries.sql`. Paca runs new ones when the plugin is installed or upgraded. A migration may create tables, indexes and types in your schema, with foreign keys to `public.projects`, `public.tasks` and `public.project_members`. Functions, triggers, views and row-level security are refused.
+
+```sql
+CREATE TABLE entries (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id UUID NOT NULL,
+  task_id    UUID NOT NULL,
+  minutes    INT  NOT NULL
+);
+CREATE INDEX ON entries (project_id);
+```
+
+## Key-value store and cache
+
+- `ctx.KV()` keeps strings with no expiry: `Get`, `Set`, `Delete`.
+- `ctx.Cache()` keeps strings for a time: `Set(key, value, ttl)`. A `Get` can miss at any moment, so be able to compute the value again.
+
+## Events
+
+List the names in `backend.eventSubscriptions` and handle each with `ctx.On`. `plugin.JSONPayload[T](evt)` decodes the payload.
+
+| Area | Events |
+|---|---|
+| Tasks | `task.created`, `task.updated`, `task.deleted`, `task.attachment.added`, `task.attachment.removed`, `task.comment.added`, `task.comment.updated`, `task.comment.deleted` |
+| Documents | `doc.created`, `doc.updated`, `doc.moved`, `doc.deleted`, `doc.comment.added`, `doc.comment.updated`, `doc.comment.deleted` |
+| Accounts | `user.created`, `user.password_reset` |
+
+Sprint changes are not delivered to plugins.
+
+### Notification events
+
+These are published once for each recipient, so a plugin can deliver them by email or chat: `notification.assigned`, `notification.mentioned`, `notification.task_description_mentioned`, `notification.doc_mentioned`, `notification.question` and `notification.automation`.
+
+Each payload has `recipient_account_id`, `recipient_email`, `recipient_name`, `actor_name`, `link_url` and `entity_title`. Questions and automation messages add `message`. Send them only to the recipient.
+
+### Publish your own
+
+`plugin.EmitEvent("time_sheet.entry_added", payload)` sends an event to open browsers and can start an automation. The name has to start with your plugin id or its short namespace.
+
+## Outbound requests
+
+```go
+res, err := plugin.Fetch("GET", "https://api.example.com/rates", map[string]string{"Accept": "application/json"}, "")
+```
+
+The host must be in `allowedOutboundDomains`, the URL must be `https`, and private network addresses are blocked. An operator can open specific internal hosts with `PLUGIN_FETCH_PRIVATE_HOSTS`.
+
+## Settings, permissions and logs
+
+- `ctx.Config().Get("PUBLIC_URL")` reads a host setting listed in `allowedConfigKeys`. Only `PUBLIC_URL` and `ENCRYPTION_KEY` exist. Keep your own settings in your tables.
+- `ctx.Permissions().Check("time_sheet:manage")` tells you whether the caller may do something.
+- `ctx.Log()` has `Debug`, `Info`, `Warn` and `Error`.
+
+## Automation nodes
+
+A plugin can add conditions and actions to [automations](https://paca-ai.org/docs/automation/). Declare them under `automation` in the manifest, then register a handler for each type:
+
+```go
+ctx.Action("time_sheet.start_timer", func(req *plugin.ActionRequest) plugin.ActionResult {
+    // req.Config is the node's form, req.Task the task, req.ProjectID the project
+    return plugin.ActionResult{Applied: true}
+})
+ctx.Condition("time_sheet.over_budget", func(req *plugin.ConditionRequest) plugin.ConditionResult {
+    return plugin.ConditionResult{Matched: false}
+})
+```
+
+`req.IdempotencyKey` is stable for one node in one run. Store it if repeating the action would do harm.
+
+## Concurrency and limits
+
+A plugin runs one instance, so calls queue. Set `backend.concurrency` to run several at once, if nothing one call needs is left in memory by another.
+
+| Limit | Default | Setting |
+|---|---|---|
+| Time for one call | 5 seconds | `PLUGINS_MAX_CALL_DURATION` |
+| Memory per instance | 64 MiB | `PLUGINS_MAX_MEMORY_PAGES` |
+| Request body or event payload | 1 MiB | `PLUGINS_MAX_REQUEST_BODY_BYTES` |
+| Instances per plugin | 4 | `PLUGINS_MAX_INSTANCES` |
+
+## Tests
+
+`plugintest.NewContext(t)` runs your plugin with in-memory backends, on your machine, with no WebAssembly. Seed rows with `tc.DB.SeedRows`, call a route with `tc.Call`, and run nodes with `tc.RunAction` and `tc.EvaluateCondition`. [Build your first plugin](https://paca-ai.org/docs/plugin-sdk/quickstart/#test-the-backend-without-paca) has a complete test.
+
+---
+
+# Plugin screens in React
+
+Source: https://paca-ai.org/docs/plugin-sdk/frontend/ (last updated 2026-12-25)
+
+A plugin's screens are React components, built as a Module Federation remote and loaded by the web app when a person first reaches them. Paca uses React 19.
+
+```bash
+bun add @paca-ai/plugin-sdk-react @tanstack/react-query
+```
+
+## Build setup
+
+This is the setup of the [example plugin](https://github.com/Paca-AI/paca-plugin-example):
+
+```ts
+// vite.config.ts
+import federation from "@originjs/vite-plugin-federation";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [
+    react(),
+    federation({
+      name: "com_acme_time_sheet",
+      filename: "remoteEntry.js",
+      exposes: { "./TaskTime": "./src/TaskTime.tsx" },
+      shared: {
+        react: { requiredVersion: "^19.0.0" },
+        "react-dom": { requiredVersion: "^19.0.0" },
+        "@tanstack/react-query": { requiredVersion: "^5.0.0" },
+      },
+    }),
+  ],
+  build: { target: "esnext", minify: false, cssCodeSplit: false },
+});
+```
+
+Each name under `exposes`, without `./`, is a `component` you can register in the manifest. Export it as the module's default.
+
+The manifest's `frontend.remoteEntryUrl` must be a path under `/plugins/` or an `https://` URL. `http://localhost` works for a dev server when Paca is also opened on `localhost`.
+
+## What each extension point receives
+
+| Extension point | Props |
+|---|---|
+| `sidebar.general.section` | none |
+| `sidebar.project.section` | `projectId` |
+| `task.detail.section`, `task.detail.tab` | `projectId`, `taskId`, `canEdit` |
+| `project.settings.tab` | `projectId`, `canEdit` |
+| `user.settings.tab` | `userId` |
+| `view` | `api`, `ui`, `meta`, `projectId`, `viewId`, `tasks`, `statuses`, `taskTypes`, `canCreate`, `canEdit`, `searchQuery`, `onTaskClick` |
+| `project.page` | `api`, `ui`, `meta`, `projectId` |
+| `admin.page`, `app.page` | `api`, `ui`, `meta` |
+
+Only views and full pages are given `api`, `ui` and `meta`. Elsewhere, create the client yourself:
+
+```tsx
+import { PluginApiClient } from "@paca-ai/plugin-sdk-react";
+
+const api = new PluginApiClient({
+  baseUrl: `${window.location.origin}/api/v1`,
+  projectId,
+  fetch: (url, init) => window.fetch(url, { ...init, credentials: "include" }),
+});
+```
+
+In `ui`, `navigate` works. `toast` shows nothing yet and `confirm` always answers `false`, so bring your own confirmation dialog.
+
+## API client
+
+| Method | Returns |
+|---|---|
+| `listTasks(filters?)` | The first page of the project's tasks, up to 200 |
+| `listTasksPage(filters?)` | One page with `next_cursor` |
+| `getTask(taskId)`, `getProject()` | One task, the current project |
+| `listMembers({ search, cursor, pageSize })` | One page of members |
+| `pluginGet`, `pluginPost`, `pluginPatch`, `pluginDelete` | Your own routes, as `(pluginId, path)` |
+
+Every method returns the `data` field of the response, so your routes should answer `{ "success": true, "data": … }`. Include `projects/<projectId>/` in the path of a project route.
+
+## Caching with React Query
+
+```tsx
+import { PluginQueryClientProvider, usePluginQuery } from "@paca-ai/plugin-sdk-react";
+
+export default function TaskTime({ projectId, taskId }: { projectId: string; taskId: string }) {
+  return (
+    <PluginQueryClientProvider>
+      <Entries projectId={projectId} taskId={taskId} />
+    </PluginQueryClientProvider>
+  );
+}
+```
+
+`usePluginQuery(pluginId, key, fn)` is `useQuery` with the key kept under your plugin id, so it cannot collide with Paca's or another plugin's.
+
+## Full pages and callbacks
+
+A page is a component registered at `project.page`, `admin.page` or `app.page`, plus a `navItems` entry that gives it a `slug`.
+
+The `scope` of the entry decides the address and where the page is listed:
+
+- `project`: `/projects/:projectId/plugins/:pluginId/:slug`, in the project sidebar
+- `admin`: `/admin/plugins/:pluginId/:slug`, in the administration sidebar
+- `app`: `/plugin-pages/:pluginId/:slug`, listed nowhere
+
+Use an `app` page as the return address of an outside service, such as an OAuth sign-in. A redirect to a backend route fails when the person's short-lived session has expired, while a page renews it first. Set a `requiredPermission`, and treat the query string as untrusted.
+
+A project settings tab can be linked to as `#plugin:<pluginId>` or `#plugin:<pluginId>:<component>`.
+
+## Labels and errors
+
+Add `labels` next to a `label` to translate it, for example `"labels": { "vi": "Thời gian" }`. Each component is wrapped in an error boundary, so one that fails shows an error in its own place and leaves the page working.
+
+---
+
+# Add MCP tools from a plugin
+
+Source: https://paca-ai.org/docs/plugin-sdk/mcp-tools/ (last updated 2026-12-25)
+
+A plugin can give AI clients new tools. The [Paca MCP server](https://paca-ai.org/docs/mcp-server/) loads your module when it starts and lists your tools beside its own.
+
+```bash
+npm install @paca-ai/plugin-sdk-mcp
+```
+
+## The entry module
+
+The default export describes the tools and handles the calls:
+
+```ts
+import type { PluginMCPEntry } from "@paca-ai/plugin-sdk-mcp";
+import { PluginAPIClient, textResult, errorResult } from "@paca-ai/plugin-sdk-mcp";
+
+const entry: PluginMCPEntry = {
+  tools: [
+    {
+      name: "time_sheet_list_entries",
+      description: "List the time logged on a task.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          project_id: { type: "string" },
+          task_id: { type: "string" },
+        },
+        required: ["project_id", "task_id"],
+      },
+    },
+  ],
+
+  async handleToolCall(name, args, context) {
+    const api = new PluginAPIClient(context);
+    const { project_id, task_id } = args as { project_id: string; task_id: string };
+
+    try {
+      const entries = await api.pluginGet(`projects/${project_id}/tasks/${task_id}/entries`);
+      return textResult(JSON.stringify(entries, null, 2));
+    } catch (err) {
+      return errorResult(err instanceof Error ? err.message : String(err));
+    }
+  },
+};
+
+export default entry;
+```
+
+Tool names must match `[a-z][a-z0-9_]*` and be unique across installed plugins, so start them with your plugin's name.
+
+`PluginAPIClient` has `pluginGet`, `pluginPost`, `pluginPatch` and `pluginDelete` for your routes, and `coreGet` for the [Paca API](https://paca-ai.org/docs/api/). It signs requests with the MCP server's credential, so a tool can do what that account can do.
+
+## Add to what core tools answer
+
+A module can append text to the result of a core tool such as `get_task`, so an assistant sees your data without asking for it:
+
+```ts
+async getToolContext(toolId, args, context) {
+  if (toolId !== "get_task") return null;
+  const { projectId, taskId } = args as { projectId: string; taskId: string };
+  const api = new PluginAPIClient(context);
+  const entries = await api.pluginGet<{ minutes: number }[]>(
+    `projects/${projectId}/tasks/${taskId}/entries`,
+  );
+  return entries.length ? `## Time logged\n\n${entries.length} entries` : null;
+},
+```
+
+Name the tools in the manifest as well, or the method is never called:
+
+```json
+"mcp": {
+  "remoteEntryUrl": "/plugins-mcp/com.acme.time-sheet/mcp.js",
+  "toolContextHooks": ["get_task"]
+}
+```
+
+## Build a single file
+
+The MCP server downloads your module and imports it on its own, so the bundle cannot import packages at run time. Bundle everything, the SDK included:
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  build: {
+    lib: { entry: "./src/index.ts", formats: ["es"], fileName: () => "mcp.js" },
+    target: "es2022",
+    rollupOptions: { external: [] },
+  },
+});
+```
+
+`remoteEntryUrl` is a path under `/plugins-mcp/` or an `https://` URL. The server does not follow redirects, refuses private addresses other than Paca's own, and refuses a module over 10 MiB.
+
+## When something fails
+
+A module that cannot be loaded is skipped with a warning, and the core tools keep working. The module runs inside the MCP server process with no sandbox. Restart the MCP server, or your AI client, to pick up a new version.
+
+---
+
+# Ship agent skills with a plugin
+
+Source: https://paca-ai.org/docs/plugin-sdk/skills/ (last updated 2026-12-25)
+
+A skill teaches an agent how to do something with your plugin. It is a `SKILL.md` file in the [AgentSkills format](https://agentskills.io/specification), with no code to build.
+
+## Layout
+
+```
+skills/
+  paca-time-report/
+    SKILL.md
+```
+
+```markdown
+---
+name: paca-time-report
+description: Summarizes the time logged on a project. Use when asked who spent time on what.
+triggers:
+  - /paca-time-report
+---
+
+# Time report
+
+1. Find the project.
+2. List its entries with `time_sheet_list_entries`.
+3. Report totals by member and by task.
+```
+
+## Manifest
+
+```json
+"skills": {
+  "baseUrl": "/plugins-skills/com.acme.time-sheet",
+  "names": ["paca-time-report"],
+  "routes": [
+    { "skill": "paca-time-report", "when": "Report the time logged on a project" }
+  ]
+}
+```
+
+| Field | Rule |
+|---|---|
+| `names` | Every skill folder. Lowercase words joined by hyphens, starting with `paca-` and not with `paca-trigger-`. Each must match the `name` in its `SKILL.md`. |
+| `routes` | Optional. Each row tells the core `paca` skill when to use one of yours. |
+| `routes[].when` | Finishes "If the user wants to…": one line, at most 200 characters, without `\|` or backticks |
+
+With `triggers`, a skill is loaded when the agent or a person chooses it. Without, its text is part of every conversation, so keep such a skill short.
+
+## How skills reach agents
+
+Paca serves the skills of installed, enabled plugins:
+
+- built-in agents pick up a change on a following conversation,
+- people using the [CLI or a coding agent](https://paca-ai.org/docs/agent-skills/) get them when they install or update skills.
+
+A skill becomes part of the model's context as written. Install plugins only from authors you trust.
+
+---
+
+# Write a Git provider plugin
+
+Source: https://paca-ai.org/docs/plugin-sdk/git-providers/ (last updated 2026-12-25)
+
+A Git provider connects one source-control platform to Paca's [Git integration](https://paca-ai.org/docs/git-integration/). GitHub, GitLab, Gitea or Forgejo, and Bitbucket Cloud already have one. Paca handles triggers, runs, status comments, audit, MCP tools and the screens. Your plugin only answers questions about its platform.
+
+## Skeleton
+
+```go
+package main
+
+import (
+    plugin "github.com/Paca-AI/plugin-sdk-go"
+    "github.com/Paca-AI/plugin-sdk-go/gitprovider/serve"
+)
+
+type gitPlugin struct{}
+
+func (p *gitPlugin) Init(ctx *plugin.Context) error {
+    serve.Register(ctx, newProvider(ctx)) // routes only Paca can call
+    return nil
+}
+
+func (p *gitPlugin) Shutdown() {}
+
+func init() { plugin.Run(&gitPlugin{}) }
+func main() {}
+```
+
+`newProvider` returns your implementation of `gitprovider.Provider`. Add `"capabilities": ["git-provider"]` to the manifest.
+
+## What you implement
+
+| Area | Methods |
+|---|---|
+| Description and sign-in | `Describe`, `BeginIdentitySetup`, `CompleteIdentitySetup` |
+| Repositories | `ListRepositories`, `ResolveRepository` |
+| Webhooks | `VerifyAndParseWebhook` |
+| Credentials and rules | `MintCredential`, `GetActorPermission`, `GetBranchProtection` |
+| Reading | `GetChangeRequest`, `ListChangedFiles`, `GetDiff`, `ListThreads`, `ListComments`, `GetIssue`, `GetChecks`, `GetCheckLogs` |
+| Writing | `OpenChangeRequest`, `UpdateChangeRequest`, `Comment`, `ReplyThread`, `SubmitReview`, `SetStatus` |
+
+Extras such as merging, labels, branches or registering webhooks are separate interfaces. Implement one only if your platform has the feature, and report the matching capability in `Describe`.
+
+## Rules to follow
+
+- **Capabilities are honest.** A capability without its interface, or the reverse, fails conformance.
+- **Webhooks** with a bad signature are rejected and produce no events. Give each event a stable id, because Paca removes duplicates by it.
+- **Errors** are `*gitprovider.Error` with one of the fixed codes, and never contain tokens or raw payloads.
+- **Credentials** that are minted per use set `ExpiresAt`, and clone URLs carry no credentials.
+- **Reads** visit every item exactly once when paged, and say when a result was cut short.
+- **Writes** validate their input and refuse duplicates.
+
+## Test against the conformance suite
+
+The SDK ships a suite in `gitprovider/conformance` and an example fake provider in `gitprovider/fakeprovider`. Run your provider against recorded webhook deliveries and API responses from your platform. A provider that passes is one Paca can drive safely.
+
+The [full provider guide](https://github.com/Paca-AI/paca/blob/master/docs/plugins/git-provider-spi.md) covers identity kinds, webhook scopes and access grants.
+
+---
+
+# Publish a plugin to the marketplace
+
+Source: https://paca-ai.org/docs/plugin-sdk/publish/ (last updated 2026-12-25)
+
+The in-app Marketplace lists the plugins in one public file, `catalog/plugins.json` in [Paca-AI/paca-plugins](https://github.com/Paca-AI/paca-plugins). You publish by opening a pull request that adds your plugin to it.
+
+## Release the files
+
+Attach one archive for each part to a release with a fixed version. The example plugin's [release workflow](https://github.com/Paca-AI/paca-plugin-example/blob/master/.github/workflows/build-and-release.yml) builds them all when you push a `v*` tag.
+
+| Catalog field | Contains |
+|---|---|
+| `backend_tar_gz_url` | The `.wasm` file |
+| `frontend_tar_gz_url` | The built `dist/` folder of the screens |
+| `migrations_tar_gz_url` | The `migrations/` folder |
+| `manifest_tar_gz_url` | `plugin.json` |
+| `mcp_tar_gz_url` | The built MCP module, if any |
+| `skills_tar_gz_url` | The `skills/` folder, if any |
+
+## Add the catalog entry
+
+```json
+{
+  "name": "com.acme.time-sheet",
+  "display_name": "Time sheet",
+  "description": "Weekly time sheets for a project.",
+  "version": "0.1.0",
+  "repository_url": "https://github.com/acme/paca-plugin-time-sheet",
+  "artifacts": {
+    "backend_tar_gz_url": "https://github.com/acme/paca-plugin-time-sheet/releases/download/v0.1.0/backend.tar.gz",
+    "frontend_tar_gz_url": "https://github.com/acme/paca-plugin-time-sheet/releases/download/v0.1.0/frontend.tar.gz",
+    "migrations_tar_gz_url": "https://github.com/acme/paca-plugin-time-sheet/releases/download/v0.1.0/migrations.tar.gz",
+    "manifest_tar_gz_url": "https://github.com/acme/paca-plugin-time-sheet/releases/download/v0.1.0/manifest.tar.gz"
+  }
+}
+```
+
+`name`, `version` and `manifest_tar_gz_url` are required. Add the other archives for the parts your plugin has, all at `https://` addresses. Also give `description`, `display_name`, `avatar_url` and `repository_url`, which is what people see before they install. A plugin that reads `ENCRYPTION_KEY` declares it in `allowedConfigKeys`, and administrators are asked to approve it. List it in the entry's `requested_config_keys` too, so they see it beforehand.
+
+## Before you open the pull request
+
+- The plugin id is your own, and every skill starts with `paca-`.
+- `minCoreVersion` is the lowest Paca version you tested.
+- Project routes use `requireActions`.
+- The archive addresses are public and never change.
+- The README says what the plugin does and how to set it up.
+
+## Versions
+
+Follow semantic versioning. Never drop or rename a column in a migration that has shipped; add a new file. Operators can point an instance at another catalog with `PLUGINS_MARKETPLACE_CATALOG_URL`.

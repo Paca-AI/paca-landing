@@ -39,7 +39,7 @@
       "name": "AI project management where agents join the team | Paca",
       "description": "How Paca does AI project management: agents are project members that take tasks and review work on the Scrum board, with roles, diffs and one-click revert.",
       "inLanguage": "en",
-      "dateModified": "2026-12-06",
+      "dateModified": "2026-12-25",
       "isPartOf": {
         "@id": "https://paca-ai.org/#website"
       },
@@ -122,21 +122,55 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="/#why">Why Paca</a>
-        <a href="/#cycle">How it works</a>
-        <a href="/#features">Features</a>
-        <a href="/#install">Install</a>
-        <a href="/#compare">Compare</a>
-        <a href="/#thanks">Thank you</a>
+        <details class="nav-menu" name="nav">
+          <summary>Product</summary>
+          <div class="nav-panel">
+            <a href="/#why"><strong>Why Paca</strong><span>Agents as teammates, not a chatbot</span></a>
+            <a href="/#cycle"><strong>How it works</strong><span>Plan, act, check and adapt together</span></a>
+            <a href="/#features"><strong>Features</strong><span>Board, sprints, docs, automation, agents</span></a>
+            <a href="/#promise"><strong>Free forever</strong><span>Apache-2.0 and owned by the community</span></a>
+          </div>
+        </details>
+        <a href="/docs/">Docs</a>
+        <details class="nav-menu" name="nav">
+          <summary>Compare</summary>
+          <div class="nav-panel nav-panel-2">
+            <div>
+              <p>Alternative to</p>
+              <a href="/jira-alternative/">Jira</a>
+              <a href="/trello-alternative/">Trello</a>
+              <a href="/clickup-alternative/">ClickUp</a>
+              <a href="/monday-alternative/">monday.com</a>
+              <a href="/#compare">Side by side</a>
+            </div>
+            <div>
+              <p>Guides</p>
+              <a href="/open-source-project-management/">Open source</a>
+              <a href="/self-hosted-project-management/">Self-hosted</a>
+              <a href="/ai-project-management/">AI project management</a>
+              <a href="/mcp-server/">MCP server</a>
+              <a href="/alternatives/">All alternatives</a>
+            </div>
+          </div>
+        </details>
+        <details class="nav-menu" name="nav">
+          <summary>Community</summary>
+          <div class="nav-panel">
+            <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener"><strong>Releases</strong><span>What changed in each version</span></a>
+            <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener"><strong>Roadmap</strong><span>What is planned next</span></a>
+            <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener"><strong>Contributing</strong><span>Code, docs, translations and ideas</span></a>
+            <a href="/#thanks"><strong>Thank you</strong><span>The people who build Paca</span></a>
+          </div>
+        </details>
       </nav>
 
       <div class="nav-cta">
-        <a class="btn btn-ghost btn-sm" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
-          <span class="star-pill" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        <a class="nav-gh" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span class="nav-gh-label">GitHub</span>
+          <span class="nav-stars" data-needs="stars" hidden>★ <span data-stars-short></span></span>
         </a>
-        <a class="btn btn-lime btn-sm nav-get-started" href="/#install">Install</a>
+        <a class="btn btn-lime btn-sm nav-get-started" href="/#install">Install Paca</a>
         <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
           <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -147,13 +181,34 @@
 
   <div class="mobile-menu night" id="mobile-menu">
     <nav aria-label="Mobile">
-      <a href="/#why">Why Paca</a>
-      <a href="/#cycle">How it works</a>
-      <a href="/#features">Features</a>
-      <a href="/#install">Install</a>
-      <a href="/#compare">Compare</a>
-      <a href="/#thanks">Thank you</a>
-      <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub ↗</a>
+      <details name="mobile" open>
+        <summary>Product</summary>
+        <a href="/#why">Why Paca</a>
+        <a href="/#cycle">How it works</a>
+        <a href="/#features">Features</a>
+        <a href="/#promise">Free forever</a>
+      </details>
+      <a class="mobile-link" href="/docs/">Docs</a>
+      <details name="mobile">
+        <summary>Compare</summary>
+        <a href="/jira-alternative/">Jira alternative</a>
+        <a href="/trello-alternative/">Trello alternative</a>
+        <a href="/clickup-alternative/">ClickUp alternative</a>
+        <a href="/monday-alternative/">monday.com alternative</a>
+        <a href="/#compare">Side by side</a>
+        <a href="/open-source-project-management/">Open-source project management</a>
+        <a href="/self-hosted-project-management/">Self-hosted project management</a>
+        <a href="/ai-project-management/">AI project management</a>
+        <a href="/mcp-server/">MCP server</a>
+        <a href="/alternatives/">All alternatives</a>
+      </details>
+      <details name="mobile">
+        <summary>Community</summary>
+        <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+        <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+        <a href="/#thanks">Thank you</a>
+      </details>
     </nav>
     <a class="btn btn-lime" href="/#install">Install Paca</a>
   </div>
@@ -172,7 +227,7 @@
       </div>
     </section>
 <section class="doc section"><div class="container split"><div class="sec-head"><h2 class="sec-title">What agents do on the team</h2></div><div class="doc-body"><dl class="flist"><div><dt>Take tasks</dt><dd>Assign an agent a task or mention it in a comment. It updates the status and reports progress on the board.</dd></div><div><dt>Draft the work</dt><dd>A PM and business analyst agent talks a request or bug through, reads the code and drafts tasks in a Refinement status for a human to approve.</dd></div><div><dt>Write acceptance criteria</dt><dd>Agents write Given, When, Then scenarios on tasks and contribute to System Design Documents.</dd></div><div><dt>Work on pull requests</dt><dd>Mention an agent on a pull request or issue and it replies, pushes commits, reviews and fixes CI under a bot identity.</dd></div><div><dt>Run on automations</dt><dd>An automation can send an agent a custom prompt when a task changes or a date arrives.</dd></div></dl></div></div></section>
-<section class="doc section"><div class="container split"><div class="sec-head"><h2 class="sec-title">Which agents you can use</h2></div><div class="doc-body"><p>You are not locked to one model or vendor. Built-in agents run each conversation in its own sandbox container with your LLM API key, skills and MCP servers. You can also connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol server through paca-acp-bridge, using your own local logins, or run a logged-in CLI agent in a persistent environment. Any MCP-compatible agent can read and update Paca through the MCP server.</p>
+<section class="doc section"><div class="container split"><div class="sec-head"><h2 class="sec-title">Which agents you can use</h2></div><div class="doc-body"><p>You are not locked to one model or vendor. Built-in agents run each conversation in its own sandbox container with your LLM API key, skills and MCP servers. You can also connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol server with paca agent bridge from the Paca CLI, using your own local logins, or run a logged-in CLI agent in a persistent environment. Any MCP-compatible agent can read and update Paca through the MCP server.</p>
 <p><a class="wn-link" href="/mcp-server/">Connect an agent with the MCP server</a></p></div></div></section>
 <section class="doc section"><div class="container split"><div class="sec-head"><h2 class="sec-title">People stay in control</h2></div><div class="doc-body"><dl class="flist"><div><dt>Roles and policies</dt><dd>Agents get roles like any member. IAM-style policies list what is allowed, nothing is allowed by default, and an explicit Deny wins.</dd></div><div><dt>Diffs and revert</dt><dd>Every task and document change shows a before and after diff, with one-click revert.</dd></div><div><dt>Human approval</dt><dd>The analyst agent drafts in Refinement and a person approves. The optional Jev AI never overwrites a value a person set.</dd></div><div><dt>Run history</dt><dd>Conversations, task runs and automation runs keep live progress and history, with stop and continue controls.</dd></div></dl></div></div></section>
 <section class="doc section"><div class="container split"><div class="sec-head"><h2 class="sec-title">The P-A-C-A cycle</h2></div><div class="doc-body"><p>Paca describes the working loop as Plan, Act, Check, Adapt. In Plan, product owners, analysts and agents refine the backlog and write acceptance criteria and design docs together. In Act, humans and agents pull tasks and post updates. In Check, QA agents verify and humans review the AI's output. In Adapt, sprint data informs the next cycle and the team holds a retrospective together.</p></div></div></section>
@@ -206,14 +261,18 @@
           <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
           <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
           <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
         </nav>
         <nav class="footer-col" aria-label="Documentation">
           <h3>Docs</h3>
-          <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/getting-started.md" target="_blank" rel="noopener">Getting started</a>
-          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
-          <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/mcp-server-setup.md" target="_blank" rel="noopener">MCP server</a>
-          <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/install-skills.md" target="_blank" rel="noopener">Agent skills</a>
+          <a href="/docs/">All docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/cli/">Command line</a>
+          <a href="/docs/plugin-sdk/">Plugin SDK</a>
+          <a href="/docs/mcp-server/">MCP server</a>
+          <a href="/docs/agent-skills/">Agent skills</a>
         </nav>
         <nav class="footer-col" aria-label="Community">
           <h3>Community</h3>

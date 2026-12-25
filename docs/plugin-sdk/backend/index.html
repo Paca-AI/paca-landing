@@ -1,0 +1,445 @@
+<!doctype html>
+<!-- Generated from /docs/plugin-sdk/backend.md by .github/scripts/build-docs.mjs. Edit the Markdown, then run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plugin backends in Go | Paca Docs</title>
+  <meta name="description" content="The Paca Go plugin SDK: routes, database, key-value store, events, outbound requests, automation nodes, limits and tests for WebAssembly backends." />
+  <link rel="canonical" href="https://paca-ai.org/docs/plugin-sdk/backend/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="The Paca contributors" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta property="og:title" content="Plugin backends in Go | Paca Docs" />
+  <meta property="og:description" content="The Paca Go plugin SDK: routes, database, key-value store, events, outbound requests, automation nodes, limits and tests for WebAssembly backends." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paca" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paca-ai.org/docs/plugin-sdk/backend/" />
+  <meta property="og:image" content="https://paca-ai.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
+  <meta property="article:modified_time" content="2026-12-25" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Plugin backends in Go | Paca Docs" />
+  <meta name="twitter:description" content="The Paca Go plugin SDK: routes, database, key-value store, events, outbound requests, automation nodes, limits and tests for WebAssembly backends." />
+  <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
+  <link rel="alternate" type="text/markdown" href="/docs/plugin-sdk/backend.md" title="This page as Markdown" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable project summary" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/paca-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/paca-logo-192.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paca-ai.org/#org",
+      "name": "Paca",
+      "url": "https://paca-ai.org/",
+      "logo": "https://paca-ai.org/assets/paca-logo-512.png"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paca-ai.org/docs/plugin-sdk/backend/#article",
+      "url": "https://paca-ai.org/docs/plugin-sdk/backend/",
+      "mainEntityOfPage": "https://paca-ai.org/docs/plugin-sdk/backend/",
+      "headline": "Plugin backends in Go",
+      "name": "Plugin backends in Go",
+      "description": "The Paca Go plugin SDK: routes, database, key-value store, events, outbound requests, automation nodes, limits and tests for WebAssembly backends.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-25",
+      "image": "https://paca-ai.org/assets/og-image.png",
+      "author": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "publisher": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "isPartOf": {
+        "@id": "https://paca-ai.org/#website"
+      },
+      "about": {
+        "@id": "https://paca-ai.org/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paca-ai.org/docs/plugin-sdk/backend/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Paca",
+          "item": "https://paca-ai.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://paca-ai.org/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Plugin SDK",
+          "item": "https://paca-ai.org/docs/plugin-sdk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Backend",
+          "item": "https://paca-ai.org/docs/plugin-sdk/backend/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/docs.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top" class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="nav night docs-header" id="nav">
+    <div class="docs-bar">
+      <div class="docs-brand">
+        <a class="brand" href="/" aria-label="Paca home">
+          <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+          <span class="brand-name">Paca</span>
+        </a>
+        <a class="docs-word" href="/docs/">Docs</a>
+      </div>
+      <div class="docs-search">
+        <label class="sr-only" for="docs-q">Search the docs</label>
+        <input id="docs-q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results" aria-autocomplete="list" />
+        <kbd aria-hidden="true">Ctrl K</kbd>
+        <ul id="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <div class="docs-actions">
+        <a class="docs-gh" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener" aria-label="Paca on GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Paca-AI/paca</span>
+          <span class="docs-stars" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        </a>
+        <a class="btn btn-lime btn-sm docs-install" href="/docs/install/">Install</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Pages menu" aria-expanded="false" aria-controls="docs-side">
+          <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="docs-tabs" aria-label="Documentation sections">
+      <ul><li><a href="/docs/">Guide</a></li><li><a href="/docs/install/">Self-hosting</a></li><li><a href="/docs/agents/">AI agents</a></li><li><a href="/docs/cli/">CLI</a></li><li><a href="/docs/plugin-sdk/" aria-current="true">Plugin SDK</a></li></ul>
+    </nav>
+  </header>
+  <div class="docs">
+    <aside class="docs-side" id="docs-side">
+      <nav aria-label="Plugin SDK pages">
+<div class="docs-group"><p>Get started</p><ul><li><a href="/docs/plugin-sdk/">Overview</a></li><li><a href="/docs/plugin-sdk/quickstart/">Your first plugin</a></li><li><a href="/docs/plugin-sdk/manifest/">Manifest</a></li></ul></div>
+<div class="docs-group"><p>Build</p><ul><li><a href="/docs/plugin-sdk/backend/" aria-current="page">Backend</a></li><li><a href="/docs/plugin-sdk/frontend/">Screens (React)</a></li><li><a href="/docs/plugin-sdk/mcp-tools/">MCP tools</a></li><li><a href="/docs/plugin-sdk/skills/">Agent skills</a></li><li><a href="/docs/plugin-sdk/git-providers/">Git providers</a></li></ul></div>
+<div class="docs-group"><p>Ship</p><ul><li><a href="/docs/plugin-sdk/publish/">Publish</a></li></ul></div>
+      </nav>
+      <ul class="docs-side-links">
+        <li><a href="/">paca-ai.org</a></li>
+        <li><a href="/docs/install/">Install Paca</a></li>
+        <li><a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </aside>
+    <main class="docs-main" id="content">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Paca</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/plugin-sdk/">Plugin SDK</a></li><li aria-current="page">Backend</li></ol></nav>
+      <article class="prose">
+        <div class="page-head">
+          <h1>Plugin backends in Go</h1>
+          <button class="copy-page" type="button" data-md="/docs/plugin-sdk/backend.md" title="Copy this page as Markdown">Copy page</button>
+        </div>
+<p>A backend is a Go program compiled to WebAssembly. Paca loads it, serves its routes, delivers events to it and gives it a database schema of its own.</p>
+<div class="code"><pre><code>go get github.com/Paca-AI/plugin-sdk-go</code></pre><button class="copy-btn" type="button" data-copy="go get github.com/Paca-AI/plugin-sdk-go"><span class="copy-label">Copy</span></button></div>
+<h2 id="entry-point">Entry point<a class="anchor" href="#entry-point" aria-label="Link to this section">#</a></h2>
+<p>Implement <code>Init</code> and <code>Shutdown</code>, and call <code>plugin.Run</code> from <code>init()</code>:</p>
+<div class="code"><pre><code>//go:build wasip1
+
+package main
+
+import plugin &quot;github.com/Paca-AI/plugin-sdk-go&quot;
+
+type timeSheet struct {
+    db  *plugin.DB
+    log *plugin.Logger
+}
+
+func (p *timeSheet) Init(ctx *plugin.Context) error {
+    p.db = ctx.DB()
+    p.log = ctx.Log()
+
+    ctx.Route(&quot;GET&quot;, &quot;/entries&quot;, p.list)
+    ctx.On(&quot;task.deleted&quot;, p.onTaskDeleted)
+    return nil
+}
+
+func (p *timeSheet) Shutdown() {}
+
+func init() { plugin.Run(&amp;timeSheet{}) }
+func main() {}</code></pre><button class="copy-btn" type="button" data-copy="//go:build wasip1
+
+package main
+
+import plugin &quot;github.com/Paca-AI/plugin-sdk-go&quot;
+
+type timeSheet struct {
+    db  *plugin.DB
+    log *plugin.Logger
+}
+
+func (p *timeSheet) Init(ctx *plugin.Context) error {
+    p.db = ctx.DB()
+    p.log = ctx.Log()
+
+    ctx.Route(&quot;GET&quot;, &quot;/entries&quot;, p.list)
+    ctx.On(&quot;task.deleted&quot;, p.onTaskDeleted)
+    return nil
+}
+
+func (p *timeSheet) Shutdown() {}
+
+func init() { plugin.Run(&amp;timeSheet{}) }
+func main() {}"><span class="copy-label">Copy</span></button></div>
+<p>Build it with TinyGo:</p>
+<div class="code"><pre><code>tinygo build -target=wasip1 -buildmode=c-shared -o backend.wasm .</code></pre><button class="copy-btn" type="button" data-copy="tinygo build -target=wasip1 -buildmode=c-shared -o backend.wasm ."><span class="copy-label">Copy</span></button></div>
+<p><code class="flag">-buildmode=c-shared</code> is required. Without it the plugin compiles but fails on its first call. Standard Go also works (<code>GOOS=wasip1 GOARCH=wasm go build -buildmode=c-shared</code>) when TinyGo lacks a part of the standard library you need, at the cost of a much larger module and more memory on the server.</p>
+<h2 id="routes-requests-and-responses">Routes, requests and responses<a class="anchor" href="#routes-requests-and-responses" aria-label="Link to this section">#</a></h2>
+<p>Declare each route in the <a href="/docs/plugin-sdk/manifest/#route-policy">manifest</a> and register it with <code>ctx.Route</code>. It is served at <code>/api/v1/plugins/{pluginId}/{path}</code>. A handler registered as <code>/entries</code> also answers <code>/projects/:projectId/entries</code>.</p>
+<div class="code"><pre><code>func (p *timeSheet) list(req *plugin.Request, res *plugin.Response) {
+    rows, err := p.db.Query(
+        &quot;SELECT id, minutes FROM entries WHERE project_id = $1&quot;,
+        req.Caller.ProjectID,
+    )
+    if err != nil {
+        p.log.Error(&quot;list entries: &quot; + err.Error())
+        res.Error(500, &quot;could not list entries&quot;)
+        return
+    }
+    res.JSON(200, map[string]any{&quot;success&quot;: true, &quot;data&quot;: rows.Rows})
+}</code></pre><button class="copy-btn" type="button" data-copy="func (p *timeSheet) list(req *plugin.Request, res *plugin.Response) {
+    rows, err := p.db.Query(
+        &quot;SELECT id, minutes FROM entries WHERE project_id = $1&quot;,
+        req.Caller.ProjectID,
+    )
+    if err != nil {
+        p.log.Error(&quot;list entries: &quot; + err.Error())
+        res.Error(500, &quot;could not list entries&quot;)
+        return
+    }
+    res.JSON(200, map[string]any{&quot;success&quot;: true, &quot;data&quot;: rows.Rows})
+}"><span class="copy-label">Copy</span></button></div>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>On the request</th>
+<th>Gives you</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>req.PathParam(&quot;id&quot;)</code></td>
+<td>A <code>:id</code> path parameter</td>
+</tr>
+<tr>
+<td><code>req.QueryParam(&quot;from&quot;)</code></td>
+<td>A query parameter</td>
+</tr>
+<tr>
+<td><code>plugin.JSONBody[T](req)</code></td>
+<td>The body decoded into <code>T</code></td>
+</tr>
+<tr>
+<td><code>req.Caller</code></td>
+<td><code>UserID</code>, <code>CallerID</code> (the project member), <code>CallerRole</code> and <code>ProjectID</code></td>
+</tr>
+</tbody></table></div>
+<p><code>Caller.ProjectID</code> is filled in on routes with a project-scoped <code>requireActions</code>. Answer with <code>res.JSON</code>, <code>res.Text</code>, <code>res.NoContent</code> or <code>res.Error</code>.</p>
+<h2 id="database">Database<a class="anchor" href="#database" aria-label="Link to this section">#</a></h2>
+<p>Your plugin has its own PostgreSQL schema, and table names without a schema resolve there first.</p>
+<ul>
+<li><code>db.Query(sql, args...)</code> returns <code>Columns</code> and <code>Rows</code>. It runs read-only.</li>
+<li><code>db.Exec(sql, args...)</code> returns the number of rows changed, and can write only to your own tables.</li>
+<li>Use <code>$1</code>, <code>$2</code> placeholders for every value.</li>
+<li>Core tables can be read, with sensitive columns masked.</li>
+</ul>
+<p>A query is not limited to the current project, so filter by <code>project_id</code> yourself.</p>
+<h3 id="migrations">Migrations<a class="anchor" href="#migrations" aria-label="Link to this section">#</a></h3>
+<p>Put numbered SQL files in <code>backend/migrations/</code>, for example <code>0001_create_entries.sql</code>. Paca runs new ones when the plugin is installed or upgraded. A migration may create tables, indexes and types in your schema, with foreign keys to <code>public.projects</code>, <code>public.tasks</code> and <code>public.project_members</code>. Functions, triggers, views and row-level security are refused.</p>
+<div class="code"><pre><code>CREATE TABLE entries (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id UUID NOT NULL,
+  task_id    UUID NOT NULL,
+  minutes    INT  NOT NULL
+);
+CREATE INDEX ON entries (project_id);</code></pre><button class="copy-btn" type="button" data-copy="CREATE TABLE entries (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_id UUID NOT NULL,
+  task_id    UUID NOT NULL,
+  minutes    INT  NOT NULL
+);
+CREATE INDEX ON entries (project_id);"><span class="copy-label">Copy</span></button></div>
+<h2 id="key-value-store-and-cache">Key-value store and cache<a class="anchor" href="#key-value-store-and-cache" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>ctx.KV()</code> keeps strings with no expiry: <code>Get</code>, <code>Set</code>, <code>Delete</code>.</li>
+<li><code>ctx.Cache()</code> keeps strings for a time: <code>Set(key, value, ttl)</code>. A <code>Get</code> can miss at any moment, so be able to compute the value again.</li>
+</ul>
+<h2 id="events">Events<a class="anchor" href="#events" aria-label="Link to this section">#</a></h2>
+<p>List the names in <code>backend.eventSubscriptions</code> and handle each with <code>ctx.On</code>. <code>plugin.JSONPayload[T](evt)</code> decodes the payload.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Events</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tasks</td>
+<td><code>task.created</code>, <code>task.updated</code>, <code>task.deleted</code>, <code>task.attachment.added</code>, <code>task.attachment.removed</code>, <code>task.comment.added</code>, <code>task.comment.updated</code>, <code>task.comment.deleted</code></td>
+</tr>
+<tr>
+<td>Documents</td>
+<td><code>doc.created</code>, <code>doc.updated</code>, <code>doc.moved</code>, <code>doc.deleted</code>, <code>doc.comment.added</code>, <code>doc.comment.updated</code>, <code>doc.comment.deleted</code></td>
+</tr>
+<tr>
+<td>Accounts</td>
+<td><code>user.created</code>, <code>user.password_reset</code></td>
+</tr>
+</tbody></table></div>
+<p>Sprint changes are not delivered to plugins.</p>
+<h3 id="notification-events">Notification events<a class="anchor" href="#notification-events" aria-label="Link to this section">#</a></h3>
+<p>These are published once for each recipient, so a plugin can deliver them by email or chat: <code>notification.assigned</code>, <code>notification.mentioned</code>, <code>notification.task_description_mentioned</code>, <code>notification.doc_mentioned</code>, <code>notification.question</code> and <code>notification.automation</code>.</p>
+<p>Each payload has <code>recipient_account_id</code>, <code>recipient_email</code>, <code>recipient_name</code>, <code>actor_name</code>, <code>link_url</code> and <code>entity_title</code>. Questions and automation messages add <code>message</code>. Send them only to the recipient.</p>
+<h3 id="publish-your-own">Publish your own<a class="anchor" href="#publish-your-own" aria-label="Link to this section">#</a></h3>
+<p><code>plugin.EmitEvent(&quot;time_sheet.entry_added&quot;, payload)</code> sends an event to open browsers and can start an automation. The name has to start with your plugin id or its short namespace.</p>
+<h2 id="outbound-requests">Outbound requests<a class="anchor" href="#outbound-requests" aria-label="Link to this section">#</a></h2>
+<div class="code"><pre><code>res, err := plugin.Fetch(&quot;GET&quot;, &quot;https://api.example.com/rates&quot;, map[string]string{&quot;Accept&quot;: &quot;application/json&quot;}, &quot;&quot;)</code></pre><button class="copy-btn" type="button" data-copy="res, err := plugin.Fetch(&quot;GET&quot;, &quot;https://api.example.com/rates&quot;, map[string]string{&quot;Accept&quot;: &quot;application/json&quot;}, &quot;&quot;)"><span class="copy-label">Copy</span></button></div>
+<p>The host must be in <code>allowedOutboundDomains</code>, the URL must be <code>https</code>, and private network addresses are blocked. An operator can open specific internal hosts with <code>PLUGIN_FETCH_PRIVATE_HOSTS</code>.</p>
+<h2 id="settings-permissions-and-logs">Settings, permissions and logs<a class="anchor" href="#settings-permissions-and-logs" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>ctx.Config().Get(&quot;PUBLIC_URL&quot;)</code> reads a host setting listed in <code>allowedConfigKeys</code>. Only <code>PUBLIC_URL</code> and <code>ENCRYPTION_KEY</code> exist. Keep your own settings in your tables.</li>
+<li><code>ctx.Permissions().Check(&quot;time_sheet:manage&quot;)</code> tells you whether the caller may do something.</li>
+<li><code>ctx.Log()</code> has <code>Debug</code>, <code>Info</code>, <code>Warn</code> and <code>Error</code>.</li>
+</ul>
+<h2 id="automation-nodes">Automation nodes<a class="anchor" href="#automation-nodes" aria-label="Link to this section">#</a></h2>
+<p>A plugin can add conditions and actions to <a href="/docs/automation/">automations</a>. Declare them under <code>automation</code> in the manifest, then register a handler for each type:</p>
+<div class="code"><pre><code>ctx.Action(&quot;time_sheet.start_timer&quot;, func(req *plugin.ActionRequest) plugin.ActionResult {
+    // req.Config is the node's form, req.Task the task, req.ProjectID the project
+    return plugin.ActionResult{Applied: true}
+})
+ctx.Condition(&quot;time_sheet.over_budget&quot;, func(req *plugin.ConditionRequest) plugin.ConditionResult {
+    return plugin.ConditionResult{Matched: false}
+})</code></pre><button class="copy-btn" type="button" data-copy="ctx.Action(&quot;time_sheet.start_timer&quot;, func(req *plugin.ActionRequest) plugin.ActionResult {
+    // req.Config is the node's form, req.Task the task, req.ProjectID the project
+    return plugin.ActionResult{Applied: true}
+})
+ctx.Condition(&quot;time_sheet.over_budget&quot;, func(req *plugin.ConditionRequest) plugin.ConditionResult {
+    return plugin.ConditionResult{Matched: false}
+})"><span class="copy-label">Copy</span></button></div>
+<p><code>req.IdempotencyKey</code> is stable for one node in one run. Store it if repeating the action would do harm.</p>
+<h2 id="concurrency-and-limits">Concurrency and limits<a class="anchor" href="#concurrency-and-limits" aria-label="Link to this section">#</a></h2>
+<p>A plugin runs one instance, so calls queue. Set <code>backend.concurrency</code> to run several at once, if nothing one call needs is left in memory by another.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Default</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Time for one call</td>
+<td>5 seconds</td>
+<td><code>PLUGINS_MAX_CALL_DURATION</code></td>
+</tr>
+<tr>
+<td>Memory per instance</td>
+<td>64 MiB</td>
+<td><code>PLUGINS_MAX_MEMORY_PAGES</code></td>
+</tr>
+<tr>
+<td>Request body or event payload</td>
+<td>1 MiB</td>
+<td><code>PLUGINS_MAX_REQUEST_BODY_BYTES</code></td>
+</tr>
+<tr>
+<td>Instances per plugin</td>
+<td>4</td>
+<td><code>PLUGINS_MAX_INSTANCES</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="tests">Tests<a class="anchor" href="#tests" aria-label="Link to this section">#</a></h2>
+<p><code>plugintest.NewContext(t)</code> runs your plugin with in-memory backends, on your machine, with no WebAssembly. Seed rows with <code>tc.DB.SeedRows</code>, call a route with <code>tc.Call</code>, and run nodes with <code>tc.RunAction</code> and <code>tc.EvaluateCondition</code>. <a href="/docs/plugin-sdk/quickstart/#test-the-backend-without-paca">Build your first plugin</a> has a complete test.</p>
+      </article>
+      <p class="docs-meta">
+        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <a href="/docs/plugin-sdk/backend.md">View as Markdown</a>
+        <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/plugin-sdk/backend.md" target="_blank" rel="noopener">Edit on GitHub</a>
+      </p>
+      <nav class="docs-pager" aria-label="Previous and next page"><a class="pager-prev" href="/docs/plugin-sdk/manifest/"><span>Previous</span>Manifest</a><a class="pager-next" href="/docs/plugin-sdk/frontend/"><span>Next</span>Screens (React)</a></nav>
+    </main>
+    <aside class="docs-toc"><nav aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li class="toc-2"><a href="#entry-point">Entry point</a></li><li class="toc-2"><a href="#routes-requests-and-responses">Routes, requests and responses</a></li><li class="toc-2"><a href="#database">Database</a></li><li class="toc-3"><a href="#migrations">Migrations</a></li><li class="toc-2"><a href="#key-value-store-and-cache">Key-value store and cache</a></li><li class="toc-2"><a href="#events">Events</a></li><li class="toc-3"><a href="#notification-events">Notification events</a></li><li class="toc-3"><a href="#publish-your-own">Publish your own</a></li><li class="toc-2"><a href="#outbound-requests">Outbound requests</a></li><li class="toc-2"><a href="#settings-permissions-and-logs">Settings, permissions and logs</a></li><li class="toc-2"><a href="#automation-nodes">Automation nodes</a></li><li class="toc-2"><a href="#concurrency-and-limits">Concurrency and limits</a></li><li class="toc-2"><a href="#tests">Tests</a></li></ul></nav></aside>
+  </div>
+
+  <footer class="footer night">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Paca</span>
+          </a>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
+        </div>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
+        <nav class="footer-col" aria-label="Documentation">
+          <h3>Docs</h3>
+          <a href="/docs/">All docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/cli/">Command line</a>
+          <a href="/docs/plugin-sdk/">Plugin SDK</a>
+          <a href="/docs/mcp-server/">MCP server</a>
+          <a href="/docs/agent-skills/">Agent skills</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h3>Community</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

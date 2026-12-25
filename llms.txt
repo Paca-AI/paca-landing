@@ -8,7 +8,8 @@ Key facts an agent should know:
 - Hosting: self-hosted only (Docker Compose via an install script, or a Kubernetes Helm chart). Your data stays on your infrastructure.
 - License: Apache-2.0. Source: https://github.com/Paca-AI/paca
 - Agents are first-class: they are assigned to sprints, appear on the same board as humans, pick up tasks, write BDD specs, review pull requests and update task status in real time.
-- Integrations for agents: an MCP server (npm package `@paca-ai/paca-mcp`), installable Agent Skills / slash commands (`/paca`, `/paca-sprint`, `/paca-epic`, `/paca-do` and more), an ACP bridge, and a Git integration.
+- Integrations for agents: an MCP server (npm package `@paca-ai/paca-mcp`), installable Agent Skills / slash commands (`/paca`, `/paca-sprint`, `/paca-epic`, `/paca-do` and more), the `paca` command line (its `paca agent bridge` connects coding CLIs on your computer), and a Git integration.
+- Installing it for someone: use the [install script](https://github.com/Paca-AI/paca/releases/latest/download/install.sh) with `PACA_YES=1` for unattended installs; do not hand-write docker-compose.yml or .env.
 - Stack: Go API, React web app, Node.js + Socket.IO realtime service, PostgreSQL, Valkey, WASM plugin sandbox.
 
 ## Features
@@ -21,29 +22,72 @@ Key facts an agent should know:
 - Plugins: Plugin system, Marketplace, Official plugins (GitHub, GitLab, BDD, Checklist, Dashboard, Time Logging, Webhook, SMTP email).
 - Deployment: Self-hosted, Your data, Real-time.
 
-## Start here
-- [Full project summary for LLMs](https://paca-ai.org/llms-full.txt): features, install commands, MCP and skills setup, architecture, FAQ.
-- [Project README](https://github.com/Paca-AI/paca/blob/master/README.md): canonical overview and release notes.
-- [Getting started](https://github.com/Paca-AI/paca/blob/master/docs/guides/getting-started.md): install, Docker, local development.
-
-## Install and operate
-- [Install script and non-interactive mode for AI agents](https://github.com/Paca-AI/paca/blob/master/deploy/README.md#non-interactive-install-ci-scripts-ai-coding-agents): use `PACA_YES=1` for unattended installs; do not hand-write docker-compose.yml.
-- [Kubernetes Helm chart](https://artifacthub.io/packages/helm/paca/paca): `helm install paca oci://ghcr.io/paca-ai/charts/paca`.
-- [Releases](https://github.com/Paca-AI/paca/releases): install.sh, upgrade.sh, browser extension zip.
-
-## Connect an AI agent
-- [MCP server setup](https://github.com/Paca-AI/paca/blob/master/docs/guides/mcp-server-setup.md): tools for projects, tasks, sprints, docs, members, views, custom fields, comments.
-- [Install Paca skills](https://github.com/Paca-AI/paca/blob/master/docs/guides/install-skills.md): slash commands for Claude Code, Gemini CLI, Cursor and any AGENTS.md-reading tool.
-- [ACP bridge](https://github.com/Paca-AI/paca/blob/master/apps/acp-bridge/README.md): connect Claude Code, Codex, Gemini CLI or a custom ACP server as a Paca agent.
-- [Git agent workflow](https://github.com/Paca-AI/paca/blob/master/docs/ai-agent/git-agent-workflow.md): agents that work on pull requests and issues.
-- [Environment management](https://github.com/Paca-AI/paca/blob/master/docs/ai-agent/environment-management.md): static environments with terminal, SSH and port forwards.
+## Read everything at once
+- [Project summary](https://paca-ai.org/llms-full.txt): features, install commands, MCP and skills setup, architecture, FAQ.
+- [All documentation](https://paca-ai.org/docs/llms-full.txt): every page of the docs in one file.
 
 ## Concepts and architecture
 - [Architecture overview](https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md)
-- [Single sign-on](https://github.com/Paca-AI/paca/blob/master/docs/guides/sso-oidc.md): OpenID Connect providers and SSO-only mode.
-- [Roles and policies](https://github.com/Paca-AI/paca/blob/master/docs/guides/roles-and-policies.md): IAM-style allow/deny policies per resource.
-- [Automation workflows](https://github.com/Paca-AI/paca/blob/master/docs/architecture/automation-workflows.md): Trigger, Condition, Action graphs.
-- [Plugins](https://github.com/Paca-AI/paca/tree/master/docs/plugins): WASM backend plugins and frontend modules.
+
+## Docs: Get started
+- [Paca documentation](https://paca-ai.org/docs/index.md): Install, use and extend Paca, the free, open-source, self-hosted project management platform where AI agents work beside your team.
+- [Paca quickstart](https://paca-ai.org/docs/quickstart.md): Sign in to a new Paca instance, create a project, add tasks and a sprint, invite your team and put your first AI agent on the board.
+
+## Docs: Using Paca
+- [Tasks, sprints and views in Paca](https://paca-ai.org/docs/tasks-and-sprints.md): Plan work in Paca with a product backlog, sprints, task types, statuses and custom fields, and see it as a board, table, Gantt chart or calendar.
+- [Documents and files in Paca](https://paca-ai.org/docs/documents-and-files.md): Write documents together in Paca, keep specs and uploads in one file drive, add BDD acceptance criteria and edit docs as local Markdown files.
+- [Automate work in Paca](https://paca-ai.org/docs/automation.md): Build Trigger, Condition and Action flows that update tasks, call an API or send an AI agent to work, with a step-by-step history of every run.
+- [Paca keyboard shortcuts](https://paca-ai.org/docs/keyboard-shortcuts.md): Every keyboard shortcut in the Paca web app, for moving between pages, switching views and acting on the task under your pointer.
+- [Paca browser extension for page comments](https://paca-ai.org/docs/browser-extension.md): Comment on elements of a running app preview and turn each comment into a Paca task with its console errors and failed requests attached.
+
+## Docs: Administration
+- [Roles and permissions in Paca](https://paca-ai.org/docs/roles-and-permissions.md): Paca uses IAM-style role policies with Allow and Deny statements and conditions, for people, AI agents and service accounts, platform-wide or per project.
+- [Single sign-on (OpenID Connect) in Paca](https://paca-ai.org/docs/single-sign-on.md): Let people sign in to self-hosted Paca with Google, Microsoft Entra ID, Okta, Keycloak or any OpenID Connect provider, restrict by group and enforce SSO only.
+- [Account security in Paca](https://paca-ai.org/docs/security.md): Two-step verification, passkeys, signed-in devices, connected apps, API keys and IP allow-lists for self-hosted Paca accounts.
+- [Extend Paca with plugins](https://paca-ai.org/docs/plugins.md): Install Paca plugins from the in-app Marketplace for Git providers, BDD, checklists, dashboards, time logging, webhooks and email.
+
+## Docs: Self-hosting: Deploy
+- [Install Paca with Docker Compose](https://paca-ai.org/docs/install.md): Install Paca on any Linux server with Docker using one script, interactively or unattended. Requirements, ports, first sign-in and building from source.
+- [Deploy Paca on Kubernetes with Helm](https://paca-ai.org/docs/kubernetes.md): Deploy Paca on Kubernetes with the official Helm chart: required secrets, ingress, external database and object storage, agent sandboxes and upgrades.
+- [Paca configuration reference](https://paca-ai.org/docs/configuration.md): Set up a self-hosted Paca: the public URL and TLS, an external database or S3 storage, email, sign-in, agent sandboxes and login throttling.
+
+## Docs: Self-hosting: Operate
+- [Upgrade, back up and restore Paca](https://paca-ai.org/docs/upgrade-and-backup.md): Upgrade a self-hosted Paca with upgrade.sh, pin a release, schedule PostgreSQL backups and restore them. Database migrations run automatically.
+- [Troubleshoot Paca](https://paca-ai.org/docs/troubleshooting.md): Fix common Paca problems, including an API that will not start, sign-in loops, CLI and OAuth errors, an agent bridge that stays offline and missing webhooks.
+
+## Docs: AI agents: Agents
+- [How AI agents work in Paca](https://paca-ai.org/docs/agents.md): AI agents are project members in Paca. Learn the three agent types, how tasks, mentions and chats start them, and how roles limit what they can do.
+- [Run Claude Code, Codex or Gemini CLI as a Paca agent](https://paca-ai.org/docs/coding-agents.md): Connect a coding CLI on your computer to Paca with paca agent bridge. Sign in to Claude, ChatGPT or Google with OAuth, with no API keys to paste.
+- [Static environments for agents in Paca](https://paca-ai.org/docs/environments.md): Persistent containers in Paca where agent CLIs stay signed in and dev servers keep running, with a terminal, SSH, port forwards and previews.
+- [Connect GitHub and GitLab to Paca](https://paca-ai.org/docs/git-integration.md): Link repositories to a Paca project so branches and pull requests show on tasks and AI agents reply, push, review and fix CI under a bot identity.
+
+## Docs: AI agents: Connect your tools
+- [Set up the Paca MCP server](https://paca-ai.org/docs/mcp-server.md): Connect Claude Code, Claude Desktop, Claude connectors or any MCP client to Paca, with OAuth and no API key, or with the @paca-ai/paca-mcp npm package.
+- [Install Paca agent skills and slash commands](https://paca-ai.org/docs/agent-skills.md): Install Paca's agent skills into Claude Code, Gemini CLI, Cursor or any AGENTS.md tool, then plan sprints, write stories and do tasks with /paca commands.
+- [Paca REST API, API keys and service accounts](https://paca-ai.org/docs/api.md): Authenticate to the Paca REST API with personal API keys or service accounts, and call any endpoint with curl or paca api.
+
+## Docs: CLI: Command line
+- [Paca CLI, install and sign in](https://paca-ai.org/docs/cli.md): paca is a gh-like command line for Paca. Install it on Linux, macOS or Windows, sign in with OAuth or an API key, and manage work from a terminal.
+- [Script Paca with the CLI](https://paca-ai.org/docs/cli/scripting.md): Use paca in scripts and CI with JSON output, environment variables, exit codes, unattended confirmation and direct calls to any API endpoint.
+
+## Docs: CLI: Commands
+- [Paca CLI command reference](https://paca-ai.org/docs/cli/commands.md): Every command of the paca CLI on one page, grouped by what it acts on: tasks, sprints, documents, automations, agents, Git and administration.
+- [One command group, for example paca task](https://paca-ai.org/docs/cli/commands/task.md): arguments and flags; every group has its own page at /docs/cli/commands/<group>.md
+
+## Docs: Plugin SDK: Get started
+- [Paca Plugin SDK](https://paca-ai.org/docs/plugin-sdk.md): Build Paca plugins: a Go backend that runs as WebAssembly, React screens, MCP tools and agent skills, described by one plugin.json.
+- [Build your first Paca plugin](https://paca-ai.org/docs/plugin-sdk/quickstart.md): Install the example Paca plugin on a local instance, then change its Go route and React panel, and test the backend without a server.
+- [The plugin.json manifest](https://paca-ai.org/docs/plugin-sdk/manifest.md): Every field of a Paca plugin's plugin.json: routes, events, permissions, extension points, MCP tools, skills and automation nodes.
+
+## Docs: Plugin SDK: Build
+- [Plugin backends in Go](https://paca-ai.org/docs/plugin-sdk/backend.md): The Paca Go plugin SDK: routes, database, key-value store, events, outbound requests, automation nodes, limits and tests for WebAssembly backends.
+- [Plugin screens in React](https://paca-ai.org/docs/plugin-sdk/frontend.md): Build Paca plugin screens with React and Module Federation: extension points and their props, the API client, full pages and callbacks.
+- [Add MCP tools from a plugin](https://paca-ai.org/docs/plugin-sdk/mcp-tools.md): Ship MCP tools with a Paca plugin: the PluginMCPEntry interface, calling your routes, adding context to core tools and building the bundle.
+- [Ship agent skills with a plugin](https://paca-ai.org/docs/plugin-sdk/skills.md): Add SKILL.md files to a Paca plugin so built-in agents and CLI users learn your feature: manifest fields, naming rules and routing.
+- [Write a Git provider plugin](https://paca-ai.org/docs/plugin-sdk/git-providers.md): Connect another source-control platform to Paca with a plugin: the provider interface, webhooks, credentials and the conformance suite.
+
+## Docs: Plugin SDK: Ship
+- [Publish a plugin to the marketplace](https://paca-ai.org/docs/plugin-sdk/publish.md): Release a Paca plugin as tar.gz files and add it to the public catalog, so every instance can install it from the in-app Marketplace.
 
 ## Community
 - [Contributing](https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md)
@@ -63,5 +107,6 @@ Key facts an agent should know:
 - [MCP server](https://paca-ai.org/mcp-server/): connect Claude Code and other MCP clients with @paca-ai/paca-mcp.
 
 ## Optional
+- [Releases](https://github.com/Paca-AI/paca/releases): install scripts, upgrade script, browser extension zip.
 - [Landing page](https://paca-ai.org/)
 - [Artifact Hub listing](https://artifacthub.io/packages/helm/paca/paca)

@@ -1,0 +1,12 @@
+{
+  "name": "paca-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node .github/scripts/build-pages.mjs",
+    "check": "node .github/scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "marked": "^18.0.0"
+  }
+}

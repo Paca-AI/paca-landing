@@ -560,7 +560,7 @@ window.initWhatsNewDemos = function initWhatsNewDemos() {
     const out1 = $("#acp-out-1", acp);
     const out2 = $("#acp-out-2", acp);
     const msg = $("#acp-msg", acp);
-    const CMD = "paca-acp-bridge start";
+    const CMD = "paca agent bridge";
 
     function resetAcp() {
       cmdEl.textContent = "";

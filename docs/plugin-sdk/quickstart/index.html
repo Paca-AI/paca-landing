@@ -1,0 +1,380 @@
+<!doctype html>
+<!-- Generated from /docs/plugin-sdk/quickstart.md by .github/scripts/build-docs.mjs. Edit the Markdown, then run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Build your first Paca plugin | Docs</title>
+  <meta name="description" content="Install the example Paca plugin on a local instance, then change its Go route and React panel, and test the backend without a server." />
+  <link rel="canonical" href="https://paca-ai.org/docs/plugin-sdk/quickstart/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="The Paca contributors" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta property="og:title" content="Build your first Paca plugin | Docs" />
+  <meta property="og:description" content="Install the example Paca plugin on a local instance, then change its Go route and React panel, and test the backend without a server." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paca" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paca-ai.org/docs/plugin-sdk/quickstart/" />
+  <meta property="og:image" content="https://paca-ai.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
+  <meta property="article:modified_time" content="2026-12-25" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Build your first Paca plugin | Docs" />
+  <meta name="twitter:description" content="Install the example Paca plugin on a local instance, then change its Go route and React panel, and test the backend without a server." />
+  <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
+  <link rel="alternate" type="text/markdown" href="/docs/plugin-sdk/quickstart.md" title="This page as Markdown" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable project summary" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/paca-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/paca-logo-192.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paca-ai.org/#org",
+      "name": "Paca",
+      "url": "https://paca-ai.org/",
+      "logo": "https://paca-ai.org/assets/paca-logo-512.png"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paca-ai.org/docs/plugin-sdk/quickstart/#article",
+      "url": "https://paca-ai.org/docs/plugin-sdk/quickstart/",
+      "mainEntityOfPage": "https://paca-ai.org/docs/plugin-sdk/quickstart/",
+      "headline": "Build your first Paca plugin",
+      "name": "Build your first Paca plugin",
+      "description": "Install the example Paca plugin on a local instance, then change its Go route and React panel, and test the backend without a server.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-25",
+      "image": "https://paca-ai.org/assets/og-image.png",
+      "author": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "publisher": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "isPartOf": {
+        "@id": "https://paca-ai.org/#website"
+      },
+      "about": {
+        "@id": "https://paca-ai.org/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paca-ai.org/docs/plugin-sdk/quickstart/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Paca",
+          "item": "https://paca-ai.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://paca-ai.org/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Plugin SDK",
+          "item": "https://paca-ai.org/docs/plugin-sdk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Your first plugin",
+          "item": "https://paca-ai.org/docs/plugin-sdk/quickstart/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/docs.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top" class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="nav night docs-header" id="nav">
+    <div class="docs-bar">
+      <div class="docs-brand">
+        <a class="brand" href="/" aria-label="Paca home">
+          <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+          <span class="brand-name">Paca</span>
+        </a>
+        <a class="docs-word" href="/docs/">Docs</a>
+      </div>
+      <div class="docs-search">
+        <label class="sr-only" for="docs-q">Search the docs</label>
+        <input id="docs-q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results" aria-autocomplete="list" />
+        <kbd aria-hidden="true">Ctrl K</kbd>
+        <ul id="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <div class="docs-actions">
+        <a class="docs-gh" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener" aria-label="Paca on GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Paca-AI/paca</span>
+          <span class="docs-stars" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        </a>
+        <a class="btn btn-lime btn-sm docs-install" href="/docs/install/">Install</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Pages menu" aria-expanded="false" aria-controls="docs-side">
+          <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="docs-tabs" aria-label="Documentation sections">
+      <ul><li><a href="/docs/">Guide</a></li><li><a href="/docs/install/">Self-hosting</a></li><li><a href="/docs/agents/">AI agents</a></li><li><a href="/docs/cli/">CLI</a></li><li><a href="/docs/plugin-sdk/" aria-current="true">Plugin SDK</a></li></ul>
+    </nav>
+  </header>
+  <div class="docs">
+    <aside class="docs-side" id="docs-side">
+      <nav aria-label="Plugin SDK pages">
+<div class="docs-group"><p>Get started</p><ul><li><a href="/docs/plugin-sdk/">Overview</a></li><li><a href="/docs/plugin-sdk/quickstart/" aria-current="page">Your first plugin</a></li><li><a href="/docs/plugin-sdk/manifest/">Manifest</a></li></ul></div>
+<div class="docs-group"><p>Build</p><ul><li><a href="/docs/plugin-sdk/backend/">Backend</a></li><li><a href="/docs/plugin-sdk/frontend/">Screens (React)</a></li><li><a href="/docs/plugin-sdk/mcp-tools/">MCP tools</a></li><li><a href="/docs/plugin-sdk/skills/">Agent skills</a></li><li><a href="/docs/plugin-sdk/git-providers/">Git providers</a></li></ul></div>
+<div class="docs-group"><p>Ship</p><ul><li><a href="/docs/plugin-sdk/publish/">Publish</a></li></ul></div>
+      </nav>
+      <ul class="docs-side-links">
+        <li><a href="/">paca-ai.org</a></li>
+        <li><a href="/docs/install/">Install Paca</a></li>
+        <li><a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </aside>
+    <main class="docs-main" id="content">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Paca</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/plugin-sdk/">Plugin SDK</a></li><li aria-current="page">Your first plugin</li></ol></nav>
+      <article class="prose">
+        <div class="page-head">
+          <h1>Build your first Paca plugin</h1>
+          <button class="copy-page" type="button" data-md="/docs/plugin-sdk/quickstart.md" title="Copy this page as Markdown">Copy page</button>
+        </div>
+<p>You will install the example plugin on a local Paca, see it on a task, and learn what to change to make it yours.</p>
+<h2 id="what-you-need">What you need<a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Go 1.24 or later and <a href="https://tinygo.org/getting-started/install/" target="_blank" rel="noopener">TinyGo</a>, to build the backend</li>
+<li><a href="https://bun.sh" target="_blank" rel="noopener">Bun</a>, to build the screens and MCP tools</li>
+<li><code>jq</code>, which the install script uses</li>
+<li>Paca running locally from a clone of its repository, so the plugin folders are on your machine</li>
+<li>An <a href="/docs/api/">API key</a> of an account that can manage plugins</li>
+</ul>
+<div class="code"><pre><code>git clone https://github.com/Paca-AI/paca.git
+git clone https://github.com/Paca-AI/paca-plugin-example.git
+cd paca
+docker compose -f deploy/docker-compose.dev.yml up -d</code></pre><button class="copy-btn" type="button" data-copy="git clone https://github.com/Paca-AI/paca.git
+git clone https://github.com/Paca-AI/paca-plugin-example.git
+cd paca
+docker compose -f deploy/docker-compose.dev.yml up -d"><span class="copy-label">Copy</span></button></div>
+<p>This development stack serves Paca at <code>http://localhost:3000</code>.</p>
+<h2 id="install-the-example">Install the example<a class="anchor" href="#install-the-example" aria-label="Link to this section">#</a></h2>
+<p>From the <code>paca</code> folder:</p>
+<div class="code"><pre><code>./scripts/install-local-plugin.sh ../paca-plugin-example --api-url http://localhost:3000 --api-key &lt;your-api-key&gt;</code></pre><button class="copy-btn" type="button" data-copy="./scripts/install-local-plugin.sh ../paca-plugin-example --api-url http://localhost:3000 --api-key &lt;your-api-key&gt;"><span class="copy-label">Copy</span></button></div>
+<p>The script builds each part, copies the results into <code>plugins/local/</code>, and registers the plugin through the API. Run it again after a change. It asks before updating a plugin that is already installed.</p>
+<p>Open a task: a <strong>Hello Task Detail</strong> panel sits below the description. The plugin also adds sidebar sections, a project view and a settings tab.</p>
+<h2 id="what-is-in-the-folder">What is in the folder<a class="anchor" href="#what-is-in-the-folder" aria-label="Link to this section">#</a></h2>
+<div class="code"><pre><code>paca-plugin-example/
+  plugin.json          the manifest
+  backend/             Go: main.go, plugin.go, migrations/
+  frontend/            React components, built with Module Federation
+  mcp/                 MCP tools
+  skills/              one folder per skill, each with a SKILL.md</code></pre><button class="copy-btn" type="button" data-copy="paca-plugin-example/
+  plugin.json          the manifest
+  backend/             Go: main.go, plugin.go, migrations/
+  frontend/            React components, built with Module Federation
+  mcp/                 MCP tools
+  skills/              one folder per skill, each with a SKILL.md"><span class="copy-label">Copy</span></button></div>
+<h2 id="add-a-route">Add a route<a class="anchor" href="#add-a-route" aria-label="Link to this section">#</a></h2>
+<p>A route has to be declared in the manifest and registered in code. Paca refuses a request that matches no declared route.</p>
+<div class="code"><pre><code>&quot;backend&quot;: {
+  &quot;routes&quot;: [
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;path&quot;: &quot;/projects/:projectId/greeting&quot;,
+      &quot;middlewares&quot;: [
+        { &quot;name&quot;: &quot;authn&quot; },
+        { &quot;name&quot;: &quot;requireFreshPassword&quot; },
+        { &quot;name&quot;: &quot;requireActions&quot;, &quot;scope&quot;: &quot;project&quot;, &quot;actions&quot;: [&quot;projects:read&quot;] }
+      ]
+    }
+  ]
+}</code></pre><button class="copy-btn" type="button" data-copy="&quot;backend&quot;: {
+  &quot;routes&quot;: [
+    {
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;path&quot;: &quot;/projects/:projectId/greeting&quot;,
+      &quot;middlewares&quot;: [
+        { &quot;name&quot;: &quot;authn&quot; },
+        { &quot;name&quot;: &quot;requireFreshPassword&quot; },
+        { &quot;name&quot;: &quot;requireActions&quot;, &quot;scope&quot;: &quot;project&quot;, &quot;actions&quot;: [&quot;projects:read&quot;] }
+      ]
+    }
+  ]
+}"><span class="copy-label">Copy</span></button></div>
+<div class="code"><pre><code>func (p *examplePlugin) Init(ctx *plugin.Context) error {
+    ctx.Route(&quot;GET&quot;, &quot;/greeting&quot;, p.greeting) // matches /projects/:projectId/greeting
+    return nil
+}
+
+func (p *examplePlugin) greeting(req *plugin.Request, res *plugin.Response) {
+    res.JSON(200, map[string]any{
+        &quot;success&quot;: true,
+        &quot;data&quot;:    &quot;Hello from project &quot; + req.Caller.ProjectID,
+    })
+}</code></pre><button class="copy-btn" type="button" data-copy="func (p *examplePlugin) Init(ctx *plugin.Context) error {
+    ctx.Route(&quot;GET&quot;, &quot;/greeting&quot;, p.greeting) // matches /projects/:projectId/greeting
+    return nil
+}
+
+func (p *examplePlugin) greeting(req *plugin.Request, res *plugin.Response) {
+    res.JSON(200, map[string]any{
+        &quot;success&quot;: true,
+        &quot;data&quot;:    &quot;Hello from project &quot; + req.Caller.ProjectID,
+    })
+}"><span class="copy-label">Copy</span></button></div>
+<p>The route answers at <code>/api/v1/plugins/com.paca.example/projects/&lt;project-id&gt;/greeting</code>. Wrap results in <code>success</code> and <code>data</code> as above: the React and MCP clients return what is in <code>data</code>.</p>
+<h2 id="show-it-on-a-task">Show it on a task<a class="anchor" href="#show-it-on-a-task" aria-label="Link to this section">#</a></h2>
+<div class="code"><pre><code>import { PluginApiClient } from &quot;@paca-ai/plugin-sdk-react&quot;;
+import { useEffect, useState } from &quot;react&quot;;
+
+export default function Greeting({ projectId }: { projectId: string }) {
+  const [text, setText] = useState(&quot;&quot;);
+
+  useEffect(() =&gt; {
+    const api = new PluginApiClient({
+      baseUrl: `${window.location.origin}/api/v1`,
+      projectId,
+      fetch: (url, init) =&gt; window.fetch(url, { ...init, credentials: &quot;include&quot; }),
+    });
+    api.pluginGet&lt;string&gt;(&quot;com.paca.example&quot;, `/projects/${projectId}/greeting`).then(setText);
+  }, [projectId]);
+
+  return &lt;p&gt;{text}&lt;/p&gt;;
+}</code></pre><button class="copy-btn" type="button" data-copy="import { PluginApiClient } from &quot;@paca-ai/plugin-sdk-react&quot;;
+import { useEffect, useState } from &quot;react&quot;;
+
+export default function Greeting({ projectId }: { projectId: string }) {
+  const [text, setText] = useState(&quot;&quot;);
+
+  useEffect(() =&gt; {
+    const api = new PluginApiClient({
+      baseUrl: `${window.location.origin}/api/v1`,
+      projectId,
+      fetch: (url, init) =&gt; window.fetch(url, { ...init, credentials: &quot;include&quot; }),
+    });
+    api.pluginGet&lt;string&gt;(&quot;com.paca.example&quot;, `/projects/${projectId}/greeting`).then(setText);
+  }, [projectId]);
+
+  return &lt;p&gt;{text}&lt;/p&gt;;
+}"><span class="copy-label">Copy</span></button></div>
+<p>Export it in <code>frontend/vite.config.ts</code> under <code>exposes</code>, then add it to <code>frontend.extensionPoints</code> in the manifest:</p>
+<div class="code"><pre><code>{ &quot;point&quot;: &quot;task.detail.section&quot;, &quot;component&quot;: &quot;Greeting&quot;, &quot;order&quot;: 20 }</code></pre><button class="copy-btn" type="button" data-copy="{ &quot;point&quot;: &quot;task.detail.section&quot;, &quot;component&quot;: &quot;Greeting&quot;, &quot;order&quot;: 20 }"><span class="copy-label">Copy</span></button></div>
+<h2 id="test-the-backend-without-paca">Test the backend without Paca<a class="anchor" href="#test-the-backend-without-paca" aria-label="Link to this section">#</a></h2>
+<p>The <code>plugintest</code> package gives your handlers an in-memory database, key-value store and config:</p>
+<div class="code"><pre><code>func TestGreeting(t *testing.T) {
+    tc := plugintest.NewContext(t)
+
+    var p examplePlugin
+    if err := p.Init(tc.PluginContext()); err != nil {
+        t.Fatal(err)
+    }
+
+    res := tc.Call(&quot;GET&quot;, &quot;/greeting&quot;, plugintest.Request{
+        Caller: plugin.CallerIdentity{ProjectID: &quot;proj-1&quot;},
+    })
+    if res.StatusCode != 200 {
+        t.Fatalf(&quot;got %d: %s&quot;, res.StatusCode, res.BodyString())
+    }
+}</code></pre><button class="copy-btn" type="button" data-copy="func TestGreeting(t *testing.T) {
+    tc := plugintest.NewContext(t)
+
+    var p examplePlugin
+    if err := p.Init(tc.PluginContext()); err != nil {
+        t.Fatal(err)
+    }
+
+    res := tc.Call(&quot;GET&quot;, &quot;/greeting&quot;, plugintest.Request{
+        Caller: plugin.CallerIdentity{ProjectID: &quot;proj-1&quot;},
+    })
+    if res.StatusCode != 200 {
+        t.Fatalf(&quot;got %d: %s&quot;, res.StatusCode, res.BodyString())
+    }
+}"><span class="copy-label">Copy</span></button></div>
+<div class="code"><pre><code>cd backend &amp;&amp; go test ./...</code></pre><button class="copy-btn" type="button" data-copy="cd backend &amp;&amp; go test ./..."><span class="copy-label">Copy</span></button></div>
+<h2 id="make-it-yours">Make it yours<a class="anchor" href="#make-it-yours" aria-label="Link to this section">#</a></h2>
+<p>Give the plugin its own id before you publish it. Replace <code>com.paca.example</code> everywhere, rename the <code>example:manage</code> permission to match the last part of the new id (<code>com.acme.time-sheet</code> gives <code>time_sheet:manage</code>), and prefix your skills with <code>paca-</code>.</p>
+<p>Next: the <a href="/docs/plugin-sdk/manifest/">manifest</a>, the <a href="/docs/plugin-sdk/backend/">backend</a> and the <a href="/docs/plugin-sdk/frontend/">screens</a>.</p>
+      </article>
+      <p class="docs-meta">
+        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <a href="/docs/plugin-sdk/quickstart.md">View as Markdown</a>
+        <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/plugin-sdk/quickstart.md" target="_blank" rel="noopener">Edit on GitHub</a>
+      </p>
+      <nav class="docs-pager" aria-label="Previous and next page"><a class="pager-prev" href="/docs/plugin-sdk/"><span>Previous</span>Documentation</a><a class="pager-next" href="/docs/plugin-sdk/manifest/"><span>Next</span>Manifest</a></nav>
+    </main>
+    <aside class="docs-toc"><nav aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li class="toc-2"><a href="#what-you-need">What you need</a></li><li class="toc-2"><a href="#install-the-example">Install the example</a></li><li class="toc-2"><a href="#what-is-in-the-folder">What is in the folder</a></li><li class="toc-2"><a href="#add-a-route">Add a route</a></li><li class="toc-2"><a href="#show-it-on-a-task">Show it on a task</a></li><li class="toc-2"><a href="#test-the-backend-without-paca">Test the backend without Paca</a></li><li class="toc-2"><a href="#make-it-yours">Make it yours</a></li></ul></nav></aside>
+  </div>
+
+  <footer class="footer night">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Paca</span>
+          </a>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
+        </div>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
+        <nav class="footer-col" aria-label="Documentation">
+          <h3>Docs</h3>
+          <a href="/docs/">All docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/cli/">Command line</a>
+          <a href="/docs/plugin-sdk/">Plugin SDK</a>
+          <a href="/docs/mcp-server/">MCP server</a>
+          <a href="/docs/agent-skills/">Agent skills</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h3>Community</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

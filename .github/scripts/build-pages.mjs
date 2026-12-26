@@ -1,9 +1,10 @@
-// Builds the guide pages (<slug>/index.html) and sitemap.xml.
-//   node .github/scripts/build-pages.mjs
+// Builds the guide pages (<slug>/index.html), the docs pages (see build-docs.mjs) and sitemap.xml.
+//   npm run build
 // Content: .github/scripts/pages-content.mjs. The nav and footer come from index.html,
 // so edit them there and run this again. The generated files are committed.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { UPDATED, pages, hub } from "./pages-content.mjs";
+import { buildDocs } from "./build-docs.mjs";
 
 const ROOT = new URL("../../", import.meta.url);
 const SITE = "https://paca-ai.org";
@@ -200,20 +201,23 @@ const list = `<section class="doc section"><div class="container split">
   .join("")}</dl></div></section>`;
 await write(hub.slug, render(hub, { crumbs: [["Paca", "/"], [hub.name, "/alternatives/"]], extra: list }));
 
+const docs = await buildDocs({ root: ROOT, site: SITE, footer });
+
 const urls = [
-  ["/", "1.0", true],
-  ["/alternatives/", "0.8"],
-  ...pages.map((p) => [`/${p.slug}/`, p.slug.endsWith("-alternative") ? "0.8" : "0.7"]),
+  ["/", "1.0", UPDATED, true],
+  ["/alternatives/", "0.8", UPDATED],
+  ...pages.map((p) => [`/${p.slug}/`, p.slug.endsWith("-alternative") ? "0.8" : "0.7", UPDATED]),
+  ...docs.map((d) => [d.path, d.hub ? "0.9" : "0.7", d.updated]),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls
-  .map(([path, prio, withImage]) =>
-    `  <url><loc>${SITE}${path}</loc><lastmod>${UPDATED}</lastmod><changefreq>${path === "/" ? "weekly" : "monthly"}</changefreq><priority>${prio}</priority>${withImage ? `<image:image><image:loc>${SITE}/assets/og-image.png</image:loc></image:image>` : ""}</url>`)
+  .map(([path, prio, updated, withImage]) =>
+    `  <url><loc>${SITE}${path}</loc><lastmod>${updated}</lastmod><changefreq>${path === "/" ? "weekly" : "monthly"}</changefreq><priority>${prio}</priority>${withImage ? `<image:image><image:loc>${SITE}/assets/og-image.png</image:loc></image:image>` : ""}</url>`)
   .join("\n")}
   <url><loc>${SITE}/llms.txt</loc><lastmod>${UPDATED}</lastmod></url>
   <url><loc>${SITE}/llms-full.txt</loc><lastmod>${UPDATED}</lastmod></url>
 </urlset>
 `;
 await writeFile(new URL("sitemap.xml", ROOT), sitemap);
-console.log(`Wrote ${pages.length + 1} pages and sitemap.xml`);
+console.log(`Wrote ${pages.length + 1} guide pages, ${docs.length} docs pages and sitemap.xml`);

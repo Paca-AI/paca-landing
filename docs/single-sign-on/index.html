@@ -1,0 +1,288 @@
+<!doctype html>
+<!-- Generated from /docs/single-sign-on.md by .github/scripts/build-docs.mjs. Edit the Markdown, then run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Single sign-on (OpenID Connect) in Paca | Docs</title>
+  <meta name="description" content="Let people sign in to self-hosted Paca with Google, Microsoft Entra ID, Okta, Keycloak or any OpenID Connect provider, restrict by group and enforce SSO only." />
+  <link rel="canonical" href="https://paca-ai.org/docs/single-sign-on/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="The Paca contributors" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta property="og:title" content="Single sign-on (OpenID Connect) in Paca | Docs" />
+  <meta property="og:description" content="Let people sign in to self-hosted Paca with Google, Microsoft Entra ID, Okta, Keycloak or any OpenID Connect provider, restrict by group and enforce SSO only." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paca" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paca-ai.org/docs/single-sign-on/" />
+  <meta property="og:image" content="https://paca-ai.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
+  <meta property="article:modified_time" content="2026-12-25" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Single sign-on (OpenID Connect) in Paca | Docs" />
+  <meta name="twitter:description" content="Let people sign in to self-hosted Paca with Google, Microsoft Entra ID, Okta, Keycloak or any OpenID Connect provider, restrict by group and enforce SSO only." />
+  <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
+  <link rel="alternate" type="text/markdown" href="/docs/single-sign-on.md" title="This page as Markdown" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable project summary" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/paca-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/paca-logo-192.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paca-ai.org/#org",
+      "name": "Paca",
+      "url": "https://paca-ai.org/",
+      "logo": "https://paca-ai.org/assets/paca-logo-512.png"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paca-ai.org/docs/single-sign-on/#article",
+      "url": "https://paca-ai.org/docs/single-sign-on/",
+      "mainEntityOfPage": "https://paca-ai.org/docs/single-sign-on/",
+      "headline": "Single sign-on (OpenID Connect) in Paca",
+      "name": "Single sign-on (OpenID Connect) in Paca",
+      "description": "Let people sign in to self-hosted Paca with Google, Microsoft Entra ID, Okta, Keycloak or any OpenID Connect provider, restrict by group and enforce SSO only.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-25",
+      "image": "https://paca-ai.org/assets/og-image.png",
+      "author": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "publisher": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "isPartOf": {
+        "@id": "https://paca-ai.org/#website"
+      },
+      "about": {
+        "@id": "https://paca-ai.org/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paca-ai.org/docs/single-sign-on/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Paca",
+          "item": "https://paca-ai.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://paca-ai.org/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Single sign-on",
+          "item": "https://paca-ai.org/docs/single-sign-on/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/docs.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top" class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="nav night docs-header" id="nav">
+    <div class="docs-bar">
+      <div class="docs-brand">
+        <a class="brand" href="/" aria-label="Paca home">
+          <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+          <span class="brand-name">Paca</span>
+        </a>
+        <a class="docs-word" href="/docs/">Docs</a>
+      </div>
+      <div class="docs-search">
+        <label class="sr-only" for="docs-q">Search the docs</label>
+        <input id="docs-q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results" aria-autocomplete="list" />
+        <kbd aria-hidden="true">Ctrl K</kbd>
+        <ul id="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <div class="docs-actions">
+        <a class="docs-gh" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener" aria-label="Paca on GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Paca-AI/paca</span>
+          <span class="docs-stars" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        </a>
+        <a class="btn btn-lime btn-sm docs-install" href="/docs/install/">Install</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Pages menu" aria-expanded="false" aria-controls="docs-side">
+          <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="docs-tabs" aria-label="Documentation sections">
+      <ul><li><a href="/docs/" aria-current="true">Guide</a></li><li><a href="/docs/install/">Self-hosting</a></li><li><a href="/docs/agents/">AI agents</a></li><li><a href="/docs/cli/">CLI</a></li><li><a href="/docs/plugin-sdk/">Plugin SDK</a></li></ul>
+    </nav>
+  </header>
+  <div class="docs">
+    <aside class="docs-side" id="docs-side">
+      <nav aria-label="Guide pages">
+<div class="docs-group"><p>Get started</p><ul><li><a href="/docs/">Overview</a></li><li><a href="/docs/quickstart/">Quickstart</a></li></ul></div>
+<div class="docs-group"><p>Using Paca</p><ul><li><a href="/docs/tasks-and-sprints/">Tasks and sprints</a></li><li><a href="/docs/documents-and-files/">Documents and files</a></li><li><a href="/docs/automation/">Automation</a></li><li><a href="/docs/keyboard-shortcuts/">Keyboard shortcuts</a></li><li><a href="/docs/browser-extension/">Browser extension</a></li></ul></div>
+<div class="docs-group"><p>Administration</p><ul><li><a href="/docs/roles-and-permissions/">Roles and permissions</a></li><li><a href="/docs/single-sign-on/" aria-current="page">Single sign-on</a></li><li><a href="/docs/security/">Account security</a></li><li><a href="/docs/plugins/">Plugins</a></li></ul></div>
+      </nav>
+      <ul class="docs-side-links">
+        <li><a href="/">paca-ai.org</a></li>
+        <li><a href="/docs/install/">Install Paca</a></li>
+        <li><a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </aside>
+    <main class="docs-main" id="content">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Paca</a></li><li><a href="/docs/">Docs</a></li><li aria-current="page">Single sign-on</li></ol></nav>
+      <article class="prose">
+        <div class="page-head">
+          <h1>Single sign-on (OpenID Connect) in Paca</h1>
+          <button class="copy-page" type="button" data-md="/docs/single-sign-on.md" title="Copy this page as Markdown">Copy page</button>
+        </div>
+<p>Paca signs people in with any OpenID Connect identity provider: Google Workspace, Microsoft Entra ID, Okta, Keycloak, Authentik, Auth0, GitLab and others. Password sign-in keeps working unless you turn on SSO-only mode.</p>
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<p>Set <code>PUBLIC_URL</code> to the address people use and <code>ENCRYPTION_KEY</code> so client secrets are encrypted. Adding providers needs <code>settings.sso:write</code>, which only <code>SUPER_ADMIN</code> holds by default.</p>
+<h2 id="add-a-provider">Add a provider<a class="anchor" href="#add-a-provider" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Go to <strong>Administration → Settings → Single sign-on (SSO)</strong>, choose <strong>Add provider</strong> and name it.</li>
+<li>Copy the callback URL shown, <code>{PUBLIC_URL}/api/v1/auth/sso/{slug}/callback</code>.</li>
+<li>At your identity provider, create an OpenID Connect web application with that redirect URI.</li>
+<li>Enter the issuer URL, client ID and client secret in Paca and save.</li>
+</ol>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Issuer URL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google</td>
+<td><code>https://accounts.google.com</code></td>
+</tr>
+<tr>
+<td>Microsoft Entra ID</td>
+<td><code>https://login.microsoftonline.com/{tenant-id}/v2.0</code></td>
+</tr>
+<tr>
+<td>Okta</td>
+<td><code>https://{your-org}.okta.com</code></td>
+</tr>
+<tr>
+<td>Keycloak</td>
+<td><code>https://{host}/realms/{realm}</code></td>
+</tr>
+<tr>
+<td>GitLab</td>
+<td><code>https://gitlab.com</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="options">Options<a class="anchor" href="#options" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Create accounts automatically</td>
+<td>A first-time user gets an account with the default role</td>
+</tr>
+<tr>
+<td>Link existing accounts by email</td>
+<td>A verified email that matches signs in as that account. Only for providers you fully trust</td>
+</tr>
+<tr>
+<td>Allowed email domains</td>
+<td>Limits who may sign in</td>
+</tr>
+<tr>
+<td>Require a group or role</td>
+<td>Only people whose ID token carries an allowed group may sign in</td>
+</tr>
+</tbody></table></div>
+<p>Microsoft Entra ID does not send <code>email_verified</code>. Add the <code>email</code> and <code>xms_edov</code> optional claims to the ID token, or emails are treated as unverified.</p>
+<h2 id="sso-only-mode">SSO-only mode<a class="anchor" href="#sso-only-mode" aria-label="Link to this section">#</a></h2>
+<p>Turn it on under <strong>Administration → Settings → Login security</strong>. Password sign-in is then refused for every account except the default administrator, who signs in at <code>/?admin=1</code> if your identity provider is down.</p>
+<h2 id="errors">Errors<a class="anchor" href="#errors" aria-label="Link to this section">#</a></h2>
+<p>A failed sign-in returns to the sign-in page with <code>?sso_error=</code> and a code such as <code>exchange_failed</code> (usually a wrong secret or redirect URI) or <code>no_account</code>. Every code is listed in the <a href="https://github.com/Paca-AI/paca/blob/master/docs/guides/sso-oidc.md" target="_blank" rel="noopener">SSO guide</a>.</p>
+      </article>
+      <p class="docs-meta">
+        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <a href="/docs/single-sign-on.md">View as Markdown</a>
+        <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/single-sign-on.md" target="_blank" rel="noopener">Edit on GitHub</a>
+      </p>
+      <nav class="docs-pager" aria-label="Previous and next page"><a class="pager-prev" href="/docs/roles-and-permissions/"><span>Previous</span>Roles and permissions</a><a class="pager-next" href="/docs/security/"><span>Next</span>Account security</a></nav>
+    </main>
+    <aside class="docs-toc"><nav aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li class="toc-2"><a href="#before-you-start">Before you start</a></li><li class="toc-2"><a href="#add-a-provider">Add a provider</a></li><li class="toc-2"><a href="#options">Options</a></li><li class="toc-2"><a href="#sso-only-mode">SSO-only mode</a></li><li class="toc-2"><a href="#errors">Errors</a></li></ul></nav></aside>
+  </div>
+
+  <footer class="footer night">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Paca</span>
+          </a>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
+        </div>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
+        <nav class="footer-col" aria-label="Documentation">
+          <h3>Docs</h3>
+          <a href="/docs/">All docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/cli/">Command line</a>
+          <a href="/docs/plugin-sdk/">Plugin SDK</a>
+          <a href="/docs/mcp-server/">MCP server</a>
+          <a href="/docs/agent-skills/">Agent skills</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h3>Community</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!doctype html>
+<!-- Generated from /docs/configuration.md by .github/scripts/build-docs.mjs. Edit the Markdown, then run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paca configuration reference | Docs</title>
+  <meta name="description" content="Set up a self-hosted Paca: the public URL and TLS, an external database or S3 storage, email, sign-in, agent sandboxes and login throttling." />
+  <link rel="canonical" href="https://paca-ai.org/docs/configuration/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="The Paca contributors" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta property="og:title" content="Paca configuration reference | Docs" />
+  <meta property="og:description" content="Set up a self-hosted Paca: the public URL and TLS, an external database or S3 storage, email, sign-in, agent sandboxes and login throttling." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paca" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paca-ai.org/docs/configuration/" />
+  <meta property="og:image" content="https://paca-ai.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
+  <meta property="article:modified_time" content="2026-12-25" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Paca configuration reference | Docs" />
+  <meta name="twitter:description" content="Set up a self-hosted Paca: the public URL and TLS, an external database or S3 storage, email, sign-in, agent sandboxes and login throttling." />
+  <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
+  <link rel="alternate" type="text/markdown" href="/docs/configuration.md" title="This page as Markdown" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable project summary" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/paca-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/paca-logo-192.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paca-ai.org/#org",
+      "name": "Paca",
+      "url": "https://paca-ai.org/",
+      "logo": "https://paca-ai.org/assets/paca-logo-512.png"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paca-ai.org/docs/configuration/#article",
+      "url": "https://paca-ai.org/docs/configuration/",
+      "mainEntityOfPage": "https://paca-ai.org/docs/configuration/",
+      "headline": "Paca configuration reference",
+      "name": "Paca configuration reference",
+      "description": "Set up a self-hosted Paca: the public URL and TLS, an external database or S3 storage, email, sign-in, agent sandboxes and login throttling.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-25",
+      "image": "https://paca-ai.org/assets/og-image.png",
+      "author": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "publisher": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "isPartOf": {
+        "@id": "https://paca-ai.org/#website"
+      },
+      "about": {
+        "@id": "https://paca-ai.org/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paca-ai.org/docs/configuration/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Paca",
+          "item": "https://paca-ai.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://paca-ai.org/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Self-hosting",
+          "item": "https://paca-ai.org/docs/install/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Configuration",
+          "item": "https://paca-ai.org/docs/configuration/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/docs.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top" class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="nav night docs-header" id="nav">
+    <div class="docs-bar">
+      <div class="docs-brand">
+        <a class="brand" href="/" aria-label="Paca home">
+          <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+          <span class="brand-name">Paca</span>
+        </a>
+        <a class="docs-word" href="/docs/">Docs</a>
+      </div>
+      <div class="docs-search">
+        <label class="sr-only" for="docs-q">Search the docs</label>
+        <input id="docs-q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results" aria-autocomplete="list" />
+        <kbd aria-hidden="true">Ctrl K</kbd>
+        <ul id="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <div class="docs-actions">
+        <a class="docs-gh" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener" aria-label="Paca on GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Paca-AI/paca</span>
+          <span class="docs-stars" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        </a>
+        <a class="btn btn-lime btn-sm docs-install" href="/docs/install/">Install</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Pages menu" aria-expanded="false" aria-controls="docs-side">
+          <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="docs-tabs" aria-label="Documentation sections">
+      <ul><li><a href="/docs/">Guide</a></li><li><a href="/docs/install/" aria-current="true">Self-hosting</a></li><li><a href="/docs/agents/">AI agents</a></li><li><a href="/docs/cli/">CLI</a></li><li><a href="/docs/plugin-sdk/">Plugin SDK</a></li></ul>
+    </nav>
+  </header>
+  <div class="docs">
+    <aside class="docs-side" id="docs-side">
+      <nav aria-label="Self-hosting pages">
+<div class="docs-group"><p>Deploy</p><ul><li><a href="/docs/install/">Install</a></li><li><a href="/docs/kubernetes/">Kubernetes (Helm)</a></li><li><a href="/docs/configuration/" aria-current="page">Configuration</a></li></ul></div>
+<div class="docs-group"><p>Operate</p><ul><li><a href="/docs/upgrade-and-backup/">Upgrades and backups</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div>
+      </nav>
+      <ul class="docs-side-links">
+        <li><a href="/">paca-ai.org</a></li>
+        <li><a href="/docs/install/">Install Paca</a></li>
+        <li><a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </aside>
+    <main class="docs-main" id="content">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Paca</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/install/">Self-hosting</a></li><li aria-current="page">Configuration</li></ol></nav>
+      <article class="prose">
+        <div class="page-head">
+          <h1>Paca configuration reference</h1>
+          <button class="copy-page" type="button" data-md="/docs/configuration.md" title="Copy this page as Markdown">Copy page</button>
+        </div>
+<p>A Docker Compose install reads its settings from <code>.env</code> in the installation directory. Edit the file, then apply it with <code>docker compose --env-file .env up -d</code>. Helm uses <a href="/docs/kubernetes/">values</a> for the same settings.</p>
+<h2 id="address-and-https">Address and HTTPS<a class="anchor" href="#address-and-https" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PUBLIC_URL</code></td>
+<td>The address people use, with no trailing slash. Sign-in callbacks, passkeys and OAuth are built from it</td>
+</tr>
+<tr>
+<td><code>SITE_ADDRESS</code></td>
+<td>Domain or IP address Caddy should serve with HTTPS. Unset or <code>:80</code> serves plain HTTP</td>
+</tr>
+<tr>
+<td><code>COOKIE_SECURE</code></td>
+<td><code>true</code> when Paca is served over HTTPS</td>
+</tr>
+<tr>
+<td><code>CORS_ORIGINS</code></td>
+<td>Extra origins allowed to open the live-update connection with your session, for example when the web app is served from elsewhere</td>
+</tr>
+<tr>
+<td><code>GIT_WEBHOOK_PUBLIC_URL</code></td>
+<td>Where Git platforms send webhooks, if it differs from <code>PUBLIC_URL</code></td>
+</tr>
+<tr>
+<td><code>PASSKEY_RP_ID</code></td>
+<td>Set only to share passkeys across subdomains. Changing it invalidates registered passkeys</td>
+</tr>
+</tbody></table></div>
+<h2 id="secrets">Secrets<a class="anchor" href="#secrets" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>JWT_SECRET</code></td>
+<td>Signs sessions</td>
+</tr>
+<tr>
+<td><code>ENCRYPTION_KEY</code></td>
+<td>64 hex characters. Encrypts model API keys and plugin secrets at rest. Back it up</td>
+</tr>
+<tr>
+<td><code>INTERNAL_API_KEY</code></td>
+<td>Shared between the API and the agent runner. Required even without the agent runner</td>
+</tr>
+<tr>
+<td><code>ADMIN_USERNAME</code>, <code>ADMIN_PASSWORD</code></td>
+<td>The first administrator. Changing the password here does not change an existing account</td>
+</tr>
+</tbody></table></div>
+<h2 id="database-cache-and-storage">Database, cache and storage<a class="anchor" href="#database-cache-and-storage" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DATABASE_URL</code></td>
+<td>External PostgreSQL. Scale the bundled <code>postgres</code> to 0</td>
+</tr>
+<tr>
+<td><code>POSTGRES_PASSWORD</code></td>
+<td>Password of the bundled PostgreSQL</td>
+</tr>
+<tr>
+<td><code>REDIS_URL</code></td>
+<td>External Redis 6.2+ or Valkey. Scale the bundled <code>valkey</code> to 0</td>
+</tr>
+<tr>
+<td><code>VALKEY_PASSWORD</code></td>
+<td>Password of the bundled Valkey</td>
+</tr>
+<tr>
+<td><code>STORAGE_PROVIDER</code></td>
+<td><code>rustfs</code> (bundled) or <code>s3</code></td>
+</tr>
+<tr>
+<td><code>STORAGE_BUCKET</code>, <code>STORAGE_REGION</code></td>
+<td>Where files go</td>
+</tr>
+<tr>
+<td><code>STORAGE_ACCESS_KEY_ID</code>, <code>STORAGE_SECRET_ACCESS_KEY</code></td>
+<td>Storage credentials. With S3, leave both empty to use the server&#39;s IAM role</td>
+</tr>
+<tr>
+<td><code>BACKUP_ENABLED</code>, <code>BACKUP_DIR</code>, <code>BACKUP_CRON</code>, <code>BACKUP_RETENTION_DAYS</code></td>
+<td><a href="/docs/upgrade-and-backup/">Database backups</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="oauth-sign-in-and-remote-mcp">OAuth sign-in and remote MCP<a class="anchor" href="#oauth-sign-in-and-remote-mcp" aria-label="Link to this section">#</a></h2>
+<p>The install and upgrade scripts turn OAuth on when <code>PUBLIC_URL</code> is https or a loopback address. It is how the <a href="/docs/cli/">CLI</a>, agents on your computer and Claude connectors sign in.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PACA_OAUTH</code></td>
+<td><code>no</code> keeps OAuth off. API keys and bridge tokens keep working</td>
+</tr>
+<tr>
+<td><code>OAUTH_ENABLED</code></td>
+<td>Turns OAuth on in the API</td>
+</tr>
+<tr>
+<td><code>OAUTH_HMAC_SECRET</code></td>
+<td>Signs OAuth tokens, at least 32 bytes (<code>openssl rand -base64 48</code>)</td>
+</tr>
+<tr>
+<td><code>OAUTH_HMAC_SECRET_PREVIOUS</code></td>
+<td>Retired secrets still accepted while you rotate</td>
+</tr>
+<tr>
+<td><code>PACA_REMOTE_MCP</code></td>
+<td><code>yes</code> or <code>no</code>: serve <code>/mcp</code> for <a href="/docs/mcp-server/">Claude connectors</a></td>
+</tr>
+</tbody></table></div>
+<p>With <code>OAUTH_ENABLED=true</code>, a plain http <code>PUBLIC_URL</code> on a real host or a short secret stops the API from starting.</p>
+<h2 id="agent-environments">Agent environments<a class="anchor" href="#agent-environments" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SSH_BASTION_PORT_RANGE_START</code>, <code>_END</code></td>
+<td>Host ports for SSH into <a href="/docs/environments/">environments</a></td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>PORT_FORWARD_RANGE_START</code>, <code>_END</code></td>
+<td>Host ports for port forwards</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>PORT_FORWARD_HOST</code></td>
+<td>Host name shown for forwarded ports</td>
+<td>your public host</td>
+</tr>
+<tr>
+<td><code>ENVIRONMENT_ALLOWED_IMAGES</code></td>
+<td>Custom images people may use, comma-separated</td>
+<td>any</td>
+</tr>
+<tr>
+<td><code>ENVIRONMENT_MAX_CPU</code></td>
+<td>Largest CPU limit</td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td><code>ENVIRONMENT_MAX_MEMORY</code></td>
+<td>Largest memory limit</td>
+<td><code>16Gi</code></td>
+</tr>
+<tr>
+<td><code>ENVIRONMENT_MAX_DISK_GB</code></td>
+<td>Largest disk (enforced on Kubernetes)</td>
+<td><code>100</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="private-network-access">Private network access<a class="anchor" href="#private-network-access" aria-label="Link to this section">#</a></h2>
+<p>Plugins and Jev AI cannot reach private addresses unless you list the host.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PLUGIN_FETCH_PRIVATE_HOSTS</code></td>
+<td>Hosts plugins may reach, such as a self-hosted GitLab</td>
+</tr>
+<tr>
+<td><code>JEV_PRIVATE_HOSTS</code></td>
+<td>Hosts allowed as a Jev AI base URL</td>
+</tr>
+</tbody></table></div>
+<p>The full list, with the reasoning behind each, is in the <a href="https://github.com/Paca-AI/paca/blob/master/deploy/README.md" target="_blank" rel="noopener">deployment guide</a>.</p>
+      </article>
+      <p class="docs-meta">
+        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <a href="/docs/configuration.md">View as Markdown</a>
+        <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/configuration.md" target="_blank" rel="noopener">Edit on GitHub</a>
+      </p>
+      <nav class="docs-pager" aria-label="Previous and next page"><a class="pager-prev" href="/docs/kubernetes/"><span>Previous</span>Kubernetes (Helm)</a><a class="pager-next" href="/docs/upgrade-and-backup/"><span>Next</span>Upgrades and backups</a></nav>
+    </main>
+    <aside class="docs-toc"><nav aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li class="toc-2"><a href="#address-and-https">Address and HTTPS</a></li><li class="toc-2"><a href="#secrets">Secrets</a></li><li class="toc-2"><a href="#database-cache-and-storage">Database, cache and storage</a></li><li class="toc-2"><a href="#oauth-sign-in-and-remote-mcp">OAuth sign-in and remote MCP</a></li><li class="toc-2"><a href="#agent-environments">Agent environments</a></li><li class="toc-2"><a href="#private-network-access">Private network access</a></li></ul></nav></aside>
+  </div>
+
+  <footer class="footer night">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Paca</span>
+          </a>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
+        </div>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
+        <nav class="footer-col" aria-label="Documentation">
+          <h3>Docs</h3>
+          <a href="/docs/">All docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/cli/">Command line</a>
+          <a href="/docs/plugin-sdk/">Plugin SDK</a>
+          <a href="/docs/mcp-server/">MCP server</a>
+          <a href="/docs/agent-skills/">Agent skills</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h3>Community</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

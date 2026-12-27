@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-26T10:00:09.105Z",
-  "stars": 2233,
+  "updatedAt": "2026-12-27T10:18:10.035Z",
+  "stars": 2237,
   "downloads": {
-    "total": 56433,
-    "dockerHub": 49971,
-    "ghcr": 6462
+    "total": 57023,
+    "dockerHub": 50306,
+    "ghcr": 6717
   },
   "contributors": [
     {
@@ -88,16 +88,20 @@
       "id": 62583981
     },
     {
+      "login": "ksuvar",
+      "id": 65790633
+    },
+    {
+      "login": "DaniilPak",
+      "id": 101089638
+    },
+    {
       "login": "Yushu-Li",
       "id": 80386494
     },
     {
       "login": "jwcsdy2001",
       "id": 4552022
-    },
-    {
-      "login": "ksuvar",
-      "id": 65790633
     },
     {
       "login": "searaaman",
@@ -172,6 +176,10 @@
       "id": 140757050
     },
     {
+      "login": "pujitha24",
+      "id": 10557236
+    },
+    {
       "login": "RiccardoBifulco",
       "id": 154237075
     },
@@ -216,10 +224,6 @@
       "id": 79484567
     },
     {
-      "login": "pujitha24",
-      "id": 10557236
-    },
-    {
       "login": "p-w",
       "id": 1020226
     },
@@ -244,6 +248,10 @@
       "id": 6191763
     },
     {
+      "login": "Honorllq",
+      "id": 96655721
+    },
+    {
       "login": "HCH-hash",
       "id": 278330872
     },
@@ -254,6 +262,10 @@
     {
       "login": "RaydanEhab",
       "id": 373346858
+    },
+    {
+      "login": "Christian-Sidak",
+      "id": 61099993
     }
   ]
 }

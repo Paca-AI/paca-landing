@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-28T11:31:41.175Z",
-  "stars": 2241,
+  "updatedAt": "2026-12-29T10:59:13.163Z",
+  "stars": 2245,
   "downloads": {
-    "total": 57757,
-    "dockerHub": 50800,
-    "ghcr": 6957
+    "total": 58417,
+    "dockerHub": 51274,
+    "ghcr": 7143
   },
   "contributors": [
     {
@@ -72,28 +72,32 @@
       "id": 116796824
     },
     {
-      "login": "swim2sun",
-      "id": 6499288
-    },
-    {
       "login": "goul4rt",
       "id": 38509926
+    },
+    {
+      "login": "swim2sun",
+      "id": 6499288
     },
     {
       "login": "sarankumar1325",
       "id": 120080287
     },
     {
-      "login": "s7952452",
-      "id": 62583981
-    },
-    {
       "login": "ksuvar",
       "id": 65790633
     },
     {
+      "login": "s7952452",
+      "id": 62583981
+    },
+    {
       "login": "DaniilPak",
       "id": 101089638
+    },
+    {
+      "login": "RaydanEhab",
+      "id": 373346858
     },
     {
       "login": "Yushu-Li",
@@ -176,8 +180,8 @@
       "id": 140757050
     },
     {
-      "login": "RiccardoBifulco",
-      "id": 154237075
+      "login": "Seenfinity",
+      "id": 196230607
     },
     {
       "login": "Soham1660",
@@ -228,6 +232,10 @@
       "id": 79484567
     },
     {
+      "login": "RiccardoBifulco",
+      "id": 154237075
+    },
+    {
       "login": "pujitha24",
       "id": 10557236
     },
@@ -266,10 +274,6 @@
     {
       "login": "GodYtteria",
       "id": 132059162
-    },
-    {
-      "login": "RaydanEhab",
-      "id": 373346858
     },
     {
       "login": "Christian-Sidak",

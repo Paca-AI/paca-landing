@@ -77,7 +77,7 @@
         "downloadUrl": "https://github.com/Paca-AI/paca/releases",
         "installUrl": "https://github.com/Paca-AI/paca/releases/latest/download/install.sh",
         "image": "https://paca-ai.org/assets/og-image.png",
-        "softwareVersion": "0.22.2",
+        "softwareVersion": "0.25.0",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "isAccessibleForFree": true,
         "codeRepository": "https://github.com/Paca-AI/paca",
@@ -100,17 +100,26 @@
           "CLI agents: Run a logged-in Claude Code, Codex, Gemini CLI or Cursor CLI inside a static environment, with your MCP servers synced into it.",
           "Project and global agents: Keep an agent inside one project, or manage shared agents for the whole workspace.",
           "Conversations: Direct chats, task runs and automation runs in one place, with live progress, history and stop or continue controls.",
+          "Permission requests: Turn auto-approve off for an ACP agent and approve or refuse each request in the conversation.",
+          "Trigger switches: Choose per agent what may start it: task assignment, mentions, direct messages, AI writing or chat.",
+          "Run retries: A failed run records why it stopped and can be retried.",
+          "Agent hooks: Run your own commands at session, turn and tool events of a built-in agent, and block a tool call. Set up through the API.",
+          "Configuration bundles: Export an agent setup to a file, preview the changes and apply it to another project.",
           "PM and business analyst agent: It talks a request or bug through, reads the code and drafts tasks in a Refinement status for a human to approve.",
           "Static environments: Named containers whose files and processes survive across chats, with an in-browser terminal, per-environment SSH keys and port forwards, on Docker or Kubernetes.",
           "Jev AI (optional): Bring your own key to route chats to the best agent, fill blank task fields, pick assignees and branch automations. It never overwrites what a person set.",
           "Projects, backlog and sprints: Many projects per workspace, each with a product backlog and sprints you create, start and complete.",
+          "Project groups: Group projects, star the ones you use, and give people or agents a role in every project of a group.",
+          "Initiatives: Plan one outcome across projects, with the epics and tasks that contribute to it.",
           "Board, table and Gantt views: A shared Scrumban board with drag and drop, a table, and a Gantt roadmap with dependency arrows, zoom and drag to reschedule.",
           "Calendar and note views: Month, week and day calendars with a panel of undated tasks, plus a view that holds a single document.",
           "View settings: Column grouping, swimlanes, sorting, manual ordering, field visibility, slicing and field aggregation, saved per view.",
-          "Tasks: Custom task types, statuses and fields, epics, subtasks, comments, mentions and attachments.",
+          "Bulk actions: Select several tasks in the table, board or Gantt view and change them together.",
+          "Tasks: Custom task types, statuses and fields, epics, subtasks, comments, mentions, and attachments in folders.",
           "Linked tasks: Mark tasks as blocking, blocked, related or duplicate, and see scheduling conflicts on the roadmap.",
           "Activity history: Before and after diffs for task and document changes, with one-click revert.",
           "Search and shortcuts: Workspace-wide search and keyboard shortcuts with a built-in cheat sheet.",
+          "Jira import: Bring a Jira Cloud project into a new Paca project, with its issues, comments, attachments, sprints, custom fields and links.",
           "Real-time updates: People and agents see changes as they happen.",
           "Collaborative documents: Several people and agents edit one document at once, with Mermaid diagrams and version snapshots.",
           "System Design Documents: Living architecture docs that keep agents grounded in your project.",
@@ -118,14 +127,14 @@
           "Previews and recovery: Preview PDF, Office, image, text and media files in the browser. Find recent and starred files, or restore from trash.",
           "BDD scenarios: Given, When, Then acceptance criteria on any task, through the BDD plugin.",
           "Docs as local files: Pull docs as Markdown, edit them in any editor and push them back with conflict detection.",
-          "Flows: Trigger, Condition and Action graphs with multi-branch switches and an Else path.",
+          "Flows: Trigger, Condition and Action graphs with multi-branch switches, nested AND, OR and NOT conditions and an Else path.",
           "Triggers: Task events, status changes, due-date offsets, UTC cron schedules, dependency gates and inbound webhooks with a secret token.",
           "Actions: Update tasks, fan out to parents, children or blockers, send an AI agent with a custom prompt, or call an external API.",
           "Run history: A trace of every step in every run.",
           "Dependency map: See how automations connect tasks across a project.",
           "Plugin nodes: Plugins can add their own triggers, conditions and actions.",
-          "MCP server: The @paca-ai/paca-mcp npm package gives any MCP client your projects, tasks, sprints, documents, members, views and automations.",
-          "Paca CLI: Work with projects, tasks, sprints, documents and agents from a terminal or a script with the paca command, on Linux, macOS and Windows.",
+          "MCP server: The @paca-ai/paca-mcp npm package gives any MCP client your projects, tasks, sprints, documents, members, views and automations. Or connect to your instance at /mcp and sign in, with nothing to install.",
+          "Paca CLI: Work with projects, tasks, sprints, documents and agents from a terminal or a script with the paca command, on Linux, macOS and Windows. Sign in through the browser, and use MCP with no API key to paste.",
           "Agent Skills: Installed from your own Paca instance, so they always match its version. Plugins can contribute more.",
           "Git connections: Connect a GitHub App, bot user or access token for a workspace or one project, then link repositories. GitHub and GitLab arrive as provider plugins.",
           "Agents on pull requests: Mention an agent on a pull request or issue and it replies, pushes commits, reviews and fixes CI under a bot identity with least-privilege credentials.",
@@ -137,10 +146,13 @@
           "Account protection: Multi-factor authentication, account lockout, login throttling and IP allow-lists.",
           "Signed-in devices: See every device on your account and revoke any of them.",
           "API access: Personal API keys, and service accounts for CI and integrations.",
+          "Access requests: Ask to join a project you cannot open. Whoever manages its members approves or declines.",
+          "MCP sign-in clients: Admins choose which redirect addresses remote MCP clients may use.",
           "Administration: User management, workspace branding and project export to CSV and Markdown.",
           "Notifications: In-app and web push notifications.",
-          "Languages: English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Vietnamese and Simplified Chinese.",
+          "Languages: English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Vietnamese, Simplified and Traditional Chinese, Hungarian and Georgian.",
           "Plugin system: WebAssembly backend plugins and frontend modules in a capability-scoped sandbox. Add views, routes, automation nodes, MCP tools and skills.",
+          "Plugin approvals: Admins approve the outbound hosts and the encryption key a plugin asks for.",
           "GitHub: GitHub App or token connections, repository access and webhooks for Git integration.",
           "GitLab: Access-token identities, project access and webhooks for Git integration.",
           "BDD: Given, When, Then acceptance criteria on tasks.",
@@ -154,7 +166,7 @@
           "Your data: PostgreSQL and S3-compatible object storage that you control, with backup and restore tooling.",
           "Hardware: Images for amd64 and ARM64."
         ],
-        "dateModified": "2026-12-25"
+        "dateModified": "2026-12-31"
       },
       {
         "@type": "FAQPage",
@@ -165,7 +177,7 @@
             "name": "What features does Paca have?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Backlog and sprint planning; board, table, Gantt, calendar and note views; custom task types, statuses and fields; AI agents that work as team members; an MCP server and Agent Skills; Git integration; real-time documents and a file drive; visual automation; role-based access control with SSO and multi-factor authentication; and a WebAssembly plugin marketplace. Every feature is free."
+              "text": "Backlog and sprint planning across projects and project groups; board, table, Gantt, calendar and note views; custom task types, statuses and fields; AI agents that work as team members; an MCP server, a command line and Agent Skills; Git integration; real-time documents and a file drive; visual automation; role-based access control with SSO and multi-factor authentication; and a WebAssembly plugin marketplace. Every feature is free."
             }
           },
           {
@@ -818,7 +830,7 @@
         <div class="sec-head">
           <h2 class="sec-title">Everything Paca does. All of it free.</h2>
           <p class="sec-sub">A self-hosted project management platform where AI agents and humans work as one Scrum team.
-          Here is every part of it, as of v0.22.2. <a class="wn-link" href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">See what changed in each release</a>.</p>
+          Here is every part of it, as of v0.25.0. <a class="wn-link" href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">See what changed in each release</a>.</p>
         </div>
 
         <div class="fx">
@@ -1076,6 +1088,11 @@
               <div><dt>CLI agents</dt><dd>Run a logged-in Claude Code, Codex, Gemini CLI or Cursor CLI inside a static environment, with your MCP servers synced into it.</dd></div>
               <div><dt>Project and global agents</dt><dd>Keep an agent inside one project, or manage shared agents for the whole workspace.</dd></div>
               <div><dt>Conversations</dt><dd>Direct chats, task runs and automation runs in one place, with live progress, history and stop or continue controls.</dd></div>
+              <div><dt>Permission requests</dt><dd>Turn auto-approve off for an ACP agent and approve or refuse each request in the conversation.</dd></div>
+              <div><dt>Trigger switches</dt><dd>Choose per agent what may start it: task assignment, mentions, direct messages, AI writing or chat.</dd></div>
+              <div><dt>Run retries</dt><dd>A failed run records why it stopped and can be retried.</dd></div>
+              <div><dt>Agent hooks</dt><dd>Run your own commands at session, turn and tool events of a built-in agent, and block a tool call. Set up through the API.</dd></div>
+              <div><dt>Configuration bundles</dt><dd>Export an agent setup to a file, preview the changes and apply it to another project.</dd></div>
               <div><dt>PM and business analyst agent</dt><dd>It talks a request or bug through, reads the code and drafts tasks in a Refinement status for a human to approve.</dd></div>
               <div><dt>Static environments</dt><dd>Named containers whose files and processes survive across chats, with an in-browser terminal, per-environment SSH keys and port forwards, on Docker or Kubernetes.</dd></div>
               <div><dt>Jev AI (optional)</dt><dd>Bring your own key to route chats to the best agent, fill blank task fields, pick assignees and branch automations. It never overwrites what a person set.</dd></div>
@@ -1135,13 +1152,17 @@
             </div>
             <dl class="flist">
               <div><dt>Projects, backlog and sprints</dt><dd>Many projects per workspace, each with a product backlog and sprints you create, start and complete.</dd></div>
+              <div><dt>Project groups</dt><dd>Group projects, star the ones you use, and give people or agents a role in every project of a group.</dd></div>
+              <div><dt>Initiatives</dt><dd>Plan one outcome across projects, with the epics and tasks that contribute to it.</dd></div>
               <div><dt>Board, table and Gantt views</dt><dd>A shared Scrumban board with drag and drop, a table, and a Gantt roadmap with dependency arrows, zoom and drag to reschedule.</dd></div>
               <div><dt>Calendar and note views</dt><dd>Month, week and day calendars with a panel of undated tasks, plus a view that holds a single document.</dd></div>
               <div><dt>View settings</dt><dd>Column grouping, swimlanes, sorting, manual ordering, field visibility, slicing and field aggregation, saved per view.</dd></div>
-              <div><dt>Tasks</dt><dd>Custom task types, statuses and fields, epics, subtasks, comments, mentions and attachments.</dd></div>
+              <div><dt>Bulk actions</dt><dd>Select several tasks in the table, board or Gantt view and change them together.</dd></div>
+              <div><dt>Tasks</dt><dd>Custom task types, statuses and fields, epics, subtasks, comments, mentions, and attachments in folders.</dd></div>
               <div><dt>Linked tasks</dt><dd>Mark tasks as blocking, blocked, related or duplicate, and see scheduling conflicts on the roadmap.</dd></div>
               <div><dt>Activity history</dt><dd>Before and after diffs for task and document changes, with one-click revert.</dd></div>
               <div><dt>Search and shortcuts</dt><dd>Workspace-wide search and keyboard shortcuts with a built-in cheat sheet.</dd></div>
+              <div><dt>Jira import</dt><dd>Bring a Jira Cloud project into a new Paca project, with its issues, comments, attachments, sprints, custom fields and links.</dd></div>
               <div><dt>Real-time updates</dt><dd>People and agents see changes as they happen.</dd></div>
             </dl>
           </section>
@@ -1241,7 +1262,7 @@
             </figure>
             </div>
             <dl class="flist">
-              <div><dt>Flows</dt><dd>Trigger, Condition and Action graphs with multi-branch switches and an Else path.</dd></div>
+              <div><dt>Flows</dt><dd>Trigger, Condition and Action graphs with multi-branch switches, nested AND, OR and NOT conditions and an Else path.</dd></div>
               <div><dt>Triggers</dt><dd>Task events, status changes, due-date offsets, UTC cron schedules, dependency gates and inbound webhooks with a secret token.</dd></div>
               <div><dt>Actions</dt><dd>Update tasks, fan out to parents, children or blockers, send an AI agent with a custom prompt, or call an external API.</dd></div>
               <div><dt>Run history</dt><dd>A trace of every step in every run.</dd></div>
@@ -1356,8 +1377,8 @@
             </figure>
             </div>
             <dl class="flist">
-              <div><dt>MCP server</dt><dd>The @paca-ai/paca-mcp npm package gives any MCP client your projects, tasks, sprints, documents, members, views and automations.</dd></div>
-              <div><dt>Paca CLI</dt><dd>Work with projects, tasks, sprints, documents and agents from a terminal or a script with the paca command, on Linux, macOS and Windows.</dd></div>
+              <div><dt>MCP server</dt><dd>The @paca-ai/paca-mcp npm package gives any MCP client your projects, tasks, sprints, documents, members, views and automations. Or connect to your instance at /mcp and sign in, with nothing to install.</dd></div>
+              <div><dt>Paca CLI</dt><dd>Work with projects, tasks, sprints, documents and agents from a terminal or a script with the paca command, on Linux, macOS and Windows. Sign in through the browser, and use MCP with no API key to paste.</dd></div>
               <div><dt>Agent Skills</dt><dd>Installed from your own Paca instance, so they always match its version. Plugins can contribute more.</dd></div>
               <div><dt>Git connections</dt><dd>Connect a GitHub App, bot user or access token for a workspace or one project, then link repositories. GitHub and GitLab arrive as provider plugins.</dd></div>
               <div><dt>Agents on pull requests</dt><dd>Mention an agent on a pull request or issue and it replies, pushes commits, reviews and fixes CI under a bot identity with least-privilege credentials.</dd></div>
@@ -1428,9 +1449,11 @@
               <div><dt>Account protection</dt><dd>Multi-factor authentication, account lockout, login throttling and IP allow-lists.</dd></div>
               <div><dt>Signed-in devices</dt><dd>See every device on your account and revoke any of them.</dd></div>
               <div><dt>API access</dt><dd>Personal API keys, and service accounts for CI and integrations.</dd></div>
+              <div><dt>Access requests</dt><dd>Ask to join a project you cannot open. Whoever manages its members approves or declines.</dd></div>
+              <div><dt>MCP sign-in clients</dt><dd>Admins choose which redirect addresses remote MCP clients may use.</dd></div>
               <div><dt>Administration</dt><dd>User management, workspace branding and project export to CSV and Markdown.</dd></div>
               <div><dt>Notifications</dt><dd>In-app and web push notifications.</dd></div>
-              <div><dt>Languages</dt><dd>English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Vietnamese and Simplified Chinese.</dd></div>
+              <div><dt>Languages</dt><dd>English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Vietnamese, Simplified and Traditional Chinese, Hungarian and Georgian.</dd></div>
             </dl>
             <p class="fgroup-more"><a class="wn-link" href="/docs/roles-and-permissions/">Read the roles guide</a></p>
           </section>
@@ -1439,6 +1462,7 @@
             <p class="fgroup-intro">A small core, extended by what your team installs from the in-app marketplace.</p>
             <dl class="flist">
               <div><dt>Plugin system</dt><dd>WebAssembly backend plugins and frontend modules in a capability-scoped sandbox. Add views, routes, automation nodes, MCP tools and skills.</dd></div>
+              <div><dt>Plugin approvals</dt><dd>Admins approve the outbound hosts and the encryption key a plugin asks for.</dd></div>
               <div><dt>GitHub</dt><dd>GitHub App or token connections, repository access and webhooks for Git integration.</dd></div>
               <div><dt>GitLab</dt><dd>Access-token identities, project access and webhooks for Git integration.</dd></div>
               <div><dt>BDD</dt><dd>Given, When, Then acceptance criteria on tasks.</dd></div>
@@ -1642,7 +1666,7 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>What features does Paca have?</summary>
-            <p>Backlog and sprint planning; board, table, Gantt, calendar and note views; custom task types, statuses and fields; AI agents that work as team members; an MCP server and Agent Skills; Git integration; real-time documents and a file drive; visual automation; role-based access control with SSO and multi-factor authentication; and a WebAssembly plugin marketplace. Every feature is free.</p>
+            <p>Backlog and sprint planning across projects and project groups; board, table, Gantt, calendar and note views; custom task types, statuses and fields; AI agents that work as team members; an MCP server, a command line and Agent Skills; Git integration; real-time documents and a file drive; visual automation; role-based access control with SSO and multi-factor authentication; and a WebAssembly plugin marketplace. Every feature is free.</p>
           </details>
           <details class="faq-item">
             <summary>Is Paca a Jira alternative?</summary>

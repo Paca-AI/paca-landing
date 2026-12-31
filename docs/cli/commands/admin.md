@@ -2,7 +2,7 @@
 title: paca admin commands
 nav: paca admin
 description: Administer the workspace. Every paca admin command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Administer the workspace. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
@@ -18,7 +18,7 @@ Administer the workspace. Every command also takes the [common flags](/docs/cli/
 | `paca admin agent env edit <agent> <var>` | Change one | `--value` |
 | `paca admin agent env list <agent>` | Environment variables |  |
 | `paca admin agent env remove <agent> <var>` | Remove one |  |
-| `paca admin agent list` | List global agents |  |
+| `paca admin agent list` | List global agents | `--all` `--cursor` `--limit` |
 | `paca admin agent mcp-server add <agent>` | Add one | `--args` `--command` `--env` `--headers` `--name` `--transport` `--url` |
 | `paca admin agent mcp-server edit <agent> <server>` | Change one | `--args` `--command` `--enabled` `--env` `--headers` `--url` |
 | `paca admin agent mcp-server list <agent>` | MCP servers |  |
@@ -51,20 +51,20 @@ Administer the workspace. Every command also takes the [common flags](/docs/cli/
 | `paca admin role attributes` | Attributes a condition can use |  |
 | `paca admin role create` | Create a role | `--description` `--name` `--policy` |
 | `paca admin role delete <role>` | Delete a role |  |
-| `paca admin role edit <role>` | Replace a role | `--description` `--name` `--policy` |
-| `paca admin role list` | List global roles |  |
+| `paca admin role edit <role>` | Change a role | `--description` `--name` `--policy` |
+| `paca admin role list` | List global roles | `--all` `--cursor` `--limit` |
 | `paca admin role set-default <role>` | Give it to new users |  |
 | `paca admin role simulate` | What a policy would allow | `--action` `--attributes` `--policy` `--principal` `--resource` |
 | `paca admin role validate` | Check a policy | `--policy` |
 | `paca admin role view <role>` | Show a role |  |
-| `paca admin security set` | Replace the sign-in policy (--data) |  |
+| `paca admin security set` | Change the sign-in policy (-f or --data) |  |
 | `paca admin security view` | Sign-in policy |  |
 | `paca admin service-account avatar remove <account>` | Remove its picture |  |
 | `paca admin service-account avatar set <account> <file>` | Set a service account's picture |  |
 | `paca admin service-account create` | Create one | `--description` `--name` |
 | `paca admin service-account delete <account>` | Delete one |  |
 | `paca admin service-account edit <account>` | Change one | `--description` `--name` |
-| `paca admin service-account list` | List service accounts |  |
+| `paca admin service-account list` | List service accounts | `--all` `--cursor` `--limit` |
 | `paca admin service-account roles <account>` | Its roles |  |
 | `paca admin service-account set-roles <account>` | Replace them | `--role` |
 | `paca admin service-account view <account>` | Show one |  |
@@ -75,7 +75,7 @@ Administer the workspace. Every command also takes the [common flags](/docs/cli/
 | `paca admin settings logo set <file>` | Set the workspace logo |  |
 | `paca admin sso create` | Add a provider | `--allowed-domains` `--allowed-groups` `--auto-provision` `--client-id` `--client-secret` `--display-name` `--enabled` `--group-claim` `--group-policy-enabled` `--issuer-url` `--link-by-email` `--scopes` `--slug` |
 | `paca admin sso delete <provider>` | Remove a provider |  |
-| `paca admin sso edit <provider>` | Replace a provider | `--allowed-domains` `--allowed-groups` `--auto-provision` `--client-id` `--client-secret` `--display-name` `--enabled` `--group-claim` `--group-policy-enabled` `--issuer-url` `--link-by-email` `--scopes` `--slug` |
+| `paca admin sso edit <provider>` | Change a provider | `--allowed-domains` `--allowed-groups` `--auto-provision` `--client-id` `--client-secret` `--display-name` `--enabled` `--group-claim` `--group-policy-enabled` `--issuer-url` `--link-by-email` `--scopes` `--slug` |
 | `paca admin sso list` | Single sign-on providers |  |
 | `paca admin user create` | Create a user | `--email` `--name` `--password` `--username` |
 | `paca admin user delete <user>` | Delete a user |  |

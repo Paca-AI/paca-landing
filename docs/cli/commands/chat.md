@@ -2,7 +2,7 @@
 title: paca chat commands
 nav: paca chat
 description: Chat with project agents. Every paca chat command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Chat with project agents. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.

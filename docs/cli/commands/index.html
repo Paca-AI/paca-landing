@@ -20,7 +20,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
-  <meta property="article:modified_time" content="2026-12-25" />
+  <meta property="article:modified_time" content="2026-12-31" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Paca CLI command reference | Docs" />
   <meta name="twitter:description" content="Every command of the paca CLI on one page, grouped by what it acts on: tasks, sprints, documents, automations, agents, Git and administration." />
@@ -51,7 +51,7 @@
       "name": "Paca CLI command reference",
       "description": "Every command of the paca CLI on one page, grouped by what it acts on: tasks, sprints, documents, automations, agents, Git and administration.",
       "inLanguage": "en",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-31",
       "image": "https://paca-ai.org/assets/og-image.png",
       "author": {
         "@id": "https://paca-ai.org/#org"
@@ -158,7 +158,7 @@
           <h1>Paca CLI command reference</h1>
           <button class="copy-page" type="button" data-md="/docs/cli/commands.md" title="Copy this page as Markdown">Copy page</button>
         </div>
-<p>The <code>paca</code> command line has 448 commands in 39 groups: <code>paca &lt;noun&gt; &lt;verb&gt;</code>. This page lists every one, and each group has a page with its arguments and flags. Both come from the CLI&#39;s own help, which <code>paca &lt;command&gt; --help</code> shows on your machine.</p>
+<p>The <code>paca</code> command line has 462 commands in 39 groups: <code>paca &lt;noun&gt; &lt;verb&gt;</code>. This page lists every one, and each group has a page with its arguments and flags. Both come from the CLI&#39;s own help, which <code>paca &lt;command&gt; --help</code> shows on your machine.</p>
 <p>New to the CLI? Start with <a href="/docs/cli/">installing and signing in</a>.</p>
 <h2 id="flags-every-command-takes">Flags every command takes<a class="anchor" href="#flags-every-command-takes" aria-label="Link to this section">#</a></h2>
 <div class="table-scroll" tabindex="0"><table>
@@ -387,7 +387,7 @@
 </tr>
 <tr>
 <td><code>paca admin role edit &lt;role&gt;</code></td>
-<td>Replace a role</td>
+<td>Change a role</td>
 </tr>
 <tr>
 <td><code>paca admin role list</code></td>
@@ -411,7 +411,7 @@
 </tr>
 <tr>
 <td><code>paca admin security set</code></td>
-<td>Replace the sign-in policy (--data)</td>
+<td>Change the sign-in policy (-f or --data)</td>
 </tr>
 <tr>
 <td><code>paca admin security view</code></td>
@@ -483,7 +483,7 @@
 </tr>
 <tr>
 <td><code>paca admin sso edit &lt;provider&gt;</code></td>
-<td>Replace a provider</td>
+<td>Change a provider</td>
 </tr>
 <tr>
 <td><code>paca admin sso list</code></td>
@@ -564,7 +564,7 @@
 <td>Set an agent&#39;s picture</td>
 </tr>
 <tr>
-<td><code>paca agent bridge [&lt;agent-id&gt;]</code></td>
+<td><code>paca agent bridge [&lt;agent&gt;]</code></td>
 <td>Connect agents to a coding CLI on this computer</td>
 </tr>
 <tr>
@@ -1037,7 +1037,7 @@
 </tr>
 <tr>
 <td><code>paca doc folder list</code></td>
-<td>List folders</td>
+<td>List the folders at the top, or inside another</td>
 </tr>
 <tr>
 <td><code>paca doc folder path &lt;folder&gt;</code></td>
@@ -1317,7 +1317,7 @@
 </tr>
 <tr>
 <td><code>paca file trash &lt;node&gt;</code></td>
-<td>Move a file to the trash</td>
+<td>Move a file to the trash (--force for a task&#39;s folder that still has files)</td>
 </tr>
 <tr>
 <td><code>paca file trashed</code></td>
@@ -1564,6 +1564,10 @@
 <td>Check whether you may do something</td>
 </tr>
 <tr>
+<td><code>paca member decline &lt;user&gt;</code></td>
+<td>Decline a request to be let in</td>
+</tr>
+<tr>
 <td><code>paca member edit &lt;member&gt;</code></td>
 <td>Change a member&#39;s description</td>
 </tr>
@@ -1578,6 +1582,14 @@
 <tr>
 <td><code>paca member remove &lt;member&gt;</code></td>
 <td>Remove a member</td>
+</tr>
+<tr>
+<td><code>paca member request</code></td>
+<td>Ask to be let into a project, by its id</td>
+</tr>
+<tr>
+<td><code>paca member requests</code></td>
+<td>Who asks to be let in; accept with &quot;member add&quot;</td>
 </tr>
 <tr>
 <td><code>paca member roles &lt;member&gt;</code></td>
@@ -1774,6 +1786,30 @@
 <td>Change a project</td>
 </tr>
 <tr>
+<td><code>paca project group create</code></td>
+<td>Create a project group</td>
+</tr>
+<tr>
+<td><code>paca project group delete &lt;group&gt;</code></td>
+<td>Delete a project group; its projects stay</td>
+</tr>
+<tr>
+<td><code>paca project group list</code></td>
+<td>List project groups</td>
+</tr>
+<tr>
+<td><code>paca project group member list &lt;group&gt;</code></td>
+<td>Who is in a project group</td>
+</tr>
+<tr>
+<td><code>paca project group member set &lt;group&gt; &lt;who&gt;</code></td>
+<td>Give somebody roles in every project of a group (&quot;--role none&quot; takes them out)</td>
+</tr>
+<tr>
+<td><code>paca project group rename &lt;group&gt;</code></td>
+<td>Rename a project group</td>
+</tr>
+<tr>
 <td><code>paca project jev set [project]</code></td>
 <td>Configure the project&#39;s Jev model</td>
 </tr>
@@ -1784,6 +1820,18 @@
 <tr>
 <td><code>paca project list</code></td>
 <td>List projects</td>
+</tr>
+<tr>
+<td><code>paca project move [project]</code></td>
+<td>Move a project to a group (&quot;none&quot; takes it out)</td>
+</tr>
+<tr>
+<td><code>paca project shortlist</code></td>
+<td>The projects you starred or opened lately</td>
+</tr>
+<tr>
+<td><code>paca project star [project]</code></td>
+<td>Star or unstar a project</td>
 </tr>
 <tr>
 <td><code>paca project stats</code></td>
@@ -1895,7 +1943,7 @@
 </tr>
 <tr>
 <td><code>paca role edit &lt;role&gt;</code></td>
-<td>Replace a role</td>
+<td>Change a role</td>
 </tr>
 <tr>
 <td><code>paca role list</code></td>
@@ -2074,8 +2122,16 @@
 <td>Save a task attachment to a file (--output, else its name)</td>
 </tr>
 <tr>
+<td><code>paca task attachment folders &lt;task&gt;</code></td>
+<td>The folders of a task&#39;s attachments</td>
+</tr>
+<tr>
 <td><code>paca task attachment list &lt;task&gt;</code></td>
-<td>Files attached to a task</td>
+<td>Files attached to a task, or in one of its folders</td>
+</tr>
+<tr>
+<td><code>paca task attachment mkdir &lt;task&gt;</code></td>
+<td>Create a folder for a task&#39;s attachments</td>
 </tr>
 <tr>
 <td><code>paca task attachment read &lt;task&gt; &lt;attachment&gt;</code></td>
@@ -2171,7 +2227,7 @@
 </tr>
 <tr>
 <td><code>paca task link all</code></td>
-<td>Every link between tasks of the project</td>
+<td>Every link of one type between the project&#39;s tasks</td>
 </tr>
 <tr>
 <td><code>paca task link list &lt;task&gt;</code></td>
@@ -2378,7 +2434,7 @@
 </tbody></table></div>
       </article>
       <p class="docs-meta">
-        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <span>Last updated <time datetime="2026-12-31">31 December 2026</time></span>
         <a href="/docs/cli/commands.md">View as Markdown</a>
         <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/cli/commands.md" target="_blank" rel="noopener">Edit on GitHub</a>
       </p>

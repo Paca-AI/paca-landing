@@ -2,7 +2,7 @@
 title: paca issue commands
 nav: paca issue
 description: Issues at the Git provider. Every paca issue command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Issues at the Git provider. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.

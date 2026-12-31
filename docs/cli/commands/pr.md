@@ -2,7 +2,7 @@
 title: paca pr commands
 nav: paca pr
 description: Pull and merge requests. Every paca pr command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Pull and merge requests. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.

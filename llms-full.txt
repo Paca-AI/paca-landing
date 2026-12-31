@@ -1,7 +1,7 @@
 # Paca — full project summary for LLMs and AI agents
 
 Source of truth: https://github.com/Paca-AI/paca (README.md and docs/). Website: https://paca-ai.org/
-Last reviewed against release v0.22.2.
+Last reviewed against release v0.25.0.
 
 ## What Paca is
 Paca is a self-hosted project management platform in which AI agents and humans collaborate as equal teammates inside a Scrum team, not as chatbots bolted on the side. Agents join sprint planning, pick up tasks from the board, write BDD (Gherkin) scenarios, contribute to System Design Documents, review pull requests and adapt alongside humans in real time. Everything about Paca (workflow, data model, UI) is configurable and extendable through plugins.
@@ -37,6 +37,11 @@ Agents are project members. They hold tasks, answer mentions and work on the sam
 - CLI agents: Run a logged-in Claude Code, Codex, Gemini CLI or Cursor CLI inside a static environment, with your MCP servers synced into it.
 - Project and global agents: Keep an agent inside one project, or manage shared agents for the whole workspace.
 - Conversations: Direct chats, task runs and automation runs in one place, with live progress, history and stop or continue controls.
+- Permission requests: Turn auto-approve off for an ACP agent and approve or refuse each request in the conversation.
+- Trigger switches: Choose per agent what may start it: task assignment, mentions, direct messages, AI writing or chat.
+- Run retries: A failed run records why it stopped and can be retried.
+- Agent hooks: Run your own commands at session, turn and tool events of a built-in agent, and block a tool call. Set up through the API.
+- Configuration bundles: Export an agent setup to a file, preview the changes and apply it to another project.
 - PM and business analyst agent: It talks a request or bug through, reads the code and drafts tasks in a Refinement status for a human to approve.
 - Static environments: Named containers whose files and processes survive across chats, with an in-browser terminal, per-environment SSH keys and port forwards, on Docker or Kubernetes.
 - Jev AI (optional): Bring your own key to route chats to the best agent, fill blank task fields, pick assignees and branch automations. It never overwrites what a person set.
@@ -44,13 +49,17 @@ Agents are project members. They hold tasks, answer mentions and work on the sam
 ### Planning and tracking
 A Scrum backlog and board that you shape to fit how your team already works.
 - Projects, backlog and sprints: Many projects per workspace, each with a product backlog and sprints you create, start and complete.
+- Project groups: Group projects, star the ones you use, and give people or agents a role in every project of a group.
+- Initiatives: Plan one outcome across projects, with the epics and tasks that contribute to it.
 - Board, table and Gantt views: A shared Scrumban board with drag and drop, a table, and a Gantt roadmap with dependency arrows, zoom and drag to reschedule.
 - Calendar and note views: Month, week and day calendars with a panel of undated tasks, plus a view that holds a single document.
 - View settings: Column grouping, swimlanes, sorting, manual ordering, field visibility, slicing and field aggregation, saved per view.
-- Tasks: Custom task types, statuses and fields, epics, subtasks, comments, mentions and attachments.
+- Bulk actions: Select several tasks in the table, board or Gantt view and change them together.
+- Tasks: Custom task types, statuses and fields, epics, subtasks, comments, mentions, and attachments in folders.
 - Linked tasks: Mark tasks as blocking, blocked, related or duplicate, and see scheduling conflicts on the roadmap.
 - Activity history: Before and after diffs for task and document changes, with one-click revert.
 - Search and shortcuts: Workspace-wide search and keyboard shortcuts with a built-in cheat sheet.
+- Jira import: Bring a Jira Cloud project into a new Paca project, with its issues, comments, attachments, sprints, custom fields and links.
 - Real-time updates: People and agents see changes as they happen.
 
 ### Documents and files
@@ -64,7 +73,7 @@ Specs, designs and uploads live next to the work, where agents can read them.
 
 ### Event-driven automation
 Draw what should happen when work changes, then watch each run step by step.
-- Flows: Trigger, Condition and Action graphs with multi-branch switches and an Else path.
+- Flows: Trigger, Condition and Action graphs with multi-branch switches, nested AND, OR and NOT conditions and an Else path.
 - Triggers: Task events, status changes, due-date offsets, UTC cron schedules, dependency gates and inbound webhooks with a secret token.
 - Actions: Update tasks, fan out to parents, children or blockers, send an AI agent with a custom prompt, or call an external API.
 - Run history: A trace of every step in every run.
@@ -73,8 +82,8 @@ Draw what should happen when work changes, then watch each run step by step.
 
 ### MCP, skills and Git
 Work with Paca from your editor, your terminal and your pull requests.
-- MCP server: The @paca-ai/paca-mcp npm package gives any MCP client your projects, tasks, sprints, documents, members, views and automations.
-- Paca CLI: Work with projects, tasks, sprints, documents and agents from a terminal or a script with the paca command, on Linux, macOS and Windows.
+- MCP server: The @paca-ai/paca-mcp npm package gives any MCP client your projects, tasks, sprints, documents, members, views and automations. Or connect to your instance at /mcp and sign in, with nothing to install.
+- Paca CLI: Work with projects, tasks, sprints, documents and agents from a terminal or a script with the paca command, on Linux, macOS and Windows. Sign in through the browser, and use MCP with no API key to paste.
 - Agent Skills: Installed from your own Paca instance, so they always match its version. Plugins can contribute more.
 - Git connections: Connect a GitHub App, bot user or access token for a workspace or one project, then link repositories. GitHub and GitLab arrive as provider plugins.
 - Agents on pull requests: Mention an agent on a pull request or issue and it replies, pushes commits, reviews and fixes CI under a bot identity with least-privilege credentials.
@@ -90,13 +99,16 @@ Decide exactly who, human or agent, can do what.
 - Account protection: Multi-factor authentication, account lockout, login throttling and IP allow-lists.
 - Signed-in devices: See every device on your account and revoke any of them.
 - API access: Personal API keys, and service accounts for CI and integrations.
+- Access requests: Ask to join a project you cannot open. Whoever manages its members approves or declines.
+- MCP sign-in clients: Admins choose which redirect addresses remote MCP clients may use.
 - Administration: User management, workspace branding and project export to CSV and Markdown.
 - Notifications: In-app and web push notifications.
-- Languages: English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Vietnamese and Simplified Chinese.
+- Languages: English, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Vietnamese, Simplified and Traditional Chinese, Hungarian and Georgian.
 
 ### Plugins
 A small core, extended by what your team installs from the in-app marketplace.
 - Plugin system: WebAssembly backend plugins and frontend modules in a capability-scoped sandbox. Add views, routes, automation nodes, MCP tools and skills.
+- Plugin approvals: Admins approve the outbound hosts and the encryption key a plugin asks for.
 - GitHub: GitHub App or token connections, repository access and webhooks for Git integration.
 - GitLab: Access-token identities, project access and webhooks for Git integration.
 - BDD: Given, When, Then acceptance criteria on tasks.

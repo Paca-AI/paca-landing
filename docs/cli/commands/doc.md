@@ -2,7 +2,7 @@
 title: paca doc commands
 nav: paca doc
 description: Documents. Every paca doc command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Documents. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
@@ -22,10 +22,10 @@ Documents. Every command also takes the [common flags](/docs/cli/commands/#flags
 | `paca doc folder create` | Create a folder | `--name` `--parent` |
 | `paca doc folder delete <folder>` | Delete a folder |  |
 | `paca doc folder edit <folder>` | Rename or move a folder | `--name` `--parent` `--position` |
-| `paca doc folder list` | List folders |  |
+| `paca doc folder list` | List the folders at the top, or inside another | `--all` `--cursor` `--limit` `--name` `--parent` |
 | `paca doc folder path <folder>` | A folder and its parents |  |
 | `paca doc grep <pattern>` | Find lines in the project's documents (needs Node.js) | `--context` `--ignore-case` `--limit` `--path` `--regex` |
-| `paca doc history list <doc>` | Versions of a document |  |
+| `paca doc history list <doc>` | Versions of a document | `--all` `--cursor` `--limit` |
 | `paca doc history view <doc> <snapshot>` | Show a version |  |
 | `paca doc image delete <doc> <file>` | Delete a document's file |  |
 | `paca doc image upload <doc> <file>` | Upload a file that belongs to a document |  |

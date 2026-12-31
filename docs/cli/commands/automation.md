@@ -2,7 +2,7 @@
 title: paca automation commands
 nav: paca automation
 description: Automations. Every paca automation command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Automations. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.

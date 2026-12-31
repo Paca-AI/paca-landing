@@ -2,10 +2,10 @@
 title: Paca CLI command reference
 nav: All commands
 description: Every command of the paca CLI on one page, grouped by what it acts on: tasks, sprints, documents, automations, agents, Git and administration.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
-The `paca` command line has 448 commands in 39 groups: `paca <noun> <verb>`. This page lists every one, and each group has a page with its arguments and flags. Both come from the CLI's own help, which `paca <command> --help` shows on your machine.
+The `paca` command line has 462 commands in 39 groups: `paca <noun> <verb>`. This page lists every one, and each group has a page with its arguments and flags. Both come from the CLI's own help, which `paca <command> --help` shows on your machine.
 
 New to the CLI? Start with [installing and signing in](/docs/cli/).
 
@@ -78,13 +78,13 @@ Administer the workspace. [Arguments and flags of paca admin](/docs/cli/commands
 | `paca admin role attributes` | Attributes a condition can use |
 | `paca admin role create` | Create a role |
 | `paca admin role delete <role>` | Delete a role |
-| `paca admin role edit <role>` | Replace a role |
+| `paca admin role edit <role>` | Change a role |
 | `paca admin role list` | List global roles |
 | `paca admin role set-default <role>` | Give it to new users |
 | `paca admin role simulate` | What a policy would allow |
 | `paca admin role validate` | Check a policy |
 | `paca admin role view <role>` | Show a role |
-| `paca admin security set` | Replace the sign-in policy (--data) |
+| `paca admin security set` | Change the sign-in policy (-f or --data) |
 | `paca admin security view` | Sign-in policy |
 | `paca admin service-account avatar remove <account>` | Remove its picture |
 | `paca admin service-account avatar set <account> <file>` | Set a service account's picture |
@@ -102,7 +102,7 @@ Administer the workspace. [Arguments and flags of paca admin](/docs/cli/commands
 | `paca admin settings logo set <file>` | Set the workspace logo |
 | `paca admin sso create` | Add a provider |
 | `paca admin sso delete <provider>` | Remove a provider |
-| `paca admin sso edit <provider>` | Replace a provider |
+| `paca admin sso edit <provider>` | Change a provider |
 | `paca admin sso list` | Single sign-on providers |
 | `paca admin user create` | Create a user |
 | `paca admin user delete <user>` | Delete a user |
@@ -127,7 +127,7 @@ Agents. [Arguments and flags of paca agent](/docs/cli/commands/agent/).
 | `paca agent auth <provider>` | Sign a coding CLI in with your account instead of an API key |
 | `paca agent avatar remove <agent>` | Remove an agent's picture |
 | `paca agent avatar set <agent> <file>` | Set an agent's picture |
-| `paca agent bridge [<agent-id>]` | Connect agents to a coding CLI on this computer |
+| `paca agent bridge [<agent>]` | Connect agents to a coding CLI on this computer |
 | `paca agent cli-login verify <agent>` | Check a CLI agent's login |
 | `paca agent create` | Create an agent |
 | `paca agent delete <agent>` | Delete an agent |
@@ -290,7 +290,7 @@ Documents. [Arguments and flags of paca doc](/docs/cli/commands/doc/).
 | `paca doc folder create` | Create a folder |
 | `paca doc folder delete <folder>` | Delete a folder |
 | `paca doc folder edit <folder>` | Rename or move a folder |
-| `paca doc folder list` | List folders |
+| `paca doc folder list` | List the folders at the top, or inside another |
 | `paca doc folder path <folder>` | A folder and its parents |
 | `paca doc grep <pattern>` | Find lines in the project's documents (needs Node.js) |
 | `paca doc history list <doc>` | Versions of a document |
@@ -378,7 +378,7 @@ Project files. [Arguments and flags of paca file](/docs/cli/commands/file/).
 | `paca file restore <node>` | Restore from the trash |
 | `paca file star <node>` | Star or unstar |
 | `paca file starred` | Starred files |
-| `paca file trash <node>` | Move a file to the trash |
+| `paca file trash <node>` | Move a file to the trash (--force for a task's folder that still has files) |
 | `paca file trashed` | Files in the trash |
 | `paca file upload <file>...` | Upload files to the project |
 | `paca file url <node>` | A download link |
@@ -467,10 +467,13 @@ Project members. [Arguments and flags of paca member](/docs/cli/commands/member/
 |---|---|
 | `paca member add` | Add a user, agent or service account |
 | `paca member check` | Check whether you may do something |
+| `paca member decline <user>` | Decline a request to be let in |
 | `paca member edit <member>` | Change a member's description |
 | `paca member list` | List project members |
 | `paca member permissions` | Your permissions in the project |
 | `paca member remove <member>` | Remove a member |
+| `paca member request` | Ask to be let into a project, by its id |
+| `paca member requests` | Who asks to be let in; accept with "member add" |
 | `paca member roles <member>` | Roles of a member |
 | `paca member set-roles <member>` | Replace the roles of a member |
 
@@ -542,9 +545,18 @@ Projects. [Arguments and flags of paca project](/docs/cli/commands/project/).
 | `paca project create` | Create a project |
 | `paca project delete [project]` | Delete a project |
 | `paca project edit [project]` | Change a project |
+| `paca project group create` | Create a project group |
+| `paca project group delete <group>` | Delete a project group; its projects stay |
+| `paca project group list` | List project groups |
+| `paca project group member list <group>` | Who is in a project group |
+| `paca project group member set <group> <who>` | Give somebody roles in every project of a group ("--role none" takes them out) |
+| `paca project group rename <group>` | Rename a project group |
 | `paca project jev set [project]` | Configure the project's Jev model |
 | `paca project jev test [project]` | Test the project's Jev model |
 | `paca project list` | List projects |
+| `paca project move [project]` | Move a project to a group ("none" takes it out) |
+| `paca project shortlist` | The projects you starred or opened lately |
+| `paca project star [project]` | Star or unstar a project |
 | `paca project stats` | Task counts across projects |
 | `paca project trend` | Created and completed tasks over time |
 | `paca project view [project]` | Show a project |
@@ -581,7 +593,7 @@ Roles. [Arguments and flags of paca role](/docs/cli/commands/role/).
 | `paca role attributes` | Attributes a condition can use |
 | `paca role create` | Create a role |
 | `paca role delete <role>` | Delete a role |
-| `paca role edit <role>` | Replace a role |
+| `paca role edit <role>` | Change a role |
 | `paca role list` | List project roles |
 | `paca role simulate` | What a policy would allow |
 | `paca role validate` | Check a policy |
@@ -653,7 +665,9 @@ Tasks. [Arguments and flags of paca task](/docs/cli/commands/task/).
 | `paca task attach <task> <file>...` | Attach files to a task |
 | `paca task attachment delete <task> <attachment>` | Delete an attachment |
 | `paca task attachment download <task> <attachment>` | Save a task attachment to a file (--output, else its name) |
-| `paca task attachment list <task>` | Files attached to a task |
+| `paca task attachment folders <task>` | The folders of a task's attachments |
+| `paca task attachment list <task>` | Files attached to a task, or in one of its folders |
+| `paca task attachment mkdir <task>` | Create a folder for a task's attachments |
 | `paca task attachment read <task> <attachment>` | Print an attachment |
 | `paca task attachment url <task> <attachment>` | A download link |
 | `paca task attachment view <task> <attachment>` | Show an attachment |
@@ -677,7 +691,7 @@ Tasks. [Arguments and flags of paca task](/docs/cli/commands/task/).
 | `paca task initiatives <task>` | Initiatives a task belongs to |
 | `paca task key <key>` | Show a task by its key, in any project |
 | `paca task link add <task>` | Link a task to another |
-| `paca task link all` | Every link between tasks of the project |
+| `paca task link all` | Every link of one type between the project's tasks |
 | `paca task link list <task>` | Links of a task |
 | `paca task link remove <task> <link>` | Remove a link |
 | `paca task list` | List tasks |

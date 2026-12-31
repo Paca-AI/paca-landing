@@ -2,7 +2,7 @@
 title: paca git commands
 nav: paca git
 description: Git. Every paca git command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Git. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.

@@ -20,7 +20,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
-  <meta property="article:modified_time" content="2026-12-25" />
+  <meta property="article:modified_time" content="2026-12-31" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="paca task commands | Paca Docs" />
   <meta name="twitter:description" content="Tasks. Every paca task command in the Paca CLI, with its arguments and flags." />
@@ -51,7 +51,7 @@
       "name": "paca task commands",
       "description": "Tasks. Every paca task command in the Paca CLI, with its arguments and flags.",
       "inLanguage": "en",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-31",
       "image": "https://paca-ai.org/assets/og-image.png",
       "author": {
         "@id": "https://paca-ai.org/#org"
@@ -194,10 +194,20 @@
 <td>Save a task attachment to a file (--output, else its name)</td>
 <td></td>
 </tr>
+<tr id="paca-task-attachment-folders">
+<td><code>paca task attachment folders &lt;task&gt;</code></td>
+<td>The folders of a task&#39;s attachments</td>
+<td></td>
+</tr>
 <tr id="paca-task-attachment-list">
 <td><code>paca task attachment list &lt;task&gt;</code></td>
-<td>Files attached to a task</td>
-<td></td>
+<td>Files attached to a task, or in one of its folders</td>
+<td><code class="flag">--all</code> <code class="flag">--cursor</code> <code class="flag">--folder</code> <code class="flag">--limit</code></td>
+</tr>
+<tr id="paca-task-attachment-mkdir">
+<td><code>paca task attachment mkdir &lt;task&gt;</code></td>
+<td>Create a folder for a task&#39;s attachments</td>
+<td><code class="flag">--name</code> <code class="flag">--parent</code></td>
 </tr>
 <tr id="paca-task-attachment-read">
 <td><code>paca task attachment read &lt;task&gt; &lt;attachment&gt;</code></td>
@@ -217,7 +227,7 @@
 <tr id="paca-task-board">
 <td><code>paca task board</code></td>
 <td>Tasks as a view groups them</td>
-<td><code class="flag">--assignee</code> <code class="flag">--assignees</code> <code class="flag">--column-by</code> <code class="flag">--due-after</code> <code class="flag">--due-before</code> <code class="flag">--epic</code> <code class="flag">--exclude-subtasks</code> <code class="flag">--group-by</code> <code class="flag">--group-key</code> <code class="flag">--importance</code> <code class="flag">--limit</code> <code class="flag">--parent</code> <code class="flag">--reporters</code> <code class="flag">--search</code> <code class="flag">--sort</code> <code class="flag">--sprint</code> <code class="flag">--sprints</code> <code class="flag">--start-after</code> <code class="flag">--start-before</code> <code class="flag">--status</code> <code class="flag">--tags</code> <code class="flag">--type</code> <code class="flag">--view</code></td>
+<td><code class="flag">--assignee</code> <code class="flag">--assignees</code> <code class="flag">--column-by</code> <code class="flag">--column-keys</code> <code class="flag">--due-after</code> <code class="flag">--due-before</code> <code class="flag">--epic</code> <code class="flag">--exclude-subtasks</code> <code class="flag">--importance</code> <code class="flag">--limit</code> <code class="flag">--parent</code> <code class="flag">--reporters</code> <code class="flag">--search</code> <code class="flag">--sort</code> <code class="flag">--sprint</code> <code class="flag">--sprints</code> <code class="flag">--start-after</code> <code class="flag">--start-before</code> <code class="flag">--status</code> <code class="flag">--swimlane-by</code> <code class="flag">--tags</code> <code class="flag">--type</code> <code class="flag">--view</code></td>
 </tr>
 <tr id="paca-task-bulk-delete">
 <td><code>paca task bulk-delete</code></td>
@@ -316,13 +326,13 @@
 </tr>
 <tr id="paca-task-link-all">
 <td><code>paca task link all</code></td>
-<td>Every link between tasks of the project</td>
-<td></td>
+<td>Every link of one type between the project&#39;s tasks</td>
+<td><code class="flag">--all</code> <code class="flag">--cursor</code> <code class="flag">--limit</code> <code class="flag">--type</code></td>
 </tr>
 <tr id="paca-task-link-list">
 <td><code>paca task link list &lt;task&gt;</code></td>
 <td>Links of a task</td>
-<td></td>
+<td><code class="flag">--all</code> <code class="flag">--cursor</code> <code class="flag">--limit</code></td>
 </tr>
 <tr id="paca-task-link-remove">
 <td><code>paca task link remove &lt;task&gt; &lt;link&gt;</code></td>
@@ -367,7 +377,7 @@
 </tbody></table></div>
       </article>
       <p class="docs-meta">
-        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <span>Last updated <time datetime="2026-12-31">31 December 2026</time></span>
         <a href="/docs/cli/commands/task.md">View as Markdown</a>
         <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/cli/commands/task.md" target="_blank" rel="noopener">Edit on GitHub</a>
       </p>

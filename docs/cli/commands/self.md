@@ -2,7 +2,7 @@
 title: paca self commands
 nav: paca self
 description: What the signed-in agent can see. Every paca self command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 What the signed-in agent can see. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.

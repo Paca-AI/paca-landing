@@ -1413,9 +1413,9 @@ Set `PACA_CONFIG_DIR` to keep a script's sign-in apart from your own.
 
 # Paca CLI command reference
 
-Source: https://paca-ai.org/docs/cli/commands/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/ (last updated 2026-12-31)
 
-The `paca` command line has 448 commands in 39 groups: `paca <noun> <verb>`. This page lists every one, and each group has a page with its arguments and flags. Both come from the CLI's own help, which `paca <command> --help` shows on your machine.
+The `paca` command line has 462 commands in 39 groups: `paca <noun> <verb>`. This page lists every one, and each group has a page with its arguments and flags. Both come from the CLI's own help, which `paca <command> --help` shows on your machine.
 
 New to the CLI? Start with [installing and signing in](https://paca-ai.org/docs/cli/).
 
@@ -1436,7 +1436,7 @@ Commands that send a body also take `--field key=value` and `--data @file`, and 
 
 # paca account commands
 
-Source: https://paca-ai.org/docs/cli/commands/account/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/account/ (last updated 2026-12-31)
 
 Open the account pages of the web app. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1448,7 +1448,7 @@ Open the account pages of the web app. Every command also takes the [common flag
 
 # paca admin commands
 
-Source: https://paca-ai.org/docs/cli/commands/admin/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/admin/ (last updated 2026-12-31)
 
 Administer the workspace. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1463,7 +1463,7 @@ Administer the workspace. Every command also takes the [common flags](https://pa
 | `paca admin agent env edit <agent> <var>` | Change one | `--value` |
 | `paca admin agent env list <agent>` | Environment variables |  |
 | `paca admin agent env remove <agent> <var>` | Remove one |  |
-| `paca admin agent list` | List global agents |  |
+| `paca admin agent list` | List global agents | `--all` `--cursor` `--limit` |
 | `paca admin agent mcp-server add <agent>` | Add one | `--args` `--command` `--env` `--headers` `--name` `--transport` `--url` |
 | `paca admin agent mcp-server edit <agent> <server>` | Change one | `--args` `--command` `--enabled` `--env` `--headers` `--url` |
 | `paca admin agent mcp-server list <agent>` | MCP servers |  |
@@ -1496,20 +1496,20 @@ Administer the workspace. Every command also takes the [common flags](https://pa
 | `paca admin role attributes` | Attributes a condition can use |  |
 | `paca admin role create` | Create a role | `--description` `--name` `--policy` |
 | `paca admin role delete <role>` | Delete a role |  |
-| `paca admin role edit <role>` | Replace a role | `--description` `--name` `--policy` |
-| `paca admin role list` | List global roles |  |
+| `paca admin role edit <role>` | Change a role | `--description` `--name` `--policy` |
+| `paca admin role list` | List global roles | `--all` `--cursor` `--limit` |
 | `paca admin role set-default <role>` | Give it to new users |  |
 | `paca admin role simulate` | What a policy would allow | `--action` `--attributes` `--policy` `--principal` `--resource` |
 | `paca admin role validate` | Check a policy | `--policy` |
 | `paca admin role view <role>` | Show a role |  |
-| `paca admin security set` | Replace the sign-in policy (--data) |  |
+| `paca admin security set` | Change the sign-in policy (-f or --data) |  |
 | `paca admin security view` | Sign-in policy |  |
 | `paca admin service-account avatar remove <account>` | Remove its picture |  |
 | `paca admin service-account avatar set <account> <file>` | Set a service account's picture |  |
 | `paca admin service-account create` | Create one | `--description` `--name` |
 | `paca admin service-account delete <account>` | Delete one |  |
 | `paca admin service-account edit <account>` | Change one | `--description` `--name` |
-| `paca admin service-account list` | List service accounts |  |
+| `paca admin service-account list` | List service accounts | `--all` `--cursor` `--limit` |
 | `paca admin service-account roles <account>` | Its roles |  |
 | `paca admin service-account set-roles <account>` | Replace them | `--role` |
 | `paca admin service-account view <account>` | Show one |  |
@@ -1520,7 +1520,7 @@ Administer the workspace. Every command also takes the [common flags](https://pa
 | `paca admin settings logo set <file>` | Set the workspace logo |  |
 | `paca admin sso create` | Add a provider | `--allowed-domains` `--allowed-groups` `--auto-provision` `--client-id` `--client-secret` `--display-name` `--enabled` `--group-claim` `--group-policy-enabled` `--issuer-url` `--link-by-email` `--scopes` `--slug` |
 | `paca admin sso delete <provider>` | Remove a provider |  |
-| `paca admin sso edit <provider>` | Replace a provider | `--allowed-domains` `--allowed-groups` `--auto-provision` `--client-id` `--client-secret` `--display-name` `--enabled` `--group-claim` `--group-policy-enabled` `--issuer-url` `--link-by-email` `--scopes` `--slug` |
+| `paca admin sso edit <provider>` | Change a provider | `--allowed-domains` `--allowed-groups` `--auto-provision` `--client-id` `--client-secret` `--display-name` `--enabled` `--group-claim` `--group-policy-enabled` `--issuer-url` `--link-by-email` `--scopes` `--slug` |
 | `paca admin sso list` | Single sign-on providers |  |
 | `paca admin user create` | Create a user | `--email` `--name` `--password` `--username` |
 | `paca admin user delete <user>` | Delete a user |  |
@@ -1539,7 +1539,7 @@ Administer the workspace. Every command also takes the [common flags](https://pa
 
 # paca agent commands
 
-Source: https://paca-ai.org/docs/cli/commands/agent/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/agent/ (last updated 2026-12-31)
 
 Agents. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1549,7 +1549,7 @@ Agents. Every command also takes the [common flags](https://paca-ai.org/docs/cli
 | `paca agent auth <provider>` | Sign a coding CLI in with your account instead of an API key | `--list` `--method` |
 | `paca agent avatar remove <agent>` | Remove an agent's picture |  |
 | `paca agent avatar set <agent> <file>` | Set an agent's picture |  |
-| `paca agent bridge [<agent-id>]` | Connect agents to a coding CLI on this computer | `--agent` `--agent-id` `--auth-method` `--config` `--log-level` `--no-mcp` `--server` `--session-idle-minutes` `--session-scope` `--token` `--workspace` |
+| `paca agent bridge [<agent>]` | Connect agents to a coding CLI on this computer | `--agent` `--agent-id` `--allow-insecure` `--auth-method` `--config` `--log-level` `--no-mcp` `--server` `--session-idle-minutes` `--session-scope` `--token` `--workspace` |
 | `paca agent cli-login verify <agent>` | Check a CLI agent's login |  |
 | `paca agent create` | Create an agent | `--acp-command` `--acp-effort` `--acp-model` `--acp-provider` `--assigned-comment-trigger` `--assigned-comment-window-minutes` `--cli-api-key` `--cli-auth-mode` `--cli-model` `--cli-provider` `--description` `--docker` `--environment` `--folder` `--git-committer-email` `--git-committer-name` `--handle` `--llm-api-key` `--llm-base-url` `--llm-model` `--llm-provider` `--max-iterations` `--name` `--parallelism` `--role` `--system-prompt` `--timeout-minutes` `--trigger-automation-message` `--trigger-chat-message` `--trigger-comment-mention` `--trigger-description-write` `--trigger-task-assigned` `--type` |
 | `paca agent delete <agent>` | Delete an agent |  |
@@ -1559,12 +1559,12 @@ Agents. Every command also takes the [common flags](https://paca-ai.org/docs/cli
 | `paca agent env list <agent>` | Environment variables of an agent |  |
 | `paca agent env remove <agent> <var>` | Remove a variable |  |
 | `paca agent git identity access <agent>` | Give the identity access to an owner | `--owner` `--provider` `--return-url` |
-| `paca agent git identity delete <agent>` | Remove the Git identity |  |
+| `paca agent git identity delete <agent>` | Remove the Git identity | `--provider` |
 | `paca agent git identity setup <agent>` | Start setting up a Git identity | `--host` `--params` `--provider` `--return-url` |
 | `paca agent git identity view <agent>` | The agent's Git identity |  |
 | `paca agent git trigger set <agent> <kind>` | Turn a Git trigger on or off | `--config` `--enabled` |
 | `paca agent git triggers <agent>` | Git events that start the agent |  |
-| `paca agent list` | List project agents |  |
+| `paca agent list` | List project agents | `--all` `--cursor` `--limit` |
 | `paca agent login <agent>` | Sign this computer in as an agent that runs on it | `--no-browser` |
 | `paca agent mcp-server add <agent>` | Add an MCP server | `--args` `--command` `--env` `--headers` `--name` `--transport` `--url` |
 | `paca agent mcp-server edit <agent> <server>` | Change an MCP server | `--args` `--command` `--enabled` `--env` `--headers` `--url` |
@@ -1581,7 +1581,7 @@ Agents. Every command also takes the [common flags](https://paca-ai.org/docs/cli
 
 # paca annotation commands
 
-Source: https://paca-ai.org/docs/cli/commands/annotation/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/annotation/ (last updated 2026-12-31)
 
 Page annotations. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1602,7 +1602,7 @@ Page annotations. Every command also takes the [common flags](https://paca-ai.or
 
 # paca api commands
 
-Source: https://paca-ai.org/docs/cli/commands/api/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/api/ (last updated 2026-12-31)
 
 Call any API endpoint. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1614,7 +1614,7 @@ Call any API endpoint. Every command also takes the [common flags](https://paca-
 
 # paca auth commands
 
-Source: https://paca-ai.org/docs/cli/commands/auth/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/auth/ (last updated 2026-12-31)
 
 Sign in and out. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1628,7 +1628,7 @@ Sign in and out. Every command also takes the [common flags](https://paca-ai.org
 
 # paca automation commands
 
-Source: https://paca-ai.org/docs/cli/commands/automation/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/automation/ (last updated 2026-12-31)
 
 Automations. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1656,7 +1656,7 @@ Automations. Every command also takes the [common flags](https://paca-ai.org/doc
 
 # paca bundle commands
 
-Source: https://paca-ai.org/docs/cli/commands/bundle/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/bundle/ (last updated 2026-12-31)
 
 Export and import agents and automations. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1670,7 +1670,7 @@ Export and import agents and automations. Every command also takes the [common f
 
 # paca catalog commands
 
-Source: https://paca-ai.org/docs/cli/commands/catalog/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/catalog/ (last updated 2026-12-31)
 
 Models and skills. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1684,7 +1684,7 @@ Models and skills. Every command also takes the [common flags](https://paca-ai.o
 
 # paca chat commands
 
-Source: https://paca-ai.org/docs/cli/commands/chat/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/chat/ (last updated 2026-12-31)
 
 Chat with project agents. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1699,7 +1699,7 @@ Chat with project agents. Every command also takes the [common flags](https://pa
 
 # paca config commands
 
-Source: https://paca-ai.org/docs/cli/commands/config/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/config/ (last updated 2026-12-31)
 
 Settings of the CLI. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1712,7 +1712,7 @@ Settings of the CLI. Every command also takes the [common flags](https://paca-ai
 
 # paca conversation commands
 
-Source: https://paca-ai.org/docs/cli/commands/conversation/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/conversation/ (last updated 2026-12-31)
 
 Agent conversations. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1733,7 +1733,7 @@ Agent conversations. Every command also takes the [common flags](https://paca-ai
 
 # paca doc commands
 
-Source: https://paca-ai.org/docs/cli/commands/doc/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/doc/ (last updated 2026-12-31)
 
 Documents. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1752,10 +1752,10 @@ Documents. Every command also takes the [common flags](https://paca-ai.org/docs/
 | `paca doc folder create` | Create a folder | `--name` `--parent` |
 | `paca doc folder delete <folder>` | Delete a folder |  |
 | `paca doc folder edit <folder>` | Rename or move a folder | `--name` `--parent` `--position` |
-| `paca doc folder list` | List folders |  |
+| `paca doc folder list` | List the folders at the top, or inside another | `--all` `--cursor` `--limit` `--name` `--parent` |
 | `paca doc folder path <folder>` | A folder and its parents |  |
 | `paca doc grep <pattern>` | Find lines in the project's documents (needs Node.js) | `--context` `--ignore-case` `--limit` `--path` `--regex` |
-| `paca doc history list <doc>` | Versions of a document |  |
+| `paca doc history list <doc>` | Versions of a document | `--all` `--cursor` `--limit` |
 | `paca doc history view <doc> <snapshot>` | Show a version |  |
 | `paca doc image delete <doc> <file>` | Delete a document's file |  |
 | `paca doc image upload <doc> <file>` | Upload a file that belongs to a document |  |
@@ -1773,7 +1773,7 @@ Documents. Every command also takes the [common flags](https://paca-ai.org/docs/
 
 # paca environment commands
 
-Source: https://paca-ai.org/docs/cli/commands/environment/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/environment/ (last updated 2026-12-31)
 
 Sandbox environments. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1786,18 +1786,18 @@ Sandbox environments. Every command also takes the [common flags](https://paca-a
 | `paca environment delete <environment>` | Delete an environment |  |
 | `paca environment edit <environment>` | Change an environment | `--idle-timeout-minutes` `--name` |
 | `paca environment folder add <environment>` | Add a folder | `--path` |
-| `paca environment folder list <environment>` | Working folders |  |
+| `paca environment folder list <environment>` | Working folders | `--all` `--cursor` `--limit` |
 | `paca environment folder remove <environment> <folder>` | Remove a folder |  |
 | `paca environment keep-alive <environment>` | Keep it running |  |
-| `paca environment list` | List environments |  |
+| `paca environment list` | List environments | `--all` `--cursor` `--limit` |
 | `paca environment port add <environment>` | Forward a port | `--label` `--port` |
-| `paca environment port list <environment>` | Forwarded ports |  |
+| `paca environment port list <environment>` | Forwarded ports | `--all` `--cursor` `--limit` |
 | `paca environment port remove <environment> <port>` | Stop forwarding |  |
 | `paca environment port resolve` | What a preview address points to | `--host-port` |
 | `paca environment port view <environment> <port>` | Show a port forward |  |
 | `paca environment restart <environment>` | Restart it |  |
 | `paca environment ssh-key add <environment>` | Add a public key | `--key` `--label` |
-| `paca environment ssh-key list <environment>` | SSH keys |  |
+| `paca environment ssh-key list <environment>` | SSH keys | `--all` `--cursor` `--limit` |
 | `paca environment ssh-key remove <environment> <sshkey>` | Remove a key |  |
 | `paca environment start <environment>` | Start it |  |
 | `paca environment stop <environment>` | Stop it |  |
@@ -1807,14 +1807,14 @@ Sandbox environments. Every command also takes the [common flags](https://paca-a
 
 # paca export commands
 
-Source: https://paca-ai.org/docs/cli/commands/export/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/export/ (last updated 2026-12-31)
 
 Project exports. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
 | Command | What it does | Flags |
 |---|---|---|
 | `paca export download <export>` | Download it (use -o) |  |
-| `paca export list` | List exports |  |
+| `paca export list` | List exports | `--all` `--limit` `--page` |
 | `paca export request` | Ask for a project export |  |
 | `paca export view <export>` | Show an export |  |
 
@@ -1822,7 +1822,7 @@ Project exports. Every command also takes the [common flags](https://paca-ai.org
 
 # paca field commands
 
-Source: https://paca-ai.org/docs/cli/commands/field/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/field/ (last updated 2026-12-31)
 
 Custom fields. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1838,7 +1838,7 @@ Custom fields. Every command also takes the [common flags](https://paca-ai.org/d
 
 # paca file commands
 
-Source: https://paca-ai.org/docs/cli/commands/file/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/file/ (last updated 2026-12-31)
 
 Project files. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1855,9 +1855,9 @@ Project files. Every command also takes the [common flags](https://paca-ai.org/d
 | `paca file relations <node>` | Where a file is used |  |
 | `paca file restore <node>` | Restore from the trash |  |
 | `paca file star <node>` | Star or unstar | `--starred` |
-| `paca file starred` | Starred files |  |
-| `paca file trash <node>` | Move a file to the trash |  |
-| `paca file trashed` | Files in the trash |  |
+| `paca file starred` | Starred files | `--all` `--limit` `--offset` |
+| `paca file trash <node>` | Move a file to the trash (--force for a task's folder that still has files) | `--force` |
+| `paca file trashed` | Files in the trash | `--all` `--limit` `--offset` |
 | `paca file upload <file>...` | Upload files to the project | `--parent` |
 | `paca file url <node>` | A download link | `--download` |
 | `paca file view <node>` | Show a file or folder |  |
@@ -1866,7 +1866,7 @@ Project files. Every command also takes the [common flags](https://paca-ai.org/d
 
 # paca git commands
 
-Source: https://paca-ai.org/docs/cli/commands/git/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/git/ (last updated 2026-12-31)
 
 Git. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1888,13 +1888,13 @@ Git. Every command also takes the [common flags](https://paca-ai.org/docs/cli/co
 
 # paca global-chat commands
 
-Source: https://paca-ai.org/docs/cli/commands/global-chat/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/global-chat/ (last updated 2026-12-31)
 
 Chat with global agents. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
 | Command | What it does | Flags |
 |---|---|---|
-| `paca global-chat agents` | Global agents you can pick | `--chattable` |
+| `paca global-chat agents` | Global agents you can pick | `--all` `--chattable` `--cursor` `--limit` |
 | `paca global-chat conversations` | Your conversations | `--agent` `--all` `--cursor` `--limit` `--search` `--status` `--trigger` |
 | `paca global-chat delete <conversation>` | Delete a conversation |  |
 | `paca global-chat events <conversation>` | Messages and tool calls | `--after` `--before` `--limit` |
@@ -1913,7 +1913,7 @@ Chat with global agents. Every command also takes the [common flags](https://pac
 
 # paca initiative commands
 
-Source: https://paca-ai.org/docs/cli/commands/initiative/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/initiative/ (last updated 2026-12-31)
 
 Initiatives. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1934,7 +1934,7 @@ Initiatives. Every command also takes the [common flags](https://paca-ai.org/doc
 
 # paca issue commands
 
-Source: https://paca-ai.org/docs/cli/commands/issue/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/issue/ (last updated 2026-12-31)
 
 Issues at the Git provider. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1947,7 +1947,7 @@ Issues at the Git provider. Every command also takes the [common flags](https://
 
 # paca mcp commands
 
-Source: https://paca-ai.org/docs/cli/commands/mcp/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/mcp/ (last updated 2026-12-31)
 
 Run the Paca MCP server with the CLI's sign-in. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1961,7 +1961,7 @@ Run the Paca MCP server with the CLI's sign-in. Every command also takes the [co
 
 # paca member commands
 
-Source: https://paca-ai.org/docs/cli/commands/member/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/member/ (last updated 2026-12-31)
 
 Project members. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1969,10 +1969,13 @@ Project members. Every command also takes the [common flags](https://paca-ai.org
 |---|---|---|
 | `paca member add` | Add a user, agent or service account | `--agent` `--description` `--role` `--service-account` `--user` |
 | `paca member check` | Check whether you may do something | `--checks` |
+| `paca member decline <user>` | Decline a request to be let in |  |
 | `paca member edit <member>` | Change a member's description | `--description` |
 | `paca member list` | List project members | `--all` `--cursor` `--limit` `--role` `--search` `--type` |
 | `paca member permissions` | Your permissions in the project |  |
 | `paca member remove <member>` | Remove a member |  |
+| `paca member request` | Ask to be let into a project, by its id | `--message` |
+| `paca member requests` | Who asks to be let in; accept with "member add" |  |
 | `paca member roles <member>` | Roles of a member |  |
 | `paca member set-roles <member>` | Replace the roles of a member | `--role` |
 
@@ -1980,7 +1983,7 @@ Project members. Every command also takes the [common flags](https://paca-ai.org
 
 # paca notification commands
 
-Source: https://paca-ai.org/docs/cli/commands/notification/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/notification/ (last updated 2026-12-31)
 
 Notifications. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -1997,7 +2000,7 @@ Notifications. Every command also takes the [common flags](https://paca-ai.org/d
 
 # paca plugin commands
 
-Source: https://paca-ai.org/docs/cli/commands/plugin/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/plugin/ (last updated 2026-12-31)
 
 Plugins. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2009,7 +2012,7 @@ Plugins. Every command also takes the [common flags](https://paca-ai.org/docs/cl
 
 # paca pr commands
 
-Source: https://paca-ai.org/docs/cli/commands/pr/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/pr/ (last updated 2026-12-31)
 
 Pull and merge requests. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2036,7 +2039,7 @@ Pull and merge requests. Every command also takes the [common flags](https://pac
 
 # paca profile commands
 
-Source: https://paca-ai.org/docs/cli/commands/profile/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/profile/ (last updated 2026-12-31)
 
 Your profile. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2052,7 +2055,7 @@ Your profile. Every command also takes the [common flags](https://paca-ai.org/do
 
 # paca project commands
 
-Source: https://paca-ai.org/docs/cli/commands/project/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/project/ (last updated 2026-12-31)
 
 Projects. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2061,12 +2064,21 @@ Projects. Every command also takes the [common flags](https://paca-ai.org/docs/c
 | `paca project activity [project]` | What happened in a project | `--actor` `--after` `--all` `--before` `--cursor` `--limit` `--search` `--type` |
 | `paca project avatar remove [project]` | Remove a project's picture |  |
 | `paca project avatar set <file>` | Set the project's picture |  |
-| `paca project create` | Create a project | `--description` `--name` `--prefix` `--settings` |
+| `paca project create` | Create a project | `--description` `--group` `--name` `--prefix` `--settings` |
 | `paca project delete [project]` | Delete a project |  |
 | `paca project edit [project]` | Change a project | `--description` `--name` `--prefix` `--settings` |
+| `paca project group create` | Create a project group | `--name` |
+| `paca project group delete <group>` | Delete a project group; its projects stay |  |
+| `paca project group list` | List project groups |  |
+| `paca project group member list <group>` | Who is in a project group | `--all` `--cursor` `--limit` `--search` |
+| `paca project group member set <group> <who>` | Give somebody roles in every project of a group ("--role none" takes them out) | `--role` |
+| `paca project group rename <group>` | Rename a project group | `--name` |
 | `paca project jev set [project]` | Configure the project's Jev model | `--api-key` `--base-url` `--model` |
 | `paca project jev test [project]` | Test the project's Jev model |  |
 | `paca project list` | List projects | `--all` `--limit` `--page` |
+| `paca project move [project]` | Move a project to a group ("none" takes it out) | `--group` |
+| `paca project shortlist` | The projects you starred or opened lately |  |
+| `paca project star [project]` | Star or unstar a project | `--starred` |
 | `paca project stats` | Task counts across projects |  |
 | `paca project trend` | Created and completed tasks over time | `--days` |
 | `paca project view [project]` | Show a project |  |
@@ -2075,7 +2087,7 @@ Projects. Every command also takes the [common flags](https://paca-ai.org/docs/c
 
 # paca repo commands
 
-Source: https://paca-ai.org/docs/cli/commands/repo/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/repo/ (last updated 2026-12-31)
 
 Linked repositories. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2101,7 +2113,7 @@ Linked repositories. Every command also takes the [common flags](https://paca-ai
 
 # paca role commands
 
-Source: https://paca-ai.org/docs/cli/commands/role/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/role/ (last updated 2026-12-31)
 
 Roles. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2111,8 +2123,8 @@ Roles. Every command also takes the [common flags](https://paca-ai.org/docs/cli/
 | `paca role attributes` | Attributes a condition can use |  |
 | `paca role create` | Create a role | `--description` `--name` `--policy` |
 | `paca role delete <role>` | Delete a role |  |
-| `paca role edit <role>` | Replace a role | `--description` `--name` `--policy` |
-| `paca role list` | List project roles |  |
+| `paca role edit <role>` | Change a role | `--description` `--name` `--policy` |
+| `paca role list` | List project roles | `--all` `--cursor` `--limit` |
 | `paca role simulate` | What a policy would allow | `--action` `--attributes` `--policy` `--principal` `--resource` |
 | `paca role validate` | Check a policy | `--policy` |
 | `paca role view <role>` | Show a role |  |
@@ -2121,7 +2133,7 @@ Roles. Every command also takes the [common flags](https://paca-ai.org/docs/cli/
 
 # paca search commands
 
-Source: https://paca-ai.org/docs/cli/commands/search/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/search/ (last updated 2026-12-31)
 
 Search projects, tasks and documents. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2133,7 +2145,7 @@ Search projects, tasks and documents. Every command also takes the [common flags
 
 # paca self commands
 
-Source: https://paca-ai.org/docs/cli/commands/self/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/self/ (last updated 2026-12-31)
 
 What the signed-in agent can see. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2148,7 +2160,7 @@ What the signed-in agent can see. Every command also takes the [common flags](ht
 
 # paca server commands
 
-Source: https://paca-ai.org/docs/cli/commands/server/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/server/ (last updated 2026-12-31)
 
 About the server. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2163,7 +2175,7 @@ About the server. Every command also takes the [common flags](https://paca-ai.or
 
 # paca sprint commands
 
-Source: https://paca-ai.org/docs/cli/commands/sprint/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/sprint/ (last updated 2026-12-31)
 
 Sprints. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2180,7 +2192,7 @@ Sprints. Every command also takes the [common flags](https://paca-ai.org/docs/cl
 
 # paca status commands
 
-Source: https://paca-ai.org/docs/cli/commands/status/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/status/ (last updated 2026-12-31)
 
 Task statuses. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2197,7 +2209,7 @@ Task statuses. Every command also takes the [common flags](https://paca-ai.org/d
 
 # paca task commands
 
-Source: https://paca-ai.org/docs/cli/commands/task/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/task/ (last updated 2026-12-31)
 
 Tasks. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2207,11 +2219,13 @@ Tasks. Every command also takes the [common flags](https://paca-ai.org/docs/cli/
 | `paca task attach <task> <file>...` | Attach files to a task |  |
 | `paca task attachment delete <task> <attachment>` | Delete an attachment |  |
 | `paca task attachment download <task> <attachment>` | Save a task attachment to a file (--output, else its name) |  |
-| `paca task attachment list <task>` | Files attached to a task |  |
+| `paca task attachment folders <task>` | The folders of a task's attachments |  |
+| `paca task attachment list <task>` | Files attached to a task, or in one of its folders | `--all` `--cursor` `--folder` `--limit` |
+| `paca task attachment mkdir <task>` | Create a folder for a task's attachments | `--name` `--parent` |
 | `paca task attachment read <task> <attachment>` | Print an attachment |  |
 | `paca task attachment url <task> <attachment>` | A download link |  |
 | `paca task attachment view <task> <attachment>` | Show an attachment |  |
-| `paca task board` | Tasks as a view groups them | `--assignee` `--assignees` `--column-by` `--due-after` `--due-before` `--epic` `--exclude-subtasks` `--group-by` `--group-key` `--importance` `--limit` `--parent` `--reporters` `--search` `--sort` `--sprint` `--sprints` `--start-after` `--start-before` `--status` `--tags` `--type` `--view` |
+| `paca task board` | Tasks as a view groups them | `--assignee` `--assignees` `--column-by` `--column-keys` `--due-after` `--due-before` `--epic` `--exclude-subtasks` `--importance` `--limit` `--parent` `--reporters` `--search` `--sort` `--sprint` `--sprints` `--start-after` `--start-before` `--status` `--swimlane-by` `--tags` `--type` `--view` |
 | `paca task bulk-delete` | Delete several tasks | `--task` |
 | `paca task bulk-edit` | Change several tasks | `--add-assignee` `--assignee` `--custom-fields` `--due-date` `--importance` `--parent` `--sprint` `--start-date` `--status` `--story-points` `--task` `--type` |
 | `paca task columns` | List the columns a board has by assignee, reporter, tags or a custom field | `--assignee` `--assignees` `--column-by` `--due-after` `--due-before` `--epic` `--exclude-subtasks` `--importance` `--parent` `--reporters` `--search` `--sprint` `--sprints` `--start-after` `--start-before` `--status` `--tags` `--type` |
@@ -2231,8 +2245,8 @@ Tasks. Every command also takes the [common flags](https://paca-ai.org/docs/cli/
 | `paca task initiatives <task>` | Initiatives a task belongs to |  |
 | `paca task key <key>` | Show a task by its key, in any project |  |
 | `paca task link add <task>` | Link a task to another | `--to` `--type` |
-| `paca task link all` | Every link between tasks of the project |  |
-| `paca task link list <task>` | Links of a task |  |
+| `paca task link all` | Every link of one type between the project's tasks | `--all` `--cursor` `--limit` `--type` |
+| `paca task link list <task>` | Links of a task | `--all` `--cursor` `--limit` |
 | `paca task link remove <task> <link>` | Remove a link |  |
 | `paca task list` | List tasks | `--all` `--assignee` `--assignees` `--cursor` `--due-after` `--due-before` `--epic` `--exclude-subtasks` `--importance` `--limit` `--parent` `--reporters` `--search` `--sort` `--sprint` `--sprints` `--start-after` `--start-before` `--status` `--tags` `--type` |
 | `paca task mine` | Tasks assigned to you, in every project | `--all` `--cursor` `--limit` |
@@ -2246,7 +2260,7 @@ Tasks. Every command also takes the [common flags](https://paca-ai.org/docs/cli/
 
 # paca type commands
 
-Source: https://paca-ai.org/docs/cli/commands/type/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/type/ (last updated 2026-12-31)
 
 Task types. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2262,7 +2276,7 @@ Task types. Every command also takes the [common flags](https://paca-ai.org/docs
 
 # paca view commands
 
-Source: https://paca-ai.org/docs/cli/commands/view/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/view/ (last updated 2026-12-31)
 
 Views. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2271,20 +2285,20 @@ Views. Every command also takes the [common flags](https://paca-ai.org/docs/cli/
 | `paca view bulk-move <view>` | Move several tasks | `--items` |
 | `paca view config reset <view>` | Drop your own settings of a view |  |
 | `paca view config set <view>` | Save your own settings of a view | `--config` |
-| `paca view create` | Create a view | `--config` `--name` `--position` `--type` |
+| `paca view create` | Create a view | `--config` `--context` `--name` `--position` `--sprint` `--type` |
 | `paca view delete <view>` | Delete a view |  |
 | `paca view edit <view>` | Change a view | `--config` `--name` `--position` `--type` |
 | `paca view list` | List views | `--context` `--sprint` |
 | `paca view move <view> <task>` | Move a task | `--group-key` `--position` |
 | `paca view positions <view>` | Manual task order of a view |  |
-| `paca view reorder` | Set the order of views | `--view` |
+| `paca view reorder` | Set the order of views | `--context` `--sprint` `--view` |
 | `paca view view <view>` | Show a view |  |
 
 ---
 
 # paca workspace-file commands
 
-Source: https://paca-ai.org/docs/cli/commands/workspace-file/ (last updated 2026-12-25)
+Source: https://paca-ai.org/docs/cli/commands/workspace-file/ (last updated 2026-12-31)
 
 Workspace files. Every command also takes the [common flags](https://paca-ai.org/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
 
@@ -2302,9 +2316,9 @@ Workspace files. Every command also takes the [common flags](https://paca-ai.org
 | `paca workspace-file restore <node>` | Restore from the trash |  |
 | `paca workspace-file roots` | The file areas you can see |  |
 | `paca workspace-file star <node>` | Star or unstar | `--starred` |
-| `paca workspace-file starred` | Starred files |  |
+| `paca workspace-file starred` | Starred files | `--all` `--limit` `--offset` |
 | `paca workspace-file trash <node>` | Move to the trash |  |
-| `paca workspace-file trashed` | Files in the trash |  |
+| `paca workspace-file trashed` | Files in the trash | `--all` `--limit` `--offset` |
 | `paca workspace-file upload <file>...` | Upload files to the workspace | `--parent` |
 | `paca workspace-file url <node>` | A download link | `--download` |
 | `paca workspace-file view <node>` | Show a file or folder |  |

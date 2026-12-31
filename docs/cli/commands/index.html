@@ -1,0 +1,2443 @@
+<!doctype html>
+<!-- Generated from /docs/cli/commands.md by .github/scripts/build-docs.mjs. Edit the Markdown, then run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paca CLI command reference | Docs</title>
+  <meta name="description" content="Every command of the paca CLI on one page, grouped by what it acts on: tasks, sprints, documents, automations, agents, Git and administration." />
+  <link rel="canonical" href="https://paca-ai.org/docs/cli/commands/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="The Paca contributors" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta property="og:title" content="Paca CLI command reference | Docs" />
+  <meta property="og:description" content="Every command of the paca CLI on one page, grouped by what it acts on: tasks, sprints, documents, automations, agents, Git and administration." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paca" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paca-ai.org/docs/cli/commands/" />
+  <meta property="og:image" content="https://paca-ai.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
+  <meta property="article:modified_time" content="2026-12-25" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Paca CLI command reference | Docs" />
+  <meta name="twitter:description" content="Every command of the paca CLI on one page, grouped by what it acts on: tasks, sprints, documents, automations, agents, Git and administration." />
+  <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
+  <link rel="alternate" type="text/markdown" href="/docs/cli/commands.md" title="This page as Markdown" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable project summary" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/paca-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/paca-logo-192.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paca-ai.org/#org",
+      "name": "Paca",
+      "url": "https://paca-ai.org/",
+      "logo": "https://paca-ai.org/assets/paca-logo-512.png"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paca-ai.org/docs/cli/commands/#article",
+      "url": "https://paca-ai.org/docs/cli/commands/",
+      "mainEntityOfPage": "https://paca-ai.org/docs/cli/commands/",
+      "headline": "Paca CLI command reference",
+      "name": "Paca CLI command reference",
+      "description": "Every command of the paca CLI on one page, grouped by what it acts on: tasks, sprints, documents, automations, agents, Git and administration.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-25",
+      "image": "https://paca-ai.org/assets/og-image.png",
+      "author": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "publisher": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "isPartOf": {
+        "@id": "https://paca-ai.org/#website"
+      },
+      "about": {
+        "@id": "https://paca-ai.org/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paca-ai.org/docs/cli/commands/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Paca",
+          "item": "https://paca-ai.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://paca-ai.org/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CLI",
+          "item": "https://paca-ai.org/docs/cli/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "All commands",
+          "item": "https://paca-ai.org/docs/cli/commands/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/docs.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top" class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="nav night docs-header" id="nav">
+    <div class="docs-bar">
+      <div class="docs-brand">
+        <a class="brand" href="/" aria-label="Paca home">
+          <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+          <span class="brand-name">Paca</span>
+        </a>
+        <a class="docs-word" href="/docs/">Docs</a>
+      </div>
+      <div class="docs-search">
+        <label class="sr-only" for="docs-q">Search the docs</label>
+        <input id="docs-q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results" aria-autocomplete="list" />
+        <kbd aria-hidden="true">Ctrl K</kbd>
+        <ul id="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <div class="docs-actions">
+        <a class="docs-gh" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener" aria-label="Paca on GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Paca-AI/paca</span>
+          <span class="docs-stars" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        </a>
+        <a class="btn btn-lime btn-sm docs-install" href="/docs/install/">Install</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Pages menu" aria-expanded="false" aria-controls="docs-side">
+          <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="docs-tabs" aria-label="Documentation sections">
+      <ul><li><a href="/docs/">Guide</a></li><li><a href="/docs/install/">Self-hosting</a></li><li><a href="/docs/agents/">AI agents</a></li><li><a href="/docs/cli/" aria-current="true">CLI</a></li><li><a href="/docs/plugin-sdk/">Plugin SDK</a></li></ul>
+    </nav>
+  </header>
+  <div class="docs">
+    <aside class="docs-side" id="docs-side">
+      <nav aria-label="CLI pages">
+<div class="docs-group"><p>Command line</p><ul><li><a href="/docs/cli/">Install and sign in</a></li><li><a href="/docs/cli/scripting/">Scripting and CI</a></li></ul></div>
+<div class="docs-group"><p>Commands</p><ul><li><a href="/docs/cli/commands/" aria-current="page">All commands</a></li><li><a href="/docs/cli/commands/account/">paca account</a></li><li><a href="/docs/cli/commands/admin/">paca admin</a></li><li><a href="/docs/cli/commands/agent/">paca agent</a></li><li><a href="/docs/cli/commands/annotation/">paca annotation</a></li><li><a href="/docs/cli/commands/api/">paca api</a></li><li><a href="/docs/cli/commands/auth/">paca auth</a></li><li><a href="/docs/cli/commands/automation/">paca automation</a></li><li><a href="/docs/cli/commands/bundle/">paca bundle</a></li><li><a href="/docs/cli/commands/catalog/">paca catalog</a></li><li><a href="/docs/cli/commands/chat/">paca chat</a></li><li><a href="/docs/cli/commands/config/">paca config</a></li><li><a href="/docs/cli/commands/conversation/">paca conversation</a></li><li><a href="/docs/cli/commands/doc/">paca doc</a></li><li><a href="/docs/cli/commands/environment/">paca environment</a></li><li><a href="/docs/cli/commands/export/">paca export</a></li><li><a href="/docs/cli/commands/field/">paca field</a></li><li><a href="/docs/cli/commands/file/">paca file</a></li><li><a href="/docs/cli/commands/git/">paca git</a></li><li><a href="/docs/cli/commands/global-chat/">paca global-chat</a></li><li><a href="/docs/cli/commands/initiative/">paca initiative</a></li><li><a href="/docs/cli/commands/issue/">paca issue</a></li><li><a href="/docs/cli/commands/mcp/">paca mcp</a></li><li><a href="/docs/cli/commands/member/">paca member</a></li><li><a href="/docs/cli/commands/notification/">paca notification</a></li><li><a href="/docs/cli/commands/plugin/">paca plugin</a></li><li><a href="/docs/cli/commands/pr/">paca pr</a></li><li><a href="/docs/cli/commands/profile/">paca profile</a></li><li><a href="/docs/cli/commands/project/">paca project</a></li><li><a href="/docs/cli/commands/repo/">paca repo</a></li><li><a href="/docs/cli/commands/role/">paca role</a></li><li><a href="/docs/cli/commands/search/">paca search</a></li><li><a href="/docs/cli/commands/self/">paca self</a></li><li><a href="/docs/cli/commands/server/">paca server</a></li><li><a href="/docs/cli/commands/sprint/">paca sprint</a></li><li><a href="/docs/cli/commands/status/">paca status</a></li><li><a href="/docs/cli/commands/task/">paca task</a></li><li><a href="/docs/cli/commands/type/">paca type</a></li><li><a href="/docs/cli/commands/view/">paca view</a></li><li><a href="/docs/cli/commands/workspace-file/">paca workspace-file</a></li></ul></div>
+      </nav>
+      <ul class="docs-side-links">
+        <li><a href="/">paca-ai.org</a></li>
+        <li><a href="/docs/install/">Install Paca</a></li>
+        <li><a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </aside>
+    <main class="docs-main" id="content">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Paca</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/cli/">CLI</a></li><li aria-current="page">All commands</li></ol></nav>
+      <article class="prose">
+        <div class="page-head">
+          <h1>Paca CLI command reference</h1>
+          <button class="copy-page" type="button" data-md="/docs/cli/commands.md" title="Copy this page as Markdown">Copy page</button>
+        </div>
+<p>The <code>paca</code> command line has 448 commands in 39 groups: <code>paca &lt;noun&gt; &lt;verb&gt;</code>. This page lists every one, and each group has a page with its arguments and flags. Both come from the CLI&#39;s own help, which <code>paca &lt;command&gt; --help</code> shows on your machine.</p>
+<p>New to the CLI? Start with <a href="/docs/cli/">installing and signing in</a>.</p>
+<h2 id="flags-every-command-takes">Flags every command takes<a class="anchor" href="#flags-every-command-takes" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="flag">--server</code></td>
+<td>Paca server URL (or <code>PACA_API_URL</code>)</td>
+</tr>
+<tr>
+<td><code class="flag">-p</code>, <code class="flag">--project</code></td>
+<td>Project id, key or name (or <code>PACA_PROJECT_ID</code>)</td>
+</tr>
+<tr>
+<td><code class="flag">--json</code></td>
+<td>Print the API&#39;s data as JSON</td>
+</tr>
+<tr>
+<td><code class="flag">-o</code>, <code class="flag">--output</code></td>
+<td>Write the result to a file</td>
+</tr>
+<tr>
+<td><code class="flag">-y</code>, <code class="flag">--yes</code></td>
+<td>Do not ask for confirmation</td>
+</tr>
+<tr>
+<td><code class="flag">--agent</code></td>
+<td>Act as an agent signed in on this computer (or <code>PACA_AGENT_ID</code>)</td>
+</tr>
+</tbody></table></div>
+<p>Commands that send a body also take <code class="flag">--field key=value</code> and <code class="flag">--data @file</code>, and <code class="flag">--query key=value</code> adds a query parameter, so no API field is out of reach.</p>
+<h2 id="paca-account">paca account<a class="anchor" href="#paca-account" aria-label="Link to this section">#</a></h2>
+<p>Open the account pages of the web app. <a href="/docs/cli/commands/account/">Arguments and flags of paca account</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca account open [page]</code></td>
+<td>Open an account page in the browser</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-admin">paca admin<a class="anchor" href="#paca-admin" aria-label="Link to this section">#</a></h2>
+<p>Administer the workspace. <a href="/docs/cli/commands/admin/">Arguments and flags of paca admin</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca admin agent avatar remove &lt;agent&gt;</code></td>
+<td>Remove its picture</td>
+</tr>
+<tr>
+<td><code>paca admin agent avatar set &lt;agent&gt; &lt;file&gt;</code></td>
+<td>Set a global agent&#39;s picture</td>
+</tr>
+<tr>
+<td><code>paca admin agent create</code></td>
+<td>Create a global agent</td>
+</tr>
+<tr>
+<td><code>paca admin agent delete &lt;agent&gt;</code></td>
+<td>Delete one</td>
+</tr>
+<tr>
+<td><code>paca admin agent edit &lt;agent&gt;</code></td>
+<td>Change one</td>
+</tr>
+<tr>
+<td><code>paca admin agent env add &lt;agent&gt;</code></td>
+<td>Add one</td>
+</tr>
+<tr>
+<td><code>paca admin agent env edit &lt;agent&gt; &lt;var&gt;</code></td>
+<td>Change one</td>
+</tr>
+<tr>
+<td><code>paca admin agent env list &lt;agent&gt;</code></td>
+<td>Environment variables</td>
+</tr>
+<tr>
+<td><code>paca admin agent env remove &lt;agent&gt; &lt;var&gt;</code></td>
+<td>Remove one</td>
+</tr>
+<tr>
+<td><code>paca admin agent list</code></td>
+<td>List global agents</td>
+</tr>
+<tr>
+<td><code>paca admin agent mcp-server add &lt;agent&gt;</code></td>
+<td>Add one</td>
+</tr>
+<tr>
+<td><code>paca admin agent mcp-server edit &lt;agent&gt; &lt;server&gt;</code></td>
+<td>Change one</td>
+</tr>
+<tr>
+<td><code>paca admin agent mcp-server list &lt;agent&gt;</code></td>
+<td>MCP servers</td>
+</tr>
+<tr>
+<td><code>paca admin agent mcp-server remove &lt;agent&gt; &lt;server&gt;</code></td>
+<td>Remove one</td>
+</tr>
+<tr>
+<td><code>paca admin agent roles &lt;agent&gt;</code></td>
+<td>Its global roles</td>
+</tr>
+<tr>
+<td><code>paca admin agent set-roles &lt;agent&gt;</code></td>
+<td>Replace them</td>
+</tr>
+<tr>
+<td><code>paca admin agent skill add &lt;agent&gt;</code></td>
+<td>Add one</td>
+</tr>
+<tr>
+<td><code>paca admin agent skill edit &lt;agent&gt; &lt;skill&gt;</code></td>
+<td>Change one</td>
+</tr>
+<tr>
+<td><code>paca admin agent skill list &lt;agent&gt;</code></td>
+<td>Skills</td>
+</tr>
+<tr>
+<td><code>paca admin agent skill remove &lt;agent&gt; &lt;skill&gt;</code></td>
+<td>Remove one</td>
+</tr>
+<tr>
+<td><code>paca admin agent status &lt;agent&gt;</code></td>
+<td>Whether its bridge is connected</td>
+</tr>
+<tr>
+<td><code>paca admin agent view &lt;agent&gt;</code></td>
+<td>Show a global agent</td>
+</tr>
+<tr>
+<td><code>paca admin git identity complete</code></td>
+<td>Finish it</td>
+</tr>
+<tr>
+<td><code>paca admin git identity delete &lt;identity&gt;</code></td>
+<td>Remove one</td>
+</tr>
+<tr>
+<td><code>paca admin git identity list</code></td>
+<td>Workspace Git connections</td>
+</tr>
+<tr>
+<td><code>paca admin git identity setup</code></td>
+<td>Start a connection</td>
+</tr>
+<tr>
+<td><code>paca admin git provider list</code></td>
+<td>Git providers</td>
+</tr>
+<tr>
+<td><code>paca admin notification health</code></td>
+<td>Push delivery health</td>
+</tr>
+<tr>
+<td><code>paca admin oauth redirects reset</code></td>
+<td>Back to the server&#39;s defaults</td>
+</tr>
+<tr>
+<td><code>paca admin oauth redirects set</code></td>
+<td>Replace them</td>
+</tr>
+<tr>
+<td><code>paca admin oauth redirects view</code></td>
+<td>Allowed OAuth redirect URIs</td>
+</tr>
+<tr>
+<td><code>paca admin plugin delete &lt;plugin&gt;</code></td>
+<td>Uninstall</td>
+</tr>
+<tr>
+<td><code>paca admin plugin edit &lt;plugin&gt;</code></td>
+<td>Enable, disable or change</td>
+</tr>
+<tr>
+<td><code>paca admin plugin extension-settings</code></td>
+<td>Order a plugin&#39;s extensions</td>
+</tr>
+<tr>
+<td><code>paca admin plugin install</code></td>
+<td>Install from the marketplace</td>
+</tr>
+<tr>
+<td><code>paca admin plugin install-manifest</code></td>
+<td>Install from a manifest</td>
+</tr>
+<tr>
+<td><code>paca admin plugin marketplace</code></td>
+<td>Plugins you can install</td>
+</tr>
+<tr>
+<td><code>paca admin plugin upgrade &lt;plugin&gt;</code></td>
+<td>Upgrade</td>
+</tr>
+<tr>
+<td><code>paca admin role actions</code></td>
+<td>Actions a role can grant</td>
+</tr>
+<tr>
+<td><code>paca admin role attributes</code></td>
+<td>Attributes a condition can use</td>
+</tr>
+<tr>
+<td><code>paca admin role create</code></td>
+<td>Create a role</td>
+</tr>
+<tr>
+<td><code>paca admin role delete &lt;role&gt;</code></td>
+<td>Delete a role</td>
+</tr>
+<tr>
+<td><code>paca admin role edit &lt;role&gt;</code></td>
+<td>Replace a role</td>
+</tr>
+<tr>
+<td><code>paca admin role list</code></td>
+<td>List global roles</td>
+</tr>
+<tr>
+<td><code>paca admin role set-default &lt;role&gt;</code></td>
+<td>Give it to new users</td>
+</tr>
+<tr>
+<td><code>paca admin role simulate</code></td>
+<td>What a policy would allow</td>
+</tr>
+<tr>
+<td><code>paca admin role validate</code></td>
+<td>Check a policy</td>
+</tr>
+<tr>
+<td><code>paca admin role view &lt;role&gt;</code></td>
+<td>Show a role</td>
+</tr>
+<tr>
+<td><code>paca admin security set</code></td>
+<td>Replace the sign-in policy (--data)</td>
+</tr>
+<tr>
+<td><code>paca admin security view</code></td>
+<td>Sign-in policy</td>
+</tr>
+<tr>
+<td><code>paca admin service-account avatar remove &lt;account&gt;</code></td>
+<td>Remove its picture</td>
+</tr>
+<tr>
+<td><code>paca admin service-account avatar set &lt;account&gt; &lt;file&gt;</code></td>
+<td>Set a service account&#39;s picture</td>
+</tr>
+<tr>
+<td><code>paca admin service-account create</code></td>
+<td>Create one</td>
+</tr>
+<tr>
+<td><code>paca admin service-account delete &lt;account&gt;</code></td>
+<td>Delete one</td>
+</tr>
+<tr>
+<td><code>paca admin service-account edit &lt;account&gt;</code></td>
+<td>Change one</td>
+</tr>
+<tr>
+<td><code>paca admin service-account list</code></td>
+<td>List service accounts</td>
+</tr>
+<tr>
+<td><code>paca admin service-account roles &lt;account&gt;</code></td>
+<td>Its roles</td>
+</tr>
+<tr>
+<td><code>paca admin service-account set-roles &lt;account&gt;</code></td>
+<td>Replace them</td>
+</tr>
+<tr>
+<td><code>paca admin service-account view &lt;account&gt;</code></td>
+<td>Show one</td>
+</tr>
+<tr>
+<td><code>paca admin settings edit</code></td>
+<td>Change workspace settings</td>
+</tr>
+<tr>
+<td><code>paca admin settings favicon remove</code></td>
+<td>Remove the favicon</td>
+</tr>
+<tr>
+<td><code>paca admin settings favicon set &lt;file&gt;</code></td>
+<td>Set the workspace favicon</td>
+</tr>
+<tr>
+<td><code>paca admin settings logo remove</code></td>
+<td>Remove the logo</td>
+</tr>
+<tr>
+<td><code>paca admin settings logo set &lt;file&gt;</code></td>
+<td>Set the workspace logo</td>
+</tr>
+<tr>
+<td><code>paca admin sso create</code></td>
+<td>Add a provider</td>
+</tr>
+<tr>
+<td><code>paca admin sso delete &lt;provider&gt;</code></td>
+<td>Remove a provider</td>
+</tr>
+<tr>
+<td><code>paca admin sso edit &lt;provider&gt;</code></td>
+<td>Replace a provider</td>
+</tr>
+<tr>
+<td><code>paca admin sso list</code></td>
+<td>Single sign-on providers</td>
+</tr>
+<tr>
+<td><code>paca admin user create</code></td>
+<td>Create a user</td>
+</tr>
+<tr>
+<td><code>paca admin user delete &lt;user&gt;</code></td>
+<td>Delete a user</td>
+</tr>
+<tr>
+<td><code>paca admin user edit &lt;user&gt;</code></td>
+<td>Change a user</td>
+</tr>
+<tr>
+<td><code>paca admin user list</code></td>
+<td>List users</td>
+</tr>
+<tr>
+<td><code>paca admin user networks &lt;user&gt;</code></td>
+<td>Networks a user may sign in from</td>
+</tr>
+<tr>
+<td><code>paca admin user reset-mfa &lt;user&gt;</code></td>
+<td>Remove a user&#39;s second factors</td>
+</tr>
+<tr>
+<td><code>paca admin user reset-password &lt;user&gt;</code></td>
+<td>Set a user&#39;s password</td>
+</tr>
+<tr>
+<td><code>paca admin user roles &lt;user&gt;</code></td>
+<td>Roles of a user</td>
+</tr>
+<tr>
+<td><code>paca admin user scroll</code></td>
+<td>List users by cursor</td>
+</tr>
+<tr>
+<td><code>paca admin user set-networks &lt;user&gt;</code></td>
+<td>Replace them</td>
+</tr>
+<tr>
+<td><code>paca admin user set-roles &lt;user&gt;</code></td>
+<td>Replace them</td>
+</tr>
+<tr>
+<td><code>paca admin user view &lt;user&gt;</code></td>
+<td>Show a user</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-agent">paca agent<a class="anchor" href="#paca-agent" aria-label="Link to this section">#</a></h2>
+<p>Agents. <a href="/docs/cli/commands/agent/">Arguments and flags of paca agent</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca agent activity &lt;agent&gt;</code></td>
+<td>What an agent did</td>
+</tr>
+<tr>
+<td><code>paca agent auth &lt;provider&gt;</code></td>
+<td>Sign a coding CLI in with your account instead of an API key</td>
+</tr>
+<tr>
+<td><code>paca agent avatar remove &lt;agent&gt;</code></td>
+<td>Remove an agent&#39;s picture</td>
+</tr>
+<tr>
+<td><code>paca agent avatar set &lt;agent&gt; &lt;file&gt;</code></td>
+<td>Set an agent&#39;s picture</td>
+</tr>
+<tr>
+<td><code>paca agent bridge [&lt;agent-id&gt;]</code></td>
+<td>Connect agents to a coding CLI on this computer</td>
+</tr>
+<tr>
+<td><code>paca agent cli-login verify &lt;agent&gt;</code></td>
+<td>Check a CLI agent&#39;s login</td>
+</tr>
+<tr>
+<td><code>paca agent create</code></td>
+<td>Create an agent</td>
+</tr>
+<tr>
+<td><code>paca agent delete &lt;agent&gt;</code></td>
+<td>Delete an agent</td>
+</tr>
+<tr>
+<td><code>paca agent edit &lt;agent&gt;</code></td>
+<td>Change an agent</td>
+</tr>
+<tr>
+<td><code>paca agent env add &lt;agent&gt;</code></td>
+<td>Add a variable</td>
+</tr>
+<tr>
+<td><code>paca agent env edit &lt;agent&gt; &lt;var&gt;</code></td>
+<td>Change a variable</td>
+</tr>
+<tr>
+<td><code>paca agent env list &lt;agent&gt;</code></td>
+<td>Environment variables of an agent</td>
+</tr>
+<tr>
+<td><code>paca agent env remove &lt;agent&gt; &lt;var&gt;</code></td>
+<td>Remove a variable</td>
+</tr>
+<tr>
+<td><code>paca agent git identity access &lt;agent&gt;</code></td>
+<td>Give the identity access to an owner</td>
+</tr>
+<tr>
+<td><code>paca agent git identity delete &lt;agent&gt;</code></td>
+<td>Remove the Git identity</td>
+</tr>
+<tr>
+<td><code>paca agent git identity setup &lt;agent&gt;</code></td>
+<td>Start setting up a Git identity</td>
+</tr>
+<tr>
+<td><code>paca agent git identity view &lt;agent&gt;</code></td>
+<td>The agent&#39;s Git identity</td>
+</tr>
+<tr>
+<td><code>paca agent git trigger set &lt;agent&gt; &lt;kind&gt;</code></td>
+<td>Turn a Git trigger on or off</td>
+</tr>
+<tr>
+<td><code>paca agent git triggers &lt;agent&gt;</code></td>
+<td>Git events that start the agent</td>
+</tr>
+<tr>
+<td><code>paca agent list</code></td>
+<td>List project agents</td>
+</tr>
+<tr>
+<td><code>paca agent login &lt;agent&gt;</code></td>
+<td>Sign this computer in as an agent that runs on it</td>
+</tr>
+<tr>
+<td><code>paca agent mcp-server add &lt;agent&gt;</code></td>
+<td>Add an MCP server</td>
+</tr>
+<tr>
+<td><code>paca agent mcp-server edit &lt;agent&gt; &lt;server&gt;</code></td>
+<td>Change an MCP server</td>
+</tr>
+<tr>
+<td><code>paca agent mcp-server list &lt;agent&gt;</code></td>
+<td>MCP servers of an agent</td>
+</tr>
+<tr>
+<td><code>paca agent mcp-server remove &lt;agent&gt; &lt;server&gt;</code></td>
+<td>Remove an MCP server</td>
+</tr>
+<tr>
+<td><code>paca agent skill add &lt;agent&gt;</code></td>
+<td>Add a skill</td>
+</tr>
+<tr>
+<td><code>paca agent skill edit &lt;agent&gt; &lt;skill&gt;</code></td>
+<td>Change a skill</td>
+</tr>
+<tr>
+<td><code>paca agent skill list &lt;agent&gt;</code></td>
+<td>Skills of an agent</td>
+</tr>
+<tr>
+<td><code>paca agent skill remove &lt;agent&gt; &lt;skill&gt;</code></td>
+<td>Remove a skill</td>
+</tr>
+<tr>
+<td><code>paca agent status &lt;agent&gt;</code></td>
+<td>Whether an ACP agent&#39;s bridge is connected</td>
+</tr>
+<tr>
+<td><code>paca agent view &lt;agent&gt;</code></td>
+<td>Show an agent</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-annotation">paca annotation<a class="anchor" href="#paca-annotation" aria-label="Link to this section">#</a></h2>
+<p>Page annotations. <a href="/docs/cli/commands/annotation/">Arguments and flags of paca annotation</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca annotation comment &lt;environment&gt; &lt;port&gt; &lt;annotation&gt;</code></td>
+<td>Comment on an annotation</td>
+</tr>
+<tr>
+<td><code>paca annotation create-task &lt;environment&gt; &lt;port&gt; &lt;annotation&gt;</code></td>
+<td>Turn it into a task</td>
+</tr>
+<tr>
+<td><code>paca annotation list</code></td>
+<td>Annotations of the project</td>
+</tr>
+<tr>
+<td><code>paca annotation port create &lt;environment&gt; &lt;port&gt;</code></td>
+<td>Annotate a page</td>
+</tr>
+<tr>
+<td><code>paca annotation port list &lt;environment&gt; &lt;port&gt;</code></td>
+<td>Annotations of a preview</td>
+</tr>
+<tr>
+<td><code>paca annotation port view &lt;environment&gt; &lt;port&gt; &lt;annotation&gt;</code></td>
+<td>Show an annotation</td>
+</tr>
+<tr>
+<td><code>paca annotation reopen &lt;environment&gt; &lt;port&gt; &lt;annotation&gt;</code></td>
+<td>Reopen it</td>
+</tr>
+<tr>
+<td><code>paca annotation resolve &lt;environment&gt; &lt;port&gt; &lt;annotation&gt;</code></td>
+<td>Resolve it</td>
+</tr>
+<tr>
+<td><code>paca annotation screenshot url &lt;environment&gt; &lt;port&gt; &lt;annotation&gt;</code></td>
+<td>Link to the screenshot</td>
+</tr>
+<tr>
+<td><code>paca annotation view &lt;annotation&gt;</code></td>
+<td>Show an annotation</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-api">paca api<a class="anchor" href="#paca-api" aria-label="Link to this section">#</a></h2>
+<p>Call any API endpoint. <a href="/docs/cli/commands/api/">Arguments and flags of paca api</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca api &lt;METHOD&gt; &lt;path&gt;</code></td>
+<td>Call any API endpoint</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-auth">paca auth<a class="anchor" href="#paca-auth" aria-label="Link to this section">#</a></h2>
+<p>Sign in and out. <a href="/docs/cli/commands/auth/">Arguments and flags of paca auth</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca auth login</code></td>
+<td>Sign in to a Paca server</td>
+</tr>
+<tr>
+<td><code>paca auth logout</code></td>
+<td>Forget the sign-in and revoke it at the server</td>
+</tr>
+<tr>
+<td><code>paca auth status</code></td>
+<td>Show who you are signed in as</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-automation">paca automation<a class="anchor" href="#paca-automation" aria-label="Link to this section">#</a></h2>
+<p>Automations. <a href="/docs/cli/commands/automation/">Arguments and flags of paca automation</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca automation activate &lt;automation&gt;</code></td>
+<td>Turn an automation on</td>
+</tr>
+<tr>
+<td><code>paca automation create</code></td>
+<td>Create an automation</td>
+</tr>
+<tr>
+<td><code>paca automation deactivate &lt;automation&gt;</code></td>
+<td>Turn an automation off</td>
+</tr>
+<tr>
+<td><code>paca automation delete &lt;automation&gt;</code></td>
+<td>Delete an automation</td>
+</tr>
+<tr>
+<td><code>paca automation dependencies</code></td>
+<td>Which automations trigger which</td>
+</tr>
+<tr>
+<td><code>paca automation edge add &lt;automation&gt;</code></td>
+<td>Connect two nodes</td>
+</tr>
+<tr>
+<td><code>paca automation edge remove &lt;automation&gt; &lt;edge&gt;</code></td>
+<td>Disconnect two nodes</td>
+</tr>
+<tr>
+<td><code>paca automation edit &lt;automation&gt;</code></td>
+<td>Rename an automation</td>
+</tr>
+<tr>
+<td><code>paca automation list</code></td>
+<td>List automations</td>
+</tr>
+<tr>
+<td><code>paca automation node add &lt;automation&gt;</code></td>
+<td>Add a node</td>
+</tr>
+<tr>
+<td><code>paca automation node edit &lt;automation&gt; &lt;node&gt;</code></td>
+<td>Change a node</td>
+</tr>
+<tr>
+<td><code>paca automation node remove &lt;automation&gt; &lt;node&gt;</code></td>
+<td>Remove a node</td>
+</tr>
+<tr>
+<td><code>paca automation node webhook-token &lt;automation&gt; &lt;node&gt;</code></td>
+<td>New webhook token of a node</td>
+</tr>
+<tr>
+<td><code>paca automation node-types</code></td>
+<td>Node types plugins add</td>
+</tr>
+<tr>
+<td><code>paca automation runs &lt;automation&gt;</code></td>
+<td>Runs of an automation</td>
+</tr>
+<tr>
+<td><code>paca automation steps &lt;automation&gt; &lt;run&gt;</code></td>
+<td>Steps of a run</td>
+</tr>
+<tr>
+<td><code>paca automation view &lt;automation&gt;</code></td>
+<td>Show an automation with its graph</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-bundle">paca bundle<a class="anchor" href="#paca-bundle" aria-label="Link to this section">#</a></h2>
+<p>Export and import agents and automations. <a href="/docs/cli/commands/bundle/">Arguments and flags of paca bundle</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca bundle apply &lt;file&gt;</code></td>
+<td>Import a bundle into the project</td>
+</tr>
+<tr>
+<td><code>paca bundle export</code></td>
+<td>Export agents and automations as a configuration bundle</td>
+</tr>
+<tr>
+<td><code>paca bundle preview &lt;file&gt;</code></td>
+<td>Show what importing a bundle would do</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-catalog">paca catalog<a class="anchor" href="#paca-catalog" aria-label="Link to this section">#</a></h2>
+<p>Models and skills. <a href="/docs/cli/commands/catalog/">Arguments and flags of paca catalog</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca catalog llm-models</code></td>
+<td>Models agents can use</td>
+</tr>
+<tr>
+<td><code>paca catalog skill-templates</code></td>
+<td>Skills an agent can start from</td>
+</tr>
+<tr>
+<td><code>paca catalog skills</code></td>
+<td>Skills for coding CLIs</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-chat">paca chat<a class="anchor" href="#paca-chat" aria-label="Link to this section">#</a></h2>
+<p>Chat with project agents. <a href="/docs/cli/commands/chat/">Arguments and flags of paca chat</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca chat list &lt;agent&gt;</code></td>
+<td>Your chats with an agent</td>
+</tr>
+<tr>
+<td><code>paca chat resolve-agent</code></td>
+<td>Which agent would answer a message</td>
+</tr>
+<tr>
+<td><code>paca chat send &lt;agent&gt; &lt;session&gt;</code></td>
+<td>Send a message in a chat</td>
+</tr>
+<tr>
+<td><code>paca chat start &lt;agent&gt;</code></td>
+<td>Start a chat with an agent</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-config">paca config<a class="anchor" href="#paca-config" aria-label="Link to this section">#</a></h2>
+<p>Settings of the CLI. <a href="/docs/cli/commands/config/">Arguments and flags of paca config</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca config get &lt;server|project&gt;</code></td>
+<td>Show a saved setting</td>
+</tr>
+<tr>
+<td><code>paca config set &lt;server|project&gt; &lt;value&gt;</code></td>
+<td>Save a setting</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-conversation">paca conversation<a class="anchor" href="#paca-conversation" aria-label="Link to this section">#</a></h2>
+<p>Agent conversations. <a href="/docs/cli/commands/conversation/">Arguments and flags of paca conversation</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca conversation delete &lt;conversation&gt;</code></td>
+<td>Delete a conversation</td>
+</tr>
+<tr>
+<td><code>paca conversation events &lt;conversation&gt;</code></td>
+<td>Messages and tool calls</td>
+</tr>
+<tr>
+<td><code>paca conversation keep-alive &lt;conversation&gt;</code></td>
+<td>Keep its sandbox running</td>
+</tr>
+<tr>
+<td><code>paca conversation list</code></td>
+<td>List conversations</td>
+</tr>
+<tr>
+<td><code>paca conversation pause &lt;conversation&gt;</code></td>
+<td>Interrupt the current turn</td>
+</tr>
+<tr>
+<td><code>paca conversation rename &lt;conversation&gt;</code></td>
+<td>Rename a conversation</td>
+</tr>
+<tr>
+<td><code>paca conversation retry &lt;conversation&gt;</code></td>
+<td>Run a failed conversation again</td>
+</tr>
+<tr>
+<td><code>paca conversation send &lt;conversation&gt;</code></td>
+<td>Reply in a conversation</td>
+</tr>
+<tr>
+<td><code>paca conversation stop &lt;conversation&gt;</code></td>
+<td>Stop a conversation</td>
+</tr>
+<tr>
+<td><code>paca conversation view &lt;conversation&gt;</code></td>
+<td>Show a conversation</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-doc">paca doc<a class="anchor" href="#paca-doc" aria-label="Link to this section">#</a></h2>
+<p>Documents. <a href="/docs/cli/commands/doc/">Arguments and flags of paca doc</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca doc activity &lt;doc&gt;</code></td>
+<td>Comments and history of a document</td>
+</tr>
+<tr>
+<td><code>paca doc batch</code></td>
+<td>Read several documents</td>
+</tr>
+<tr>
+<td><code>paca doc changes</code></td>
+<td>What changed since a cursor</td>
+</tr>
+<tr>
+<td><code>paca doc comment add &lt;doc&gt;</code></td>
+<td>Comment on a document</td>
+</tr>
+<tr>
+<td><code>paca doc comment delete &lt;doc&gt; &lt;comment&gt;</code></td>
+<td>Delete a comment</td>
+</tr>
+<tr>
+<td><code>paca doc comment edit &lt;doc&gt; &lt;comment&gt;</code></td>
+<td>Change a comment</td>
+</tr>
+<tr>
+<td><code>paca doc create</code></td>
+<td>Create a document</td>
+</tr>
+<tr>
+<td><code>paca doc delete &lt;doc&gt;</code></td>
+<td>Delete a document</td>
+</tr>
+<tr>
+<td><code>paca doc edit &lt;doc&gt;</code></td>
+<td>Replace text in a document, keeping the rest as it is</td>
+</tr>
+<tr>
+<td><code>paca doc export &lt;doc&gt;</code></td>
+<td>The document as a Markdown file</td>
+</tr>
+<tr>
+<td><code>paca doc folder create</code></td>
+<td>Create a folder</td>
+</tr>
+<tr>
+<td><code>paca doc folder delete &lt;folder&gt;</code></td>
+<td>Delete a folder</td>
+</tr>
+<tr>
+<td><code>paca doc folder edit &lt;folder&gt;</code></td>
+<td>Rename or move a folder</td>
+</tr>
+<tr>
+<td><code>paca doc folder list</code></td>
+<td>List folders</td>
+</tr>
+<tr>
+<td><code>paca doc folder path &lt;folder&gt;</code></td>
+<td>A folder and its parents</td>
+</tr>
+<tr>
+<td><code>paca doc grep &lt;pattern&gt;</code></td>
+<td>Find lines in the project&#39;s documents (needs Node.js)</td>
+</tr>
+<tr>
+<td><code>paca doc history list &lt;doc&gt;</code></td>
+<td>Versions of a document</td>
+</tr>
+<tr>
+<td><code>paca doc history view &lt;doc&gt; &lt;snapshot&gt;</code></td>
+<td>Show a version</td>
+</tr>
+<tr>
+<td><code>paca doc image delete &lt;doc&gt; &lt;file&gt;</code></td>
+<td>Delete a document&#39;s file</td>
+</tr>
+<tr>
+<td><code>paca doc image upload &lt;doc&gt; &lt;file&gt;</code></td>
+<td>Upload a file that belongs to a document</td>
+</tr>
+<tr>
+<td><code>paca doc image url &lt;doc&gt; &lt;file&gt;</code></td>
+<td>A link to a document&#39;s file</td>
+</tr>
+<tr>
+<td><code>paca doc list</code></td>
+<td>List documents</td>
+</tr>
+<tr>
+<td><code>paca doc pull</code></td>
+<td>Mirror the project&#39;s documents to Markdown files (needs Node.js)</td>
+</tr>
+<tr>
+<td><code>paca doc push &lt;file&gt;</code></td>
+<td>Write a repository file to a document (needs Node.js)</td>
+</tr>
+<tr>
+<td><code>paca doc read &lt;doc&gt;</code></td>
+<td>Print a document as Markdown</td>
+</tr>
+<tr>
+<td><code>paca doc search</code></td>
+<td>Search documents</td>
+</tr>
+<tr>
+<td><code>paca doc set &lt;doc&gt;</code></td>
+<td>Rename, move or lock a document</td>
+</tr>
+<tr>
+<td><code>paca doc view &lt;doc&gt;</code></td>
+<td>Show a document&#39;s details</td>
+</tr>
+<tr>
+<td><code>paca doc write &lt;path&gt;</code></td>
+<td>Create or replace the document at a path from Markdown</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-environment">paca environment<a class="anchor" href="#paca-environment" aria-label="Link to this section">#</a></h2>
+<p>Sandbox environments. <a href="/docs/cli/commands/environment/">Arguments and flags of paca environment</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca environment browse &lt;environment&gt;</code></td>
+<td>List a directory</td>
+</tr>
+<tr>
+<td><code>paca environment cli-login verify &lt;environment&gt;</code></td>
+<td>Check a coding CLI&#39;s login</td>
+</tr>
+<tr>
+<td><code>paca environment config</code></td>
+<td>Preview domain and SSH host</td>
+</tr>
+<tr>
+<td><code>paca environment create</code></td>
+<td>Create an environment</td>
+</tr>
+<tr>
+<td><code>paca environment delete &lt;environment&gt;</code></td>
+<td>Delete an environment</td>
+</tr>
+<tr>
+<td><code>paca environment edit &lt;environment&gt;</code></td>
+<td>Change an environment</td>
+</tr>
+<tr>
+<td><code>paca environment folder add &lt;environment&gt;</code></td>
+<td>Add a folder</td>
+</tr>
+<tr>
+<td><code>paca environment folder list &lt;environment&gt;</code></td>
+<td>Working folders</td>
+</tr>
+<tr>
+<td><code>paca environment folder remove &lt;environment&gt; &lt;folder&gt;</code></td>
+<td>Remove a folder</td>
+</tr>
+<tr>
+<td><code>paca environment keep-alive &lt;environment&gt;</code></td>
+<td>Keep it running</td>
+</tr>
+<tr>
+<td><code>paca environment list</code></td>
+<td>List environments</td>
+</tr>
+<tr>
+<td><code>paca environment port add &lt;environment&gt;</code></td>
+<td>Forward a port</td>
+</tr>
+<tr>
+<td><code>paca environment port list &lt;environment&gt;</code></td>
+<td>Forwarded ports</td>
+</tr>
+<tr>
+<td><code>paca environment port remove &lt;environment&gt; &lt;port&gt;</code></td>
+<td>Stop forwarding</td>
+</tr>
+<tr>
+<td><code>paca environment port resolve</code></td>
+<td>What a preview address points to</td>
+</tr>
+<tr>
+<td><code>paca environment port view &lt;environment&gt; &lt;port&gt;</code></td>
+<td>Show a port forward</td>
+</tr>
+<tr>
+<td><code>paca environment restart &lt;environment&gt;</code></td>
+<td>Restart it</td>
+</tr>
+<tr>
+<td><code>paca environment ssh-key add &lt;environment&gt;</code></td>
+<td>Add a public key</td>
+</tr>
+<tr>
+<td><code>paca environment ssh-key list &lt;environment&gt;</code></td>
+<td>SSH keys</td>
+</tr>
+<tr>
+<td><code>paca environment ssh-key remove &lt;environment&gt; &lt;sshkey&gt;</code></td>
+<td>Remove a key</td>
+</tr>
+<tr>
+<td><code>paca environment start &lt;environment&gt;</code></td>
+<td>Start it</td>
+</tr>
+<tr>
+<td><code>paca environment stop &lt;environment&gt;</code></td>
+<td>Stop it</td>
+</tr>
+<tr>
+<td><code>paca environment view &lt;environment&gt;</code></td>
+<td>Show an environment</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-export">paca export<a class="anchor" href="#paca-export" aria-label="Link to this section">#</a></h2>
+<p>Project exports. <a href="/docs/cli/commands/export/">Arguments and flags of paca export</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca export download &lt;export&gt;</code></td>
+<td>Download it (use -o)</td>
+</tr>
+<tr>
+<td><code>paca export list</code></td>
+<td>List exports</td>
+</tr>
+<tr>
+<td><code>paca export request</code></td>
+<td>Ask for a project export</td>
+</tr>
+<tr>
+<td><code>paca export view &lt;export&gt;</code></td>
+<td>Show an export</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-field">paca field<a class="anchor" href="#paca-field" aria-label="Link to this section">#</a></h2>
+<p>Custom fields. <a href="/docs/cli/commands/field/">Arguments and flags of paca field</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca field create</code></td>
+<td>Create a custom field</td>
+</tr>
+<tr>
+<td><code>paca field delete &lt;field&gt;</code></td>
+<td>Delete a custom field</td>
+</tr>
+<tr>
+<td><code>paca field edit &lt;field&gt;</code></td>
+<td>Change a custom field</td>
+</tr>
+<tr>
+<td><code>paca field list</code></td>
+<td>List custom fields</td>
+</tr>
+<tr>
+<td><code>paca field view &lt;field&gt;</code></td>
+<td>Show a custom field</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-file">paca file<a class="anchor" href="#paca-file" aria-label="Link to this section">#</a></h2>
+<p>Project files. <a href="/docs/cli/commands/file/">Arguments and flags of paca file</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca file download &lt;file&gt;</code></td>
+<td>Save a file (--output, else its name)</td>
+</tr>
+<tr>
+<td><code>paca file edit &lt;node&gt;</code></td>
+<td>Rename or move (--move with --parent)</td>
+</tr>
+<tr>
+<td><code>paca file list</code></td>
+<td>List project files</td>
+</tr>
+<tr>
+<td><code>paca file mkdir</code></td>
+<td>Create a folder</td>
+</tr>
+<tr>
+<td><code>paca file opened &lt;node&gt;</code></td>
+<td>Record that you opened a file</td>
+</tr>
+<tr>
+<td><code>paca file path &lt;node&gt;</code></td>
+<td>A file and its parents</td>
+</tr>
+<tr>
+<td><code>paca file purge &lt;node&gt;</code></td>
+<td>Delete for good</td>
+</tr>
+<tr>
+<td><code>paca file recent</code></td>
+<td>Recently opened files</td>
+</tr>
+<tr>
+<td><code>paca file relations &lt;node&gt;</code></td>
+<td>Where a file is used</td>
+</tr>
+<tr>
+<td><code>paca file restore &lt;node&gt;</code></td>
+<td>Restore from the trash</td>
+</tr>
+<tr>
+<td><code>paca file star &lt;node&gt;</code></td>
+<td>Star or unstar</td>
+</tr>
+<tr>
+<td><code>paca file starred</code></td>
+<td>Starred files</td>
+</tr>
+<tr>
+<td><code>paca file trash &lt;node&gt;</code></td>
+<td>Move a file to the trash</td>
+</tr>
+<tr>
+<td><code>paca file trashed</code></td>
+<td>Files in the trash</td>
+</tr>
+<tr>
+<td><code>paca file upload &lt;file&gt;...</code></td>
+<td>Upload files to the project</td>
+</tr>
+<tr>
+<td><code>paca file url &lt;node&gt;</code></td>
+<td>A download link</td>
+</tr>
+<tr>
+<td><code>paca file view &lt;node&gt;</code></td>
+<td>Show a file or folder</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-git">paca git<a class="anchor" href="#paca-git" aria-label="Link to this section">#</a></h2>
+<p>Git. <a href="/docs/cli/commands/git/">Arguments and flags of paca git</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca git access begin</code></td>
+<td>Ask for access to an owner</td>
+</tr>
+<tr>
+<td><code>paca git access complete</code></td>
+<td>Finish asking</td>
+</tr>
+<tr>
+<td><code>paca git connection complete</code></td>
+<td>Finish connecting</td>
+</tr>
+<tr>
+<td><code>paca git connection delete &lt;identity&gt;</code></td>
+<td>Remove a connection</td>
+</tr>
+<tr>
+<td><code>paca git connection list</code></td>
+<td>Connections of the project</td>
+</tr>
+<tr>
+<td><code>paca git connection repos &lt;identity&gt;</code></td>
+<td>Repositories a connection can see</td>
+</tr>
+<tr>
+<td><code>paca git connection setup</code></td>
+<td>Start connecting a provider</td>
+</tr>
+<tr>
+<td><code>paca git provider list</code></td>
+<td>Git providers you can link</td>
+</tr>
+<tr>
+<td><code>paca git runs</code></td>
+<td>Agent runs started by Git events</td>
+</tr>
+<tr>
+<td><code>paca git settings set</code></td>
+<td>Change them</td>
+</tr>
+<tr>
+<td><code>paca git settings view</code></td>
+<td>Git automation settings</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-global-chat">paca global-chat<a class="anchor" href="#paca-global-chat" aria-label="Link to this section">#</a></h2>
+<p>Chat with global agents. <a href="/docs/cli/commands/global-chat/">Arguments and flags of paca global-chat</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca global-chat agents</code></td>
+<td>Global agents you can pick</td>
+</tr>
+<tr>
+<td><code>paca global-chat conversations</code></td>
+<td>Your conversations</td>
+</tr>
+<tr>
+<td><code>paca global-chat delete &lt;conversation&gt;</code></td>
+<td>Delete a conversation</td>
+</tr>
+<tr>
+<td><code>paca global-chat events &lt;conversation&gt;</code></td>
+<td>Messages and tool calls</td>
+</tr>
+<tr>
+<td><code>paca global-chat keep-alive &lt;conversation&gt;</code></td>
+<td>Keep its sandbox running</td>
+</tr>
+<tr>
+<td><code>paca global-chat list &lt;agent&gt;</code></td>
+<td>Your chats with a global agent</td>
+</tr>
+<tr>
+<td><code>paca global-chat pause &lt;conversation&gt;</code></td>
+<td>Interrupt the current turn</td>
+</tr>
+<tr>
+<td><code>paca global-chat rename &lt;conversation&gt;</code></td>
+<td>Rename a conversation</td>
+</tr>
+<tr>
+<td><code>paca global-chat reply &lt;conversation&gt;</code></td>
+<td>Reply in a conversation</td>
+</tr>
+<tr>
+<td><code>paca global-chat resolve-agent</code></td>
+<td>Which agent would answer a message</td>
+</tr>
+<tr>
+<td><code>paca global-chat send &lt;session&gt;</code></td>
+<td>Send a message</td>
+</tr>
+<tr>
+<td><code>paca global-chat start &lt;agent&gt;</code></td>
+<td>Start a chat</td>
+</tr>
+<tr>
+<td><code>paca global-chat stop &lt;conversation&gt;</code></td>
+<td>Stop a conversation</td>
+</tr>
+<tr>
+<td><code>paca global-chat view &lt;conversation&gt;</code></td>
+<td>Show a conversation</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-initiative">paca initiative<a class="anchor" href="#paca-initiative" aria-label="Link to this section">#</a></h2>
+<p>Initiatives. <a href="/docs/cli/commands/initiative/">Arguments and flags of paca initiative</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca initiative create</code></td>
+<td>Create an initiative</td>
+</tr>
+<tr>
+<td><code>paca initiative delete &lt;initiative&gt;</code></td>
+<td>Delete an initiative</td>
+</tr>
+<tr>
+<td><code>paca initiative edit &lt;initiative&gt;</code></td>
+<td>Change an initiative</td>
+</tr>
+<tr>
+<td><code>paca initiative list</code></td>
+<td>List initiatives</td>
+</tr>
+<tr>
+<td><code>paca initiative project add &lt;initiative&gt; &lt;project&gt;</code></td>
+<td>Add a project</td>
+</tr>
+<tr>
+<td><code>paca initiative project remove &lt;initiative&gt; &lt;project&gt;</code></td>
+<td>Remove a project</td>
+</tr>
+<tr>
+<td><code>paca initiative task add &lt;initiative&gt; &lt;project&gt; &lt;task&gt;</code></td>
+<td>Add a task</td>
+</tr>
+<tr>
+<td><code>paca initiative task remove &lt;initiative&gt; &lt;id&gt;</code></td>
+<td>Remove a task</td>
+</tr>
+<tr>
+<td><code>paca initiative tasks &lt;initiative&gt;</code></td>
+<td>Tasks of an initiative</td>
+</tr>
+<tr>
+<td><code>paca initiative view &lt;initiative&gt;</code></td>
+<td>Show an initiative</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-issue">paca issue<a class="anchor" href="#paca-issue" aria-label="Link to this section">#</a></h2>
+<p>Issues at the Git provider. <a href="/docs/cli/commands/issue/">Arguments and flags of paca issue</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca issue list &lt;repo&gt;</code></td>
+<td>Issues at the provider</td>
+</tr>
+<tr>
+<td><code>paca issue view &lt;repo&gt; &lt;number&gt;</code></td>
+<td>Show an issue</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-mcp">paca mcp<a class="anchor" href="#paca-mcp" aria-label="Link to this section">#</a></h2>
+<p>Run the Paca MCP server with the CLI&#39;s sign-in. <a href="/docs/cli/commands/mcp/">Arguments and flags of paca mcp</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca mcp</code></td>
+<td>Run the Paca MCP server with the CLI&#39;s sign-in</td>
+</tr>
+<tr>
+<td><code>paca mcp call &lt;tool&gt;</code></td>
+<td>Call one MCP tool</td>
+</tr>
+<tr>
+<td><code>paca mcp tools</code></td>
+<td>List the MCP tools, plugins&#39; included</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-member">paca member<a class="anchor" href="#paca-member" aria-label="Link to this section">#</a></h2>
+<p>Project members. <a href="/docs/cli/commands/member/">Arguments and flags of paca member</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca member add</code></td>
+<td>Add a user, agent or service account</td>
+</tr>
+<tr>
+<td><code>paca member check</code></td>
+<td>Check whether you may do something</td>
+</tr>
+<tr>
+<td><code>paca member edit &lt;member&gt;</code></td>
+<td>Change a member&#39;s description</td>
+</tr>
+<tr>
+<td><code>paca member list</code></td>
+<td>List project members</td>
+</tr>
+<tr>
+<td><code>paca member permissions</code></td>
+<td>Your permissions in the project</td>
+</tr>
+<tr>
+<td><code>paca member remove &lt;member&gt;</code></td>
+<td>Remove a member</td>
+</tr>
+<tr>
+<td><code>paca member roles &lt;member&gt;</code></td>
+<td>Roles of a member</td>
+</tr>
+<tr>
+<td><code>paca member set-roles &lt;member&gt;</code></td>
+<td>Replace the roles of a member</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-notification">paca notification<a class="anchor" href="#paca-notification" aria-label="Link to this section">#</a></h2>
+<p>Notifications. <a href="/docs/cli/commands/notification/">Arguments and flags of paca notification</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca notification dnd</code></td>
+<td>Do not disturb</td>
+</tr>
+<tr>
+<td><code>paca notification list</code></td>
+<td>Your notifications</td>
+</tr>
+<tr>
+<td><code>paca notification read &lt;notification&gt;</code></td>
+<td>Mark one as read</td>
+</tr>
+<tr>
+<td><code>paca notification read-all</code></td>
+<td>Mark all as read</td>
+</tr>
+<tr>
+<td><code>paca notification set</code></td>
+<td>Change a preference</td>
+</tr>
+<tr>
+<td><code>paca notification settings</code></td>
+<td>Push notification settings</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-plugin">paca plugin<a class="anchor" href="#paca-plugin" aria-label="Link to this section">#</a></h2>
+<p>Plugins. <a href="/docs/cli/commands/plugin/">Arguments and flags of paca plugin</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca plugin list</code></td>
+<td>Enabled plugins</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-pr">paca pr<a class="anchor" href="#paca-pr" aria-label="Link to this section">#</a></h2>
+<p>Pull and merge requests. <a href="/docs/cli/commands/pr/">Arguments and flags of paca pr</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca pr approve &lt;repo&gt; &lt;number&gt;</code></td>
+<td>Approve</td>
+</tr>
+<tr>
+<td><code>paca pr check-logs &lt;repo&gt; &lt;check&gt;</code></td>
+<td>Log of a check</td>
+</tr>
+<tr>
+<td><code>paca pr checks &lt;repo&gt;</code></td>
+<td>Checks of a ref</td>
+</tr>
+<tr>
+<td><code>paca pr diff &lt;repo&gt; &lt;number&gt;</code></td>
+<td>The diff</td>
+</tr>
+<tr>
+<td><code>paca pr edit &lt;repo&gt; &lt;number&gt;</code></td>
+<td>Change a pull request</td>
+</tr>
+<tr>
+<td><code>paca pr files &lt;repo&gt; &lt;number&gt;</code></td>
+<td>Changed files</td>
+</tr>
+<tr>
+<td><code>paca pr merge &lt;repo&gt; &lt;number&gt;</code></td>
+<td>Merge</td>
+</tr>
+<tr>
+<td><code>paca pr open &lt;repo&gt;</code></td>
+<td>Open a pull request</td>
+</tr>
+<tr>
+<td><code>paca pr reply &lt;repo&gt; &lt;number&gt; &lt;thread&gt;</code></td>
+<td>Reply to a thread</td>
+</tr>
+<tr>
+<td><code>paca pr request-review &lt;repo&gt; &lt;number&gt;</code></td>
+<td>Ask for reviews</td>
+</tr>
+<tr>
+<td><code>paca pr rerun &lt;repo&gt;</code></td>
+<td>Run checks again</td>
+</tr>
+<tr>
+<td><code>paca pr resolve &lt;repo&gt; &lt;number&gt; &lt;thread&gt;</code></td>
+<td>Resolve or reopen a thread</td>
+</tr>
+<tr>
+<td><code>paca pr review &lt;repo&gt; &lt;number&gt;</code></td>
+<td>Submit a review</td>
+</tr>
+<tr>
+<td><code>paca pr reviews &lt;repo&gt; &lt;number&gt;</code></td>
+<td>Reviews</td>
+</tr>
+<tr>
+<td><code>paca pr threads &lt;repo&gt; &lt;number&gt;</code></td>
+<td>Review threads</td>
+</tr>
+<tr>
+<td><code>paca pr view &lt;repo&gt; &lt;number&gt;</code></td>
+<td>Show a pull request</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-profile">paca profile<a class="anchor" href="#paca-profile" aria-label="Link to this section">#</a></h2>
+<p>Your profile. <a href="/docs/cli/commands/profile/">Arguments and flags of paca profile</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca profile avatar remove</code></td>
+<td>Remove your picture</td>
+</tr>
+<tr>
+<td><code>paca profile avatar set &lt;file&gt;</code></td>
+<td>Set your picture</td>
+</tr>
+<tr>
+<td><code>paca profile edit</code></td>
+<td>Change your name or email</td>
+</tr>
+<tr>
+<td><code>paca profile permissions</code></td>
+<td>Your global permissions</td>
+</tr>
+<tr>
+<td><code>paca profile view</code></td>
+<td>Who you are</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-project">paca project<a class="anchor" href="#paca-project" aria-label="Link to this section">#</a></h2>
+<p>Projects. <a href="/docs/cli/commands/project/">Arguments and flags of paca project</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca project activity [project]</code></td>
+<td>What happened in a project</td>
+</tr>
+<tr>
+<td><code>paca project avatar remove [project]</code></td>
+<td>Remove a project&#39;s picture</td>
+</tr>
+<tr>
+<td><code>paca project avatar set &lt;file&gt;</code></td>
+<td>Set the project&#39;s picture</td>
+</tr>
+<tr>
+<td><code>paca project create</code></td>
+<td>Create a project</td>
+</tr>
+<tr>
+<td><code>paca project delete [project]</code></td>
+<td>Delete a project</td>
+</tr>
+<tr>
+<td><code>paca project edit [project]</code></td>
+<td>Change a project</td>
+</tr>
+<tr>
+<td><code>paca project jev set [project]</code></td>
+<td>Configure the project&#39;s Jev model</td>
+</tr>
+<tr>
+<td><code>paca project jev test [project]</code></td>
+<td>Test the project&#39;s Jev model</td>
+</tr>
+<tr>
+<td><code>paca project list</code></td>
+<td>List projects</td>
+</tr>
+<tr>
+<td><code>paca project stats</code></td>
+<td>Task counts across projects</td>
+</tr>
+<tr>
+<td><code>paca project trend</code></td>
+<td>Created and completed tasks over time</td>
+</tr>
+<tr>
+<td><code>paca project view [project]</code></td>
+<td>Show a project</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-repo">paca repo<a class="anchor" href="#paca-repo" aria-label="Link to this section">#</a></h2>
+<p>Linked repositories. <a href="/docs/cli/commands/repo/">Arguments and flags of paca repo</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca repo assign &lt;repo&gt; &lt;kind&gt; &lt;number&gt;</code></td>
+<td>Set assignees</td>
+</tr>
+<tr>
+<td><code>paca repo clone &lt;repo&gt; [directory]</code></td>
+<td>Clone a linked repository</td>
+</tr>
+<tr>
+<td><code>paca repo comment &lt;repo&gt; &lt;kind&gt; &lt;number&gt;</code></td>
+<td>Comment</td>
+</tr>
+<tr>
+<td><code>paca repo comments &lt;repo&gt; &lt;kind&gt; &lt;number&gt;</code></td>
+<td>Comments (kind: issue or change_request)</td>
+</tr>
+<tr>
+<td><code>paca repo credential read &lt;repo&gt;</code></td>
+<td>A short-lived read credential</td>
+</tr>
+<tr>
+<td><code>paca repo credential write &lt;repo&gt;</code></td>
+<td>A short-lived push credential</td>
+</tr>
+<tr>
+<td><code>paca repo edit &lt;repo&gt;</code></td>
+<td>Change its description</td>
+</tr>
+<tr>
+<td><code>paca repo file &lt;repo&gt;</code></td>
+<td>Read a file of the repository</td>
+</tr>
+<tr>
+<td><code>paca repo label &lt;repo&gt; &lt;kind&gt; &lt;number&gt;</code></td>
+<td>Add labels</td>
+</tr>
+<tr>
+<td><code>paca repo link</code></td>
+<td>Link a repository</td>
+</tr>
+<tr>
+<td><code>paca repo list</code></td>
+<td>Linked repositories</td>
+</tr>
+<tr>
+<td><code>paca repo reconnect &lt;repo&gt;</code></td>
+<td>Use another connection</td>
+</tr>
+<tr>
+<td><code>paca repo search &lt;repo&gt;</code></td>
+<td>Search the code</td>
+</tr>
+<tr>
+<td><code>paca repo unlink &lt;repo&gt;</code></td>
+<td>Unlink a repository</td>
+</tr>
+<tr>
+<td><code>paca repo webhook &lt;repo&gt;</code></td>
+<td>Register its webhook</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-role">paca role<a class="anchor" href="#paca-role" aria-label="Link to this section">#</a></h2>
+<p>Roles. <a href="/docs/cli/commands/role/">Arguments and flags of paca role</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca role actions</code></td>
+<td>Actions a project role can grant</td>
+</tr>
+<tr>
+<td><code>paca role attributes</code></td>
+<td>Attributes a condition can use</td>
+</tr>
+<tr>
+<td><code>paca role create</code></td>
+<td>Create a role</td>
+</tr>
+<tr>
+<td><code>paca role delete &lt;role&gt;</code></td>
+<td>Delete a role</td>
+</tr>
+<tr>
+<td><code>paca role edit &lt;role&gt;</code></td>
+<td>Replace a role</td>
+</tr>
+<tr>
+<td><code>paca role list</code></td>
+<td>List project roles</td>
+</tr>
+<tr>
+<td><code>paca role simulate</code></td>
+<td>What a policy would allow</td>
+</tr>
+<tr>
+<td><code>paca role validate</code></td>
+<td>Check a policy</td>
+</tr>
+<tr>
+<td><code>paca role view &lt;role&gt;</code></td>
+<td>Show a role</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-search">paca search<a class="anchor" href="#paca-search" aria-label="Link to this section">#</a></h2>
+<p>Search projects, tasks and documents. <a href="/docs/cli/commands/search/">Arguments and flags of paca search</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca search</code></td>
+<td>Search projects, tasks and documents</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-self">paca self<a class="anchor" href="#paca-self" aria-label="Link to this section">#</a></h2>
+<p>What the signed-in agent can see. <a href="/docs/cli/commands/self/">Arguments and flags of paca self</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca self conversation &lt;conversation&gt;</code></td>
+<td>A conversation the agent can read</td>
+</tr>
+<tr>
+<td><code>paca self events &lt;conversation&gt;</code></td>
+<td>Its messages</td>
+</tr>
+<tr>
+<td><code>paca self permissions</code></td>
+<td>The signed-in agent&#39;s global permissions</td>
+</tr>
+<tr>
+<td><code>paca self projects</code></td>
+<td>Projects the signed-in agent is in</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-server">paca server<a class="anchor" href="#paca-server" aria-label="Link to this section">#</a></h2>
+<p>About the server. <a href="/docs/cli/commands/server/">Arguments and flags of paca server</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca server branding</code></td>
+<td>Workspace name and colours</td>
+</tr>
+<tr>
+<td><code>paca server health</code></td>
+<td>Whether the server is up</td>
+</tr>
+<tr>
+<td><code>paca server releases</code></td>
+<td>Release notes</td>
+</tr>
+<tr>
+<td><code>paca server version</code></td>
+<td>Server version and updates</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-sprint">paca sprint<a class="anchor" href="#paca-sprint" aria-label="Link to this section">#</a></h2>
+<p>Sprints. <a href="/docs/cli/commands/sprint/">Arguments and flags of paca sprint</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca sprint complete &lt;sprint&gt;</code></td>
+<td>Complete a sprint</td>
+</tr>
+<tr>
+<td><code>paca sprint create</code></td>
+<td>Create a sprint</td>
+</tr>
+<tr>
+<td><code>paca sprint delete &lt;sprint&gt;</code></td>
+<td>Delete a sprint</td>
+</tr>
+<tr>
+<td><code>paca sprint edit &lt;sprint&gt;</code></td>
+<td>Change a sprint</td>
+</tr>
+<tr>
+<td><code>paca sprint list</code></td>
+<td>List sprints</td>
+</tr>
+<tr>
+<td><code>paca sprint view &lt;sprint&gt;</code></td>
+<td>Show a sprint</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-status">paca status<a class="anchor" href="#paca-status" aria-label="Link to this section">#</a></h2>
+<p>Task statuses. <a href="/docs/cli/commands/status/">Arguments and flags of paca status</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca status create</code></td>
+<td>Create a status</td>
+</tr>
+<tr>
+<td><code>paca status delete &lt;status&gt;</code></td>
+<td>Delete a status</td>
+</tr>
+<tr>
+<td><code>paca status edit &lt;status&gt;</code></td>
+<td>Change a status</td>
+</tr>
+<tr>
+<td><code>paca status list</code></td>
+<td>List task statuses</td>
+</tr>
+<tr>
+<td><code>paca status reorder</code></td>
+<td>Set the order of statuses</td>
+</tr>
+<tr>
+<td><code>paca status set-default &lt;status&gt;</code></td>
+<td>Make a status the default</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-task">paca task<a class="anchor" href="#paca-task" aria-label="Link to this section">#</a></h2>
+<p>Tasks. <a href="/docs/cli/commands/task/">Arguments and flags of paca task</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca task activity &lt;task&gt;</code></td>
+<td>Comments and history of a task</td>
+</tr>
+<tr>
+<td><code>paca task attach &lt;task&gt; &lt;file&gt;...</code></td>
+<td>Attach files to a task</td>
+</tr>
+<tr>
+<td><code>paca task attachment delete &lt;task&gt; &lt;attachment&gt;</code></td>
+<td>Delete an attachment</td>
+</tr>
+<tr>
+<td><code>paca task attachment download &lt;task&gt; &lt;attachment&gt;</code></td>
+<td>Save a task attachment to a file (--output, else its name)</td>
+</tr>
+<tr>
+<td><code>paca task attachment list &lt;task&gt;</code></td>
+<td>Files attached to a task</td>
+</tr>
+<tr>
+<td><code>paca task attachment read &lt;task&gt; &lt;attachment&gt;</code></td>
+<td>Print an attachment</td>
+</tr>
+<tr>
+<td><code>paca task attachment url &lt;task&gt; &lt;attachment&gt;</code></td>
+<td>A download link</td>
+</tr>
+<tr>
+<td><code>paca task attachment view &lt;task&gt; &lt;attachment&gt;</code></td>
+<td>Show an attachment</td>
+</tr>
+<tr>
+<td><code>paca task board</code></td>
+<td>Tasks as a view groups them</td>
+</tr>
+<tr>
+<td><code>paca task bulk-delete</code></td>
+<td>Delete several tasks</td>
+</tr>
+<tr>
+<td><code>paca task bulk-edit</code></td>
+<td>Change several tasks</td>
+</tr>
+<tr>
+<td><code>paca task columns</code></td>
+<td>List the columns a board has by assignee, reporter, tags or a custom field</td>
+</tr>
+<tr>
+<td><code>paca task comment add &lt;task&gt;</code></td>
+<td>Comment on a task</td>
+</tr>
+<tr>
+<td><code>paca task comment delete &lt;task&gt; &lt;comment&gt;</code></td>
+<td>Delete a comment</td>
+</tr>
+<tr>
+<td><code>paca task comment edit &lt;task&gt; &lt;comment&gt;</code></td>
+<td>Change a comment</td>
+</tr>
+<tr>
+<td><code>paca task count</code></td>
+<td>Count tasks</td>
+</tr>
+<tr>
+<td><code>paca task create</code></td>
+<td>Create a task</td>
+</tr>
+<tr>
+<td><code>paca task delete &lt;task&gt;</code></td>
+<td>Delete a task</td>
+</tr>
+<tr>
+<td><code>paca task edit &lt;task&gt;</code></td>
+<td>Change a task (&quot;none&quot; clears a field)</td>
+</tr>
+<tr>
+<td><code>paca task git create-branch &lt;task&gt;</code></td>
+<td>Create a branch for a task</td>
+</tr>
+<tr>
+<td><code>paca task git link-branch &lt;task&gt;</code></td>
+<td>Link a branch</td>
+</tr>
+<tr>
+<td><code>paca task git link-pr &lt;task&gt;</code></td>
+<td>Link a pull request</td>
+</tr>
+<tr>
+<td><code>paca task git unlink-branch &lt;task&gt;</code></td>
+<td>Unlink a branch</td>
+</tr>
+<tr>
+<td><code>paca task git unlink-pr &lt;task&gt; &lt;number&gt;</code></td>
+<td>Unlink a pull request</td>
+</tr>
+<tr>
+<td><code>paca task git view &lt;task&gt;</code></td>
+<td>Pull requests and branches of a task</td>
+</tr>
+<tr>
+<td><code>paca task initiatives &lt;task&gt;</code></td>
+<td>Initiatives a task belongs to</td>
+</tr>
+<tr>
+<td><code>paca task key &lt;key&gt;</code></td>
+<td>Show a task by its key, in any project</td>
+</tr>
+<tr>
+<td><code>paca task link add &lt;task&gt;</code></td>
+<td>Link a task to another</td>
+</tr>
+<tr>
+<td><code>paca task link all</code></td>
+<td>Every link between tasks of the project</td>
+</tr>
+<tr>
+<td><code>paca task link list &lt;task&gt;</code></td>
+<td>Links of a task</td>
+</tr>
+<tr>
+<td><code>paca task link remove &lt;task&gt; &lt;link&gt;</code></td>
+<td>Remove a link</td>
+</tr>
+<tr>
+<td><code>paca task list</code></td>
+<td>List tasks</td>
+</tr>
+<tr>
+<td><code>paca task mine</code></td>
+<td>Tasks assigned to you, in every project</td>
+</tr>
+<tr>
+<td><code>paca task number &lt;number&gt;</code></td>
+<td>Show a task by its number</td>
+</tr>
+<tr>
+<td><code>paca task tags</code></td>
+<td>List the tags in use</td>
+</tr>
+<tr>
+<td><code>paca task view &lt;task&gt;</code></td>
+<td>Show a task (id, number or KEY-12)</td>
+</tr>
+<tr>
+<td><code>paca task waiting</code></td>
+<td>Tasks waiting on you</td>
+</tr>
+<tr>
+<td><code>paca task write-with-ai &lt;task&gt;</code></td>
+<td>Ask an agent to write the description</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-type">paca type<a class="anchor" href="#paca-type" aria-label="Link to this section">#</a></h2>
+<p>Task types. <a href="/docs/cli/commands/type/">Arguments and flags of paca type</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca type create</code></td>
+<td>Create a task type</td>
+</tr>
+<tr>
+<td><code>paca type delete &lt;tasktype&gt;</code></td>
+<td>Delete a task type</td>
+</tr>
+<tr>
+<td><code>paca type edit &lt;tasktype&gt;</code></td>
+<td>Change a task type</td>
+</tr>
+<tr>
+<td><code>paca type list</code></td>
+<td>List task types</td>
+</tr>
+<tr>
+<td><code>paca type set-default &lt;tasktype&gt;</code></td>
+<td>Make a task type the default</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-view">paca view<a class="anchor" href="#paca-view" aria-label="Link to this section">#</a></h2>
+<p>Views. <a href="/docs/cli/commands/view/">Arguments and flags of paca view</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca view bulk-move &lt;view&gt;</code></td>
+<td>Move several tasks</td>
+</tr>
+<tr>
+<td><code>paca view config reset &lt;view&gt;</code></td>
+<td>Drop your own settings of a view</td>
+</tr>
+<tr>
+<td><code>paca view config set &lt;view&gt;</code></td>
+<td>Save your own settings of a view</td>
+</tr>
+<tr>
+<td><code>paca view create</code></td>
+<td>Create a view</td>
+</tr>
+<tr>
+<td><code>paca view delete &lt;view&gt;</code></td>
+<td>Delete a view</td>
+</tr>
+<tr>
+<td><code>paca view edit &lt;view&gt;</code></td>
+<td>Change a view</td>
+</tr>
+<tr>
+<td><code>paca view list</code></td>
+<td>List views</td>
+</tr>
+<tr>
+<td><code>paca view move &lt;view&gt; &lt;task&gt;</code></td>
+<td>Move a task</td>
+</tr>
+<tr>
+<td><code>paca view positions &lt;view&gt;</code></td>
+<td>Manual task order of a view</td>
+</tr>
+<tr>
+<td><code>paca view reorder</code></td>
+<td>Set the order of views</td>
+</tr>
+<tr>
+<td><code>paca view view &lt;view&gt;</code></td>
+<td>Show a view</td>
+</tr>
+</tbody></table></div>
+<h2 id="paca-workspace-file">paca workspace-file<a class="anchor" href="#paca-workspace-file" aria-label="Link to this section">#</a></h2>
+<p>Workspace files. <a href="/docs/cli/commands/workspace-file/">Arguments and flags of paca workspace-file</a>.</p>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>paca workspace-file download &lt;file&gt;</code></td>
+<td>Save a file (--output, else its name)</td>
+</tr>
+<tr>
+<td><code>paca workspace-file edit &lt;node&gt;</code></td>
+<td>Rename or move</td>
+</tr>
+<tr>
+<td><code>paca workspace-file list</code></td>
+<td>List workspace files</td>
+</tr>
+<tr>
+<td><code>paca workspace-file mkdir</code></td>
+<td>Create a folder</td>
+</tr>
+<tr>
+<td><code>paca workspace-file opened &lt;node&gt;</code></td>
+<td>Record that you opened a file</td>
+</tr>
+<tr>
+<td><code>paca workspace-file path &lt;node&gt;</code></td>
+<td>A file and its parents</td>
+</tr>
+<tr>
+<td><code>paca workspace-file purge &lt;node&gt;</code></td>
+<td>Delete for good</td>
+</tr>
+<tr>
+<td><code>paca workspace-file recent</code></td>
+<td>Recently opened files</td>
+</tr>
+<tr>
+<td><code>paca workspace-file relations &lt;node&gt;</code></td>
+<td>Where a file is used</td>
+</tr>
+<tr>
+<td><code>paca workspace-file restore &lt;node&gt;</code></td>
+<td>Restore from the trash</td>
+</tr>
+<tr>
+<td><code>paca workspace-file roots</code></td>
+<td>The file areas you can see</td>
+</tr>
+<tr>
+<td><code>paca workspace-file star &lt;node&gt;</code></td>
+<td>Star or unstar</td>
+</tr>
+<tr>
+<td><code>paca workspace-file starred</code></td>
+<td>Starred files</td>
+</tr>
+<tr>
+<td><code>paca workspace-file trash &lt;node&gt;</code></td>
+<td>Move to the trash</td>
+</tr>
+<tr>
+<td><code>paca workspace-file trashed</code></td>
+<td>Files in the trash</td>
+</tr>
+<tr>
+<td><code>paca workspace-file upload &lt;file&gt;...</code></td>
+<td>Upload files to the workspace</td>
+</tr>
+<tr>
+<td><code>paca workspace-file url &lt;node&gt;</code></td>
+<td>A download link</td>
+</tr>
+<tr>
+<td><code>paca workspace-file view &lt;node&gt;</code></td>
+<td>Show a file or folder</td>
+</tr>
+</tbody></table></div>
+      </article>
+      <p class="docs-meta">
+        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <a href="/docs/cli/commands.md">View as Markdown</a>
+        <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/cli/commands.md" target="_blank" rel="noopener">Edit on GitHub</a>
+      </p>
+      <nav class="docs-pager" aria-label="Previous and next page"><a class="pager-prev" href="/docs/cli/scripting/"><span>Previous</span>Scripting and CI</a><a class="pager-next" href="/docs/cli/commands/account/"><span>Next</span>paca account</a></nav>
+    </main>
+    <aside class="docs-toc"><nav aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li class="toc-2"><a href="#flags-every-command-takes">Flags every command takes</a></li><li class="toc-2"><a href="#paca-account">paca account</a></li><li class="toc-2"><a href="#paca-admin">paca admin</a></li><li class="toc-2"><a href="#paca-agent">paca agent</a></li><li class="toc-2"><a href="#paca-annotation">paca annotation</a></li><li class="toc-2"><a href="#paca-api">paca api</a></li><li class="toc-2"><a href="#paca-auth">paca auth</a></li><li class="toc-2"><a href="#paca-automation">paca automation</a></li><li class="toc-2"><a href="#paca-bundle">paca bundle</a></li><li class="toc-2"><a href="#paca-catalog">paca catalog</a></li><li class="toc-2"><a href="#paca-chat">paca chat</a></li><li class="toc-2"><a href="#paca-config">paca config</a></li><li class="toc-2"><a href="#paca-conversation">paca conversation</a></li><li class="toc-2"><a href="#paca-doc">paca doc</a></li><li class="toc-2"><a href="#paca-environment">paca environment</a></li><li class="toc-2"><a href="#paca-export">paca export</a></li><li class="toc-2"><a href="#paca-field">paca field</a></li><li class="toc-2"><a href="#paca-file">paca file</a></li><li class="toc-2"><a href="#paca-git">paca git</a></li><li class="toc-2"><a href="#paca-global-chat">paca global-chat</a></li><li class="toc-2"><a href="#paca-initiative">paca initiative</a></li><li class="toc-2"><a href="#paca-issue">paca issue</a></li><li class="toc-2"><a href="#paca-mcp">paca mcp</a></li><li class="toc-2"><a href="#paca-member">paca member</a></li><li class="toc-2"><a href="#paca-notification">paca notification</a></li><li class="toc-2"><a href="#paca-plugin">paca plugin</a></li><li class="toc-2"><a href="#paca-pr">paca pr</a></li><li class="toc-2"><a href="#paca-profile">paca profile</a></li><li class="toc-2"><a href="#paca-project">paca project</a></li><li class="toc-2"><a href="#paca-repo">paca repo</a></li><li class="toc-2"><a href="#paca-role">paca role</a></li><li class="toc-2"><a href="#paca-search">paca search</a></li><li class="toc-2"><a href="#paca-self">paca self</a></li><li class="toc-2"><a href="#paca-server">paca server</a></li><li class="toc-2"><a href="#paca-sprint">paca sprint</a></li><li class="toc-2"><a href="#paca-status">paca status</a></li><li class="toc-2"><a href="#paca-task">paca task</a></li><li class="toc-2"><a href="#paca-type">paca type</a></li><li class="toc-2"><a href="#paca-view">paca view</a></li><li class="toc-2"><a href="#paca-workspace-file">paca workspace-file</a></li></ul></nav></aside>
+  </div>
+
+  <footer class="footer night">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Paca</span>
+          </a>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
+        </div>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
+        <nav class="footer-col" aria-label="Documentation">
+          <h3>Docs</h3>
+          <a href="/docs/">All docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/cli/">Command line</a>
+          <a href="/docs/plugin-sdk/">Plugin SDK</a>
+          <a href="/docs/mcp-server/">MCP server</a>
+          <a href="/docs/agent-skills/">Agent skills</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h3>Community</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<!-- Generated from /docs/troubleshooting.md by .github/scripts/build-docs.mjs. Edit the Markdown, then run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Troubleshoot Paca | Docs</title>
+  <meta name="description" content="Fix common Paca problems, including an API that will not start, sign-in loops, CLI and OAuth errors, an agent bridge that stays offline and missing webhooks." />
+  <link rel="canonical" href="https://paca-ai.org/docs/troubleshooting/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="The Paca contributors" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta property="og:title" content="Troubleshoot Paca | Docs" />
+  <meta property="og:description" content="Fix common Paca problems, including an API that will not start, sign-in loops, CLI and OAuth errors, an agent bridge that stays offline and missing webhooks." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paca" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paca-ai.org/docs/troubleshooting/" />
+  <meta property="og:image" content="https://paca-ai.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
+  <meta property="article:modified_time" content="2026-12-25" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Troubleshoot Paca | Docs" />
+  <meta name="twitter:description" content="Fix common Paca problems, including an API that will not start, sign-in loops, CLI and OAuth errors, an agent bridge that stays offline and missing webhooks." />
+  <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
+  <link rel="alternate" type="text/markdown" href="/docs/troubleshooting.md" title="This page as Markdown" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable project summary" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/paca-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/paca-logo-192.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paca-ai.org/#org",
+      "name": "Paca",
+      "url": "https://paca-ai.org/",
+      "logo": "https://paca-ai.org/assets/paca-logo-512.png"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paca-ai.org/docs/troubleshooting/#article",
+      "url": "https://paca-ai.org/docs/troubleshooting/",
+      "mainEntityOfPage": "https://paca-ai.org/docs/troubleshooting/",
+      "headline": "Troubleshoot Paca",
+      "name": "Troubleshoot Paca",
+      "description": "Fix common Paca problems, including an API that will not start, sign-in loops, CLI and OAuth errors, an agent bridge that stays offline and missing webhooks.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-25",
+      "image": "https://paca-ai.org/assets/og-image.png",
+      "author": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "publisher": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "isPartOf": {
+        "@id": "https://paca-ai.org/#website"
+      },
+      "about": {
+        "@id": "https://paca-ai.org/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paca-ai.org/docs/troubleshooting/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Paca",
+          "item": "https://paca-ai.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://paca-ai.org/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Self-hosting",
+          "item": "https://paca-ai.org/docs/install/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Troubleshooting",
+          "item": "https://paca-ai.org/docs/troubleshooting/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://paca-ai.org/docs/troubleshooting/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why won't the API start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the log for the named setting. Common causes are a missing JWT_SECRET, ADMIN_PASSWORD or INTERNAL_API_KEY, or OAuth turned on with a plain http PUBLIC_URL on a real host, or an OAUTH_HMAC_SECRET shorter than 32 bytes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does signing in send me back to the sign-in page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Over plain http, the browser drops a secure cookie. Serve Paca over HTTPS, or set COOKIE_SECURE=false if it really is plain http."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my browser warn about the certificate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You reach Paca by IP address or a private name, so Caddy signed the certificate itself. Use a public domain to get a Let's Encrypt certificate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does paca auth login fail with an OAuth error?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The server has OAuth off, usually because it is plain http. Sign in with an API key instead: paca auth login --server \u003curl> --with-api-key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do the CLI's exit codes mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2 is a conflict, 3 means the server is unreachable and 4 means you are not signed in. See scripting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my agent show as not connected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "paca agent bridge must be running on the computer. Run it again and read its output. If the sign-in was removed under Connected apps or a new bridge token was generated, run paca agent login again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can't my agent or API key do something?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 403 means none of the account's roles allows the action. See roles and permissions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why don't pull requests show up on tasks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The repository must be linked to the project, and the branch name or title must contain the task key. Check that the platform can reach PUBLIC_URL, or set GIT_WEBHOOK_PUBLIC_URL, and look for a webhook warning on the repository under Settings → Git."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is live updating not working behind my proxy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The proxy must pass WebSocket connections and keep the Host header. If it rewrites it, or the web app is on another origin, add that origin to CORS_ORIGINS."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/docs.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top" class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="nav night docs-header" id="nav">
+    <div class="docs-bar">
+      <div class="docs-brand">
+        <a class="brand" href="/" aria-label="Paca home">
+          <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+          <span class="brand-name">Paca</span>
+        </a>
+        <a class="docs-word" href="/docs/">Docs</a>
+      </div>
+      <div class="docs-search">
+        <label class="sr-only" for="docs-q">Search the docs</label>
+        <input id="docs-q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results" aria-autocomplete="list" />
+        <kbd aria-hidden="true">Ctrl K</kbd>
+        <ul id="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <div class="docs-actions">
+        <a class="docs-gh" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener" aria-label="Paca on GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Paca-AI/paca</span>
+          <span class="docs-stars" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        </a>
+        <a class="btn btn-lime btn-sm docs-install" href="/docs/install/">Install</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Pages menu" aria-expanded="false" aria-controls="docs-side">
+          <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="docs-tabs" aria-label="Documentation sections">
+      <ul><li><a href="/docs/">Guide</a></li><li><a href="/docs/install/" aria-current="true">Self-hosting</a></li><li><a href="/docs/agents/">AI agents</a></li><li><a href="/docs/cli/">CLI</a></li><li><a href="/docs/plugin-sdk/">Plugin SDK</a></li></ul>
+    </nav>
+  </header>
+  <div class="docs">
+    <aside class="docs-side" id="docs-side">
+      <nav aria-label="Self-hosting pages">
+<div class="docs-group"><p>Deploy</p><ul><li><a href="/docs/install/">Install</a></li><li><a href="/docs/kubernetes/">Kubernetes (Helm)</a></li><li><a href="/docs/configuration/">Configuration</a></li></ul></div>
+<div class="docs-group"><p>Operate</p><ul><li><a href="/docs/upgrade-and-backup/">Upgrades and backups</a></li><li><a href="/docs/troubleshooting/" aria-current="page">Troubleshooting</a></li></ul></div>
+      </nav>
+      <ul class="docs-side-links">
+        <li><a href="/">paca-ai.org</a></li>
+        <li><a href="/docs/install/">Install Paca</a></li>
+        <li><a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </aside>
+    <main class="docs-main" id="content">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Paca</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/install/">Self-hosting</a></li><li aria-current="page">Troubleshooting</li></ol></nav>
+      <article class="prose">
+        <div class="page-head">
+          <h1>Troubleshoot Paca</h1>
+          <button class="copy-page" type="button" data-md="/docs/troubleshooting.md" title="Copy this page as Markdown">Copy page</button>
+        </div>
+<p>Start with the logs of the service that fails:</p>
+<div class="code"><pre><code>docker compose logs --tail 100 api</code></pre><button class="copy-btn" type="button" data-copy="docker compose logs --tail 100 api"><span class="copy-label">Copy</span></button></div>
+<h2 id="questions">Questions<a class="anchor" href="#questions" aria-label="Link to this section">#</a></h2>
+<h3 id="why-wont-the-api-start">Why won&#39;t the API start?<a class="anchor" href="#why-wont-the-api-start" aria-label="Link to this section">#</a></h3>
+<p>Check the log for the named setting. Common causes are a missing <code>JWT_SECRET</code>, <code>ADMIN_PASSWORD</code> or <code>INTERNAL_API_KEY</code>, or OAuth turned on with a plain http <code>PUBLIC_URL</code> on a real host, or an <code>OAUTH_HMAC_SECRET</code> shorter than 32 bytes.</p>
+<h3 id="why-does-signing-in-send-me-back-to-the-sign-in-page">Why does signing in send me back to the sign-in page?<a class="anchor" href="#why-does-signing-in-send-me-back-to-the-sign-in-page" aria-label="Link to this section">#</a></h3>
+<p>Over plain http, the browser drops a secure cookie. Serve Paca over HTTPS, or set <code>COOKIE_SECURE=false</code> if it really is plain http.</p>
+<h3 id="why-does-my-browser-warn-about-the-certificate">Why does my browser warn about the certificate?<a class="anchor" href="#why-does-my-browser-warn-about-the-certificate" aria-label="Link to this section">#</a></h3>
+<p>You reach Paca by IP address or a private name, so Caddy signed the certificate itself. Use a public domain to get a Let&#39;s Encrypt certificate.</p>
+<h3 id="why-does-paca-auth-login-fail-with-an-oauth-error">Why does <code>paca auth login</code> fail with an OAuth error?<a class="anchor" href="#why-does-paca-auth-login-fail-with-an-oauth-error" aria-label="Link to this section">#</a></h3>
+<p>The server has OAuth off, usually because it is plain http. Sign in with an API key instead: <code>paca auth login --server &lt;url&gt; --with-api-key</code>.</p>
+<h3 id="what-do-the-clis-exit-codes-mean">What do the CLI&#39;s exit codes mean?<a class="anchor" href="#what-do-the-clis-exit-codes-mean" aria-label="Link to this section">#</a></h3>
+<p><code>2</code> is a conflict, <code>3</code> means the server is unreachable and <code>4</code> means you are not signed in. See <a href="/docs/cli/scripting/">scripting</a>.</p>
+<h3 id="why-does-my-agent-show-as-not-connected">Why does my agent show as not connected?<a class="anchor" href="#why-does-my-agent-show-as-not-connected" aria-label="Link to this section">#</a></h3>
+<p><code>paca agent bridge</code> must be running on the computer. Run it again and read its output. If the sign-in was removed under <strong>Connected apps</strong> or a new bridge token was generated, run <code>paca agent login</code> again.</p>
+<h3 id="why-cant-my-agent-or-api-key-do-something">Why can&#39;t my agent or API key do something?<a class="anchor" href="#why-cant-my-agent-or-api-key-do-something" aria-label="Link to this section">#</a></h3>
+<p>A <code>403</code> means none of the account&#39;s roles allows the action. See <a href="/docs/roles-and-permissions/">roles and permissions</a>.</p>
+<h3 id="why-dont-pull-requests-show-up-on-tasks">Why don&#39;t pull requests show up on tasks?<a class="anchor" href="#why-dont-pull-requests-show-up-on-tasks" aria-label="Link to this section">#</a></h3>
+<p>The repository must be linked to the project, and the branch name or title must contain the task key. Check that the platform can reach <code>PUBLIC_URL</code>, or set <code>GIT_WEBHOOK_PUBLIC_URL</code>, and look for a webhook warning on the repository under <strong>Settings → Git</strong>.</p>
+<h3 id="why-is-live-updating-not-working-behind-my-proxy">Why is live updating not working behind my proxy?<a class="anchor" href="#why-is-live-updating-not-working-behind-my-proxy" aria-label="Link to this section">#</a></h3>
+<p>The proxy must pass WebSocket connections and keep the <code>Host</code> header. If it rewrites it, or the web app is on another origin, add that origin to <code>CORS_ORIGINS</code>.</p>
+<h2 id="still-stuck">Still stuck?<a class="anchor" href="#still-stuck" aria-label="Link to this section">#</a></h2>
+<p>Search or open an <a href="https://github.com/Paca-AI/paca/issues" target="_blank" rel="noopener">issue on GitHub</a>. Include your Paca version, how you installed it and the log lines, with secrets removed.</p>
+      </article>
+      <p class="docs-meta">
+        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <a href="/docs/troubleshooting.md">View as Markdown</a>
+        <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/troubleshooting.md" target="_blank" rel="noopener">Edit on GitHub</a>
+      </p>
+      <nav class="docs-pager" aria-label="Previous and next page"><a class="pager-prev" href="/docs/upgrade-and-backup/"><span>Previous</span>Upgrades and backups</a></nav>
+    </main>
+    <aside class="docs-toc"><nav aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li class="toc-2"><a href="#questions">Questions</a></li><li class="toc-3"><a href="#why-wont-the-api-start">Why won't the API start?</a></li><li class="toc-3"><a href="#why-does-signing-in-send-me-back-to-the-sign-in-page">Why does signing in send me back to the sign-in page?</a></li><li class="toc-3"><a href="#why-does-my-browser-warn-about-the-certificate">Why does my browser warn about the certificate?</a></li><li class="toc-3"><a href="#why-does-paca-auth-login-fail-with-an-oauth-error">Why does paca auth login fail with an OAuth error?</a></li><li class="toc-3"><a href="#what-do-the-clis-exit-codes-mean">What do the CLI's exit codes mean?</a></li><li class="toc-3"><a href="#why-does-my-agent-show-as-not-connected">Why does my agent show as not connected?</a></li><li class="toc-3"><a href="#why-cant-my-agent-or-api-key-do-something">Why can't my agent or API key do something?</a></li><li class="toc-3"><a href="#why-dont-pull-requests-show-up-on-tasks">Why don't pull requests show up on tasks?</a></li><li class="toc-3"><a href="#why-is-live-updating-not-working-behind-my-proxy">Why is live updating not working behind my proxy?</a></li><li class="toc-2"><a href="#still-stuck">Still stuck?</a></li></ul></nav></aside>
+  </div>
+
+  <footer class="footer night">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Paca</span>
+          </a>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
+        </div>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
+        <nav class="footer-col" aria-label="Documentation">
+          <h3>Docs</h3>
+          <a href="/docs/">All docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/cli/">Command line</a>
+          <a href="/docs/plugin-sdk/">Plugin SDK</a>
+          <a href="/docs/mcp-server/">MCP server</a>
+          <a href="/docs/agent-skills/">Agent skills</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h3>Community</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

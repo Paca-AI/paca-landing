@@ -27,4 +27,10 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+# The docs have a Markdown twin of every page for assistants. Keep those out of web search.
+User-agent: Googlebot
+User-agent: Bingbot
+Allow: /
+Disallow: /docs/*.md$
+
 Sitemap: https://paca-ai.org/sitemap.xml

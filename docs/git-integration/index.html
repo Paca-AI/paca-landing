@@ -1,0 +1,287 @@
+<!doctype html>
+<!-- Generated from /docs/git-integration.md by .github/scripts/build-docs.mjs. Edit the Markdown, then run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connect GitHub and GitLab to Paca | Docs</title>
+  <meta name="description" content="Link repositories to a Paca project so branches and pull requests show on tasks and AI agents reply, push, review and fix CI under a bot identity." />
+  <link rel="canonical" href="https://paca-ai.org/docs/git-integration/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="The Paca contributors" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta property="og:title" content="Connect GitHub and GitLab to Paca | Docs" />
+  <meta property="og:description" content="Link repositories to a Paca project so branches and pull requests show on tasks and AI agents reply, push, review and fix CI under a bot identity." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paca" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paca-ai.org/docs/git-integration/" />
+  <meta property="og:image" content="https://paca-ai.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
+  <meta property="article:modified_time" content="2026-12-25" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Connect GitHub and GitLab to Paca | Docs" />
+  <meta name="twitter:description" content="Link repositories to a Paca project so branches and pull requests show on tasks and AI agents reply, push, review and fix CI under a bot identity." />
+  <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
+  <link rel="alternate" type="text/markdown" href="/docs/git-integration.md" title="This page as Markdown" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable project summary" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/paca-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/paca-logo-192.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paca-ai.org/#org",
+      "name": "Paca",
+      "url": "https://paca-ai.org/",
+      "logo": "https://paca-ai.org/assets/paca-logo-512.png"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paca-ai.org/docs/git-integration/#article",
+      "url": "https://paca-ai.org/docs/git-integration/",
+      "mainEntityOfPage": "https://paca-ai.org/docs/git-integration/",
+      "headline": "Connect GitHub and GitLab to Paca",
+      "name": "Connect GitHub and GitLab to Paca",
+      "description": "Link repositories to a Paca project so branches and pull requests show on tasks and AI agents reply, push, review and fix CI under a bot identity.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-25",
+      "image": "https://paca-ai.org/assets/og-image.png",
+      "author": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "publisher": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "isPartOf": {
+        "@id": "https://paca-ai.org/#website"
+      },
+      "about": {
+        "@id": "https://paca-ai.org/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paca-ai.org/docs/git-integration/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Paca",
+          "item": "https://paca-ai.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://paca-ai.org/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI agents",
+          "item": "https://paca-ai.org/docs/agents/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Git integration",
+          "item": "https://paca-ai.org/docs/git-integration/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/docs.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top" class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="nav night docs-header" id="nav">
+    <div class="docs-bar">
+      <div class="docs-brand">
+        <a class="brand" href="/" aria-label="Paca home">
+          <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+          <span class="brand-name">Paca</span>
+        </a>
+        <a class="docs-word" href="/docs/">Docs</a>
+      </div>
+      <div class="docs-search">
+        <label class="sr-only" for="docs-q">Search the docs</label>
+        <input id="docs-q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results" aria-autocomplete="list" />
+        <kbd aria-hidden="true">Ctrl K</kbd>
+        <ul id="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <div class="docs-actions">
+        <a class="docs-gh" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener" aria-label="Paca on GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Paca-AI/paca</span>
+          <span class="docs-stars" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        </a>
+        <a class="btn btn-lime btn-sm docs-install" href="/docs/install/">Install</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Pages menu" aria-expanded="false" aria-controls="docs-side">
+          <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="docs-tabs" aria-label="Documentation sections">
+      <ul><li><a href="/docs/">Guide</a></li><li><a href="/docs/install/">Self-hosting</a></li><li><a href="/docs/agents/" aria-current="true">AI agents</a></li><li><a href="/docs/cli/">CLI</a></li><li><a href="/docs/plugin-sdk/">Plugin SDK</a></li></ul>
+    </nav>
+  </header>
+  <div class="docs">
+    <aside class="docs-side" id="docs-side">
+      <nav aria-label="AI agents pages">
+<div class="docs-group"><p>Agents</p><ul><li><a href="/docs/agents/">How agents work</a></li><li><a href="/docs/coding-agents/">Your coding agent</a></li><li><a href="/docs/environments/">Environments</a></li><li><a href="/docs/git-integration/" aria-current="page">Git integration</a></li></ul></div>
+<div class="docs-group"><p>Connect your tools</p><ul><li><a href="/docs/mcp-server/">MCP server</a></li><li><a href="/docs/agent-skills/">Agent skills</a></li><li><a href="/docs/api/">API and keys</a></li></ul></div>
+      </nav>
+      <ul class="docs-side-links">
+        <li><a href="/">paca-ai.org</a></li>
+        <li><a href="/docs/install/">Install Paca</a></li>
+        <li><a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </aside>
+    <main class="docs-main" id="content">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Paca</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/agents/">AI agents</a></li><li aria-current="page">Git integration</li></ol></nav>
+      <article class="prose">
+        <div class="page-head">
+          <h1>Connect GitHub and GitLab to Paca</h1>
+          <button class="copy-page" type="button" data-md="/docs/git-integration.md" title="Copy this page as Markdown">Copy page</button>
+        </div>
+<p>Linking a repository connects your code to your board. Branches and pull requests appear on the tasks they name, and agents can work on pull requests and issues.</p>
+<h2 id="set-it-up">Set it up<a class="anchor" href="#set-it-up" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>In <strong>Administration → Plugins</strong>, install the <strong>GitHub</strong> or <strong>GitLab</strong> plugin from the Marketplace.</li>
+<li>In the project, open <strong>Settings → Git</strong> and add a <strong>connection</strong>: a GitHub App, a bot user or an access token, for the whole workspace or this project only.</li>
+<li>Under <strong>Repositories</strong>, link the repositories the project owns.</li>
+</ol>
+<p>Only events from linked repositories reach the project.</p>
+<h2 id="tasks-and-branches">Tasks and branches<a class="anchor" href="#tasks-and-branches" aria-label="Link to this section">#</a></h2>
+<p>Put the task key, such as <code>PACA-12</code>, in a branch name or pull request title and Paca links it to the task. A task shows each pull request with its state and CI result, and you can copy a checkout command.</p>
+<h2 id="what-starts-an-agent">What starts an agent<a class="anchor" href="#what-starts-an-agent" aria-label="Link to this section">#</a></h2>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Starts when</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mention</td>
+<td>Someone mentions the bot in a comment or review</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>The <code>paca</code> or <code>paca:&lt;agent-handle&gt;</code> label is added</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Review request</td>
+<td>The bot is asked to review</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td>The bot is assigned</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Its own pull request</td>
+<td>It gets review feedback or a failing check</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Auto-review</td>
+<td>A pull request is opened or updated</td>
+<td>Off</td>
+</tr>
+</tbody></table></div>
+<p>Set triggers on an agent&#39;s <strong>Git</strong> tab. Set the default agent, the minimum repository permission needed to start one and a pause switch under <strong>Settings → Git</strong>.</p>
+<h2 id="credentials-stay-out-of-the-sandbox">Credentials stay out of the sandbox<a class="anchor" href="#credentials-stay-out-of-the-sandbox" aria-label="Link to this section">#</a></h2>
+<p>Git credentials are short-lived, created for each use and passed to git through a credential helper. They are never written into a remote URL. An agent&#39;s Git access follows its project role: <code>git:read</code>, <code>git:write</code>, <code>git:approve</code> and <code>git:merge</code>.</p>
+<h2 id="from-the-terminal">From the terminal<a class="anchor" href="#from-the-terminal" aria-label="Link to this section">#</a></h2>
+<div class="code"><pre><code>paca repo clone owner/name
+paca pr view owner/name 42
+paca pr diff owner/name 42</code></pre><button class="copy-btn" type="button" data-copy="paca repo clone owner/name
+paca pr view owner/name 42
+paca pr diff owner/name 42"><span class="copy-label">Copy</span></button></div>
+<p><code>repo clone</code> sets <code>paca</code> as the clone&#39;s git credential helper, so no token is stored. See <a href="/docs/cli/commands/#paca-pr"><code>paca pr</code></a> and <a href="/docs/cli/commands/#paca-repo"><code>paca repo</code></a>.</p>
+<h2 id="other-platforms">Other platforms<a class="anchor" href="#other-platforms" aria-label="Link to this section">#</a></h2>
+<p>Git providers are plugins built on a common interface. To add a platform, see the <a href="https://github.com/Paca-AI/paca/blob/master/docs/plugins/git-provider-spi.md" target="_blank" rel="noopener">Git provider guide</a>.</p>
+      </article>
+      <p class="docs-meta">
+        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <a href="/docs/git-integration.md">View as Markdown</a>
+        <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/git-integration.md" target="_blank" rel="noopener">Edit on GitHub</a>
+      </p>
+      <nav class="docs-pager" aria-label="Previous and next page"><a class="pager-prev" href="/docs/environments/"><span>Previous</span>Environments</a><a class="pager-next" href="/docs/mcp-server/"><span>Next</span>MCP server</a></nav>
+    </main>
+    <aside class="docs-toc"><nav aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li class="toc-2"><a href="#set-it-up">Set it up</a></li><li class="toc-2"><a href="#tasks-and-branches">Tasks and branches</a></li><li class="toc-2"><a href="#what-starts-an-agent">What starts an agent</a></li><li class="toc-2"><a href="#credentials-stay-out-of-the-sandbox">Credentials stay out of the sandbox</a></li><li class="toc-2"><a href="#from-the-terminal">From the terminal</a></li><li class="toc-2"><a href="#other-platforms">Other platforms</a></li></ul></nav></aside>
+  </div>
+
+  <footer class="footer night">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Paca</span>
+          </a>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
+        </div>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
+        <nav class="footer-col" aria-label="Documentation">
+          <h3>Docs</h3>
+          <a href="/docs/">All docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/cli/">Command line</a>
+          <a href="/docs/plugin-sdk/">Plugin SDK</a>
+          <a href="/docs/mcp-server/">MCP server</a>
+          <a href="/docs/agent-skills/">Agent skills</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h3>Community</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

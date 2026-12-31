@@ -3,7 +3,7 @@
 // Comparisons stay structural (source, hosting, pricing model, AI approach) because
 // vendors change plans often. Check the vendors' own pages before quoting prices.
 
-export const UPDATED = "2026-12-06";
+export const UPDATED = "2026-12-25";
 
 const INSTALL = "curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash";
 
@@ -292,7 +292,7 @@ export const pages = [
       {
         h2: "Which agents you can use",
         paras: [
-          "You are not locked to one model or vendor. Built-in agents run each conversation in its own sandbox container with your LLM API key, skills and MCP servers. You can also connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol server through paca-acp-bridge, using your own local logins, or run a logged-in CLI agent in a persistent environment. Any MCP-compatible agent can read and update Paca through the MCP server.",
+          "You are not locked to one model or vendor. Built-in agents run each conversation in its own sandbox container with your LLM API key, skills and MCP servers. You can also connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol server with paca agent bridge from the Paca CLI, using your own local logins, or run a logged-in CLI agent in a persistent environment. Any MCP-compatible agent can read and update Paca through the MCP server.",
         ],
         link: ["/mcp-server/", "Connect an agent with the MCP server"],
       },
@@ -369,7 +369,7 @@ export const pages = [
       },
     ],
     faq: [
-      ["How do I self-host Paca?", "Run the install script on a Linux server with Docker, or install the Helm chart on Kubernetes. Both are covered in the getting-started guide on GitHub."],
+      ["How do I self-host Paca?", "Run the install script on a Linux server with Docker, or install the Helm chart on Kubernetes. The script is covered at paca-ai.org/docs/install/ and the chart at paca-ai.org/docs/kubernetes/."],
       ["Is there a cloud version of Paca?", "No. Paca is self-hosted only, and your data stays on infrastructure you control."],
       ["What does Paca store data in?", "PostgreSQL for data, S3-compatible object storage for files, and Valkey for caching and event streams."],
       ["How do I upgrade Paca?", "Download upgrade.sh from the latest release and run it in the directory that holds docker-compose.yml and .env. Database migrations run automatically on API startup."],
@@ -398,6 +398,7 @@ export const pages = [
           '{\n  "mcpServers": {\n    "paca": {\n      "command": "npx",\n      "args": ["-y", "@paca-ai/paca-mcp"],\n      "env": {\n        "PACA_API_KEY": "<key from Settings, API Keys>",\n        "PACA_API_URL": "http://localhost:8080"\n      }\n    }\n  }\n}',
         after: ["For Claude Code, one command does the same:"],
         code2: "claude mcp add paca --env PACA_API_KEY=<key> --env PACA_API_URL=<url> -- npx -y @paca-ai/paca-mcp",
+        link: ["/docs/mcp-server/", "Read the MCP server docs, including sign-in without an API key"],
       },
       {
         h2: "What the tools cover",
@@ -428,14 +429,14 @@ export const pages = [
       {
         h2: "More ways to bring an agent in",
         paras: [
-          "MCP lets an outside agent use Paca. You can also make an agent a project member: connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol server through paca-acp-bridge, or use the built-in agents. Members take assigned tasks and report progress on the board.",
+          "MCP lets an outside agent use Paca. You can also make an agent a project member: connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol server with paca agent bridge from the Paca CLI, or use the built-in agents. Members take assigned tasks and report progress on the board.",
         ],
         link: ["/ai-project-management/", "How AI agents work in Paca"],
       },
     ],
     faq: [
       ["What is the Paca MCP server?", "It is the @paca-ai/paca-mcp npm package. It lets any Model Context Protocol client work with your Paca projects, tasks, sprints, documents, members, views and automations."],
-      ["Does Claude Code work with Paca?", "Yes. Add the server with one claude mcp add command. Claude Code can also join a project as a Paca agent through paca-acp-bridge."],
+      ["Does Claude Code work with Paca?", "Yes. Add the server with one claude mcp add command. Claude Code can also join a project as a Paca agent through paca agent bridge, part of the Paca CLI."],
       ["Where do I get an API key?", "Create a personal API key in your Paca settings. Service accounts are available for CI and integrations."],
       ["Do I need to host Paca to use the MCP server?", "Yes. The server talks to your own Paca instance through PACA_API_URL."],
     ],

@@ -36,6 +36,45 @@
     a.addEventListener("click", () => setMenu(false))
   );
 
+  // Header menus. Without this they still open and close on click; this adds opening on hover
+  // with a mouse, and closing on Escape, on a click elsewhere and when focus moves on.
+  const menus = $$(".nav-menu");
+  const closeMenus = (except) => menus.forEach((m) => { if (m !== except) m.open = false; });
+  menus.forEach((menu) => {
+    let byHover = false;
+    let timer;
+    menu.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      clearTimeout(timer);
+      if (menu.open) return;
+      closeMenus(menu);
+      menu.open = byHover = true;
+    });
+    menu.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse") return;
+      timer = setTimeout(() => { if (byHover) menu.open = byHover = false; }, 180);
+    });
+    $("summary", menu).addEventListener("click", (event) => {
+      // a click on a menu that hovering has just opened keeps it open
+      if (menu.open && byHover) event.preventDefault();
+      else closeMenus(menu);
+      byHover = false;
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+    $$("a", menu).forEach((a) => a.addEventListener("click", () => { menu.open = false; }));
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".nav-menu")) closeMenus();
+  });
+  document.addEventListener("keydown", (event) => {
+    const open = event.key === "Escape" && menus.find((m) => m.open);
+    if (!open) return;
+    if (open.contains(document.activeElement)) $("summary", open).focus();
+    open.open = false;
+  });
+
   // Copy buttons
   $$(".copy-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {

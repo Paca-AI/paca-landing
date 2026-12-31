@@ -1,0 +1,302 @@
+<!doctype html>
+<!-- Generated from /docs/coding-agents.md by .github/scripts/build-docs.mjs. Edit the Markdown, then run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Run Claude Code, Codex or Gemini CLI as a Paca agent | Docs</title>
+  <meta name="description" content="Connect a coding CLI on your computer to Paca with paca agent bridge. Sign in to Claude, ChatGPT or Google with OAuth, with no API keys to paste." />
+  <link rel="canonical" href="https://paca-ai.org/docs/coding-agents/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="The Paca contributors" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta property="og:title" content="Run Claude Code, Codex or Gemini CLI as a Paca agent | Docs" />
+  <meta property="og:description" content="Connect a coding CLI on your computer to Paca with paca agent bridge. Sign in to Claude, ChatGPT or Google with OAuth, with no API keys to paste." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paca" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paca-ai.org/docs/coding-agents/" />
+  <meta property="og:image" content="https://paca-ai.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
+  <meta property="article:modified_time" content="2026-12-25" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Run Claude Code, Codex or Gemini CLI as a Paca agent | Docs" />
+  <meta name="twitter:description" content="Connect a coding CLI on your computer to Paca with paca agent bridge. Sign in to Claude, ChatGPT or Google with OAuth, with no API keys to paste." />
+  <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
+  <link rel="alternate" type="text/markdown" href="/docs/coding-agents.md" title="This page as Markdown" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable project summary" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/paca-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/paca-logo-192.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paca-ai.org/#org",
+      "name": "Paca",
+      "url": "https://paca-ai.org/",
+      "logo": "https://paca-ai.org/assets/paca-logo-512.png"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paca-ai.org/docs/coding-agents/#article",
+      "url": "https://paca-ai.org/docs/coding-agents/",
+      "mainEntityOfPage": "https://paca-ai.org/docs/coding-agents/",
+      "headline": "Run Claude Code, Codex or Gemini CLI as a Paca agent",
+      "name": "Run Claude Code, Codex or Gemini CLI as a Paca agent",
+      "description": "Connect a coding CLI on your computer to Paca with paca agent bridge. Sign in to Claude, ChatGPT or Google with OAuth, with no API keys to paste.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-25",
+      "image": "https://paca-ai.org/assets/og-image.png",
+      "author": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "publisher": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "isPartOf": {
+        "@id": "https://paca-ai.org/#website"
+      },
+      "about": {
+        "@id": "https://paca-ai.org/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paca-ai.org/docs/coding-agents/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Paca",
+          "item": "https://paca-ai.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://paca-ai.org/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI agents",
+          "item": "https://paca-ai.org/docs/agents/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Your coding agent",
+          "item": "https://paca-ai.org/docs/coding-agents/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://paca-ai.org/docs/coding-agents/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Paca see my Claude or ChatGPT credentials?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The coding CLI keeps its own sign-in on your computer. Paca only receives the replies and the tool activity it streams back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the agent ask before running commands?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nobody is there to answer a permission prompt, so the bridge asks the coding CLI to skip them and approves the rest. Run it in a directory and account you are comfortable giving it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happened to paca-acp-bridge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "paca agent bridge replaces it. The CLI installer adds a paca-acp-bridge link, so existing commands and services keep working."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/docs.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top" class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="nav night docs-header" id="nav">
+    <div class="docs-bar">
+      <div class="docs-brand">
+        <a class="brand" href="/" aria-label="Paca home">
+          <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+          <span class="brand-name">Paca</span>
+        </a>
+        <a class="docs-word" href="/docs/">Docs</a>
+      </div>
+      <div class="docs-search">
+        <label class="sr-only" for="docs-q">Search the docs</label>
+        <input id="docs-q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results" aria-autocomplete="list" />
+        <kbd aria-hidden="true">Ctrl K</kbd>
+        <ul id="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <div class="docs-actions">
+        <a class="docs-gh" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener" aria-label="Paca on GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Paca-AI/paca</span>
+          <span class="docs-stars" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        </a>
+        <a class="btn btn-lime btn-sm docs-install" href="/docs/install/">Install</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Pages menu" aria-expanded="false" aria-controls="docs-side">
+          <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="docs-tabs" aria-label="Documentation sections">
+      <ul><li><a href="/docs/">Guide</a></li><li><a href="/docs/install/">Self-hosting</a></li><li><a href="/docs/agents/" aria-current="true">AI agents</a></li><li><a href="/docs/cli/">CLI</a></li><li><a href="/docs/plugin-sdk/">Plugin SDK</a></li></ul>
+    </nav>
+  </header>
+  <div class="docs">
+    <aside class="docs-side" id="docs-side">
+      <nav aria-label="AI agents pages">
+<div class="docs-group"><p>Agents</p><ul><li><a href="/docs/agents/">How agents work</a></li><li><a href="/docs/coding-agents/" aria-current="page">Your coding agent</a></li><li><a href="/docs/environments/">Environments</a></li><li><a href="/docs/git-integration/">Git integration</a></li></ul></div>
+<div class="docs-group"><p>Connect your tools</p><ul><li><a href="/docs/mcp-server/">MCP server</a></li><li><a href="/docs/agent-skills/">Agent skills</a></li><li><a href="/docs/api/">API and keys</a></li></ul></div>
+      </nav>
+      <ul class="docs-side-links">
+        <li><a href="/">paca-ai.org</a></li>
+        <li><a href="/docs/install/">Install Paca</a></li>
+        <li><a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </aside>
+    <main class="docs-main" id="content">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Paca</a></li><li><a href="/docs/">Docs</a></li><li><a href="/docs/agents/">AI agents</a></li><li aria-current="page">Your coding agent</li></ol></nav>
+      <article class="prose">
+        <div class="page-head">
+          <h1>Run Claude Code, Codex or Gemini CLI as a Paca agent</h1>
+          <button class="copy-page" type="button" data-md="/docs/coding-agents.md" title="Copy this page as Markdown">Copy page</button>
+        </div>
+<p>An <strong>ACP</strong> agent runs on your machine, in your project&#39;s directory, with your own git access. Paca sends it work and it reports back to the board. Nothing is cloned into a cloud sandbox.</p>
+<p>It works with Claude Code, Codex, Gemini CLI, OpenCode, Goose or any <a href="https://agentclientprotocol.com" target="_blank" rel="noopener">Agent Client Protocol</a> server.</p>
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><a href="/docs/cli/">Install the Paca CLI</a>. The coding CLI also needs Node.js 22 or later.</li>
+<li>In your project, open <strong>Agents</strong> and create an agent of type <strong>ACP (local CLI)</strong>. The dialog shows the steps below with your agent&#39;s details filled in.</li>
+</ol>
+<h2 id="1-sign-the-coding-cli-in">1. Sign the coding CLI in<a class="anchor" href="#1-sign-the-coding-cli-in" aria-label="Link to this section">#</a></h2>
+<p>Skip this if it is already signed in. It uses your account with the model provider, so no API key is needed, and Paca never sees it.</p>
+<div class="code"><pre><code>paca agent auth claude-code     # or codex, gemini-cli, goose, opencode</code></pre><button class="copy-btn" type="button" data-copy="paca agent auth claude-code     # or codex, gemini-cli, goose, opencode"><span class="copy-label">Copy</span></button></div>
+<h2 id="2-connect-this-computer-as-the-agent">2. Connect this computer as the agent<a class="anchor" href="#2-connect-this-computer-as-the-agent" aria-label="Link to this section">#</a></h2>
+<div class="code"><pre><code>paca agent login &lt;agent&gt; --project &lt;project&gt; --server https://paca.example.com</code></pre><button class="copy-btn" type="button" data-copy="paca agent login &lt;agent&gt; --project &lt;project&gt; --server https://paca.example.com"><span class="copy-label">Copy</span></button></div>
+<p>Your browser opens so you can approve it. You need permission to manage the agent.</p>
+<h2 id="3-run-the-bridge">3. Run the bridge<a class="anchor" href="#3-run-the-bridge" aria-label="Link to this section">#</a></h2>
+<div class="code"><pre><code>cd /path/to/your/project
+paca agent bridge</code></pre><button class="copy-btn" type="button" data-copy="cd /path/to/your/project
+paca agent bridge"><span class="copy-label">Copy</span></button></div>
+<p>Keep it running. The agent page shows <strong>Connected</strong>. The bridge gives the coding CLI the Paca tools itself, acting as the agent, so there is no MCP server to add and no key in the CLI&#39;s configuration. Use <code class="flag">--no-mcp</code> to turn that off.</p>
+<p>To disconnect, open <strong>Account → Security → Connected apps</strong> in Paca, or run <code>paca auth logout --agent &lt;agent-id&gt;</code>.</p>
+<h2 id="use-a-bridge-token-instead">Use a bridge token instead<a class="anchor" href="#use-a-bridge-token-instead" aria-label="Link to this section">#</a></h2>
+<p>A server without OAuth (plain http on a real host) uses a token generated on the Agents page:</p>
+<div class="code"><pre><code>paca agent bridge --agent-id &lt;agent-id&gt; --token &lt;token&gt; --server &lt;url&gt;</code></pre><button class="copy-btn" type="button" data-copy="paca agent bridge --agent-id &lt;agent-id&gt; --token &lt;token&gt; --server &lt;url&gt;"><span class="copy-label">Copy</span></button></div>
+<p>The variables <code>PACA_ACP_AGENT_ID</code>, <code>PACA_ACP_TOKEN</code> and <code>PACA_ACP_SERVER</code> do the same. A token only connects the agent: add the <a href="/docs/mcp-server/">Paca MCP server</a> to the coding CLI yourself, with the agent&#39;s own API key.</p>
+<h2 id="run-several-agents-at-once">Run several agents at once<a class="anchor" href="#run-several-agents-at-once" aria-label="Link to this section">#</a></h2>
+<p>One bridge can run several agents of one server:</p>
+<div class="code"><pre><code>{
+  &quot;server&quot;: &quot;https://paca.example.com&quot;,
+  &quot;agents&quot;: [
+    { &quot;agent_id&quot;: &quot;550e8400-e29b-41d4-a716-446655440000&quot;, &quot;workspace&quot;: &quot;../backend&quot; },
+    { &quot;agent_id&quot;: &quot;550e8400-e29b-41d4-a716-446655440001&quot;, &quot;workspace&quot;: &quot;../frontend&quot; }
+  ]
+}</code></pre><button class="copy-btn" type="button" data-copy="{
+  &quot;server&quot;: &quot;https://paca.example.com&quot;,
+  &quot;agents&quot;: [
+    { &quot;agent_id&quot;: &quot;550e8400-e29b-41d4-a716-446655440000&quot;, &quot;workspace&quot;: &quot;../backend&quot; },
+    { &quot;agent_id&quot;: &quot;550e8400-e29b-41d4-a716-446655440001&quot;, &quot;workspace&quot;: &quot;../frontend&quot; }
+  ]
+}"><span class="copy-label">Copy</span></button></div>
+<div class="code"><pre><code>paca agent bridge --config agents.json</code></pre><button class="copy-btn" type="button" data-copy="paca agent bridge --config agents.json"><span class="copy-label">Copy</span></button></div>
+<p>Sign in as each agent first with <code>paca agent login</code>, or give an entry a <code>token_file</code>.</p>
+<h2 id="questions">Questions<a class="anchor" href="#questions" aria-label="Link to this section">#</a></h2>
+<h3 id="does-paca-see-my-claude-or-chatgpt-credentials">Does Paca see my Claude or ChatGPT credentials?<a class="anchor" href="#does-paca-see-my-claude-or-chatgpt-credentials" aria-label="Link to this section">#</a></h3>
+<p>No. The coding CLI keeps its own sign-in on your computer. Paca only receives the replies and the tool activity it streams back.</p>
+<h3 id="does-the-agent-ask-before-running-commands">Does the agent ask before running commands?<a class="anchor" href="#does-the-agent-ask-before-running-commands" aria-label="Link to this section">#</a></h3>
+<p>No. Nobody is there to answer a permission prompt, so the bridge asks the coding CLI to skip them and approves the rest. Run it in a directory and account you are comfortable giving it.</p>
+<h3 id="what-happened-to-paca-acp-bridge">What happened to paca-acp-bridge?<a class="anchor" href="#what-happened-to-paca-acp-bridge" aria-label="Link to this section">#</a></h3>
+<p><code>paca agent bridge</code> replaces it. The CLI installer adds a <code>paca-acp-bridge</code> link, so existing commands and services keep working.</p>
+      </article>
+      <p class="docs-meta">
+        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <a href="/docs/coding-agents.md">View as Markdown</a>
+        <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/coding-agents.md" target="_blank" rel="noopener">Edit on GitHub</a>
+      </p>
+      <nav class="docs-pager" aria-label="Previous and next page"><a class="pager-prev" href="/docs/agents/"><span>Previous</span>How agents work</a><a class="pager-next" href="/docs/environments/"><span>Next</span>Environments</a></nav>
+    </main>
+    <aside class="docs-toc"><nav aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li class="toc-2"><a href="#before-you-start">Before you start</a></li><li class="toc-2"><a href="#1-sign-the-coding-cli-in">1. Sign the coding CLI in</a></li><li class="toc-2"><a href="#2-connect-this-computer-as-the-agent">2. Connect this computer as the agent</a></li><li class="toc-2"><a href="#3-run-the-bridge">3. Run the bridge</a></li><li class="toc-2"><a href="#use-a-bridge-token-instead">Use a bridge token instead</a></li><li class="toc-2"><a href="#run-several-agents-at-once">Run several agents at once</a></li><li class="toc-2"><a href="#questions">Questions</a></li><li class="toc-3"><a href="#does-paca-see-my-claude-or-chatgpt-credentials">Does Paca see my Claude or ChatGPT credentials?</a></li><li class="toc-3"><a href="#does-the-agent-ask-before-running-commands">Does the agent ask before running commands?</a></li><li class="toc-3"><a href="#what-happened-to-paca-acp-bridge">What happened to paca-acp-bridge?</a></li></ul></nav></aside>
+  </div>
+
+  <footer class="footer night">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Paca</span>
+          </a>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
+        </div>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
+        <nav class="footer-col" aria-label="Documentation">
+          <h3>Docs</h3>
+          <a href="/docs/">All docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/cli/">Command line</a>
+          <a href="/docs/plugin-sdk/">Plugin SDK</a>
+          <a href="/docs/mcp-server/">MCP server</a>
+          <a href="/docs/agent-skills/">Agent skills</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h3>Community</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!doctype html>
+<!-- Generated from /docs/install.md by .github/scripts/build-docs.mjs. Edit the Markdown, then run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Install Paca with Docker Compose | Docs</title>
+  <meta name="description" content="Install Paca on any Linux server with Docker using one script, interactively or unattended. Requirements, ports, first sign-in and building from source." />
+  <link rel="canonical" href="https://paca-ai.org/docs/install/" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="author" content="The Paca contributors" />
+  <meta name="theme-color" content="#0a100a" />
+  <meta property="og:title" content="Install Paca with Docker Compose | Docs" />
+  <meta property="og:description" content="Install Paca on any Linux server with Docker using one script, interactively or unattended. Requirements, ports, first sign-in and building from source." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Paca" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://paca-ai.org/docs/install/" />
+  <meta property="og:image" content="https://paca-ai.org/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
+  <meta property="article:modified_time" content="2026-12-25" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Install Paca with Docker Compose | Docs" />
+  <meta name="twitter:description" content="Install Paca on any Linux server with Docker using one script, interactively or unattended. Requirements, ports, first sign-in and building from source." />
+  <meta name="twitter:image" content="https://paca-ai.org/assets/og-image.png" />
+  <link rel="alternate" type="text/markdown" href="/docs/install.md" title="This page as Markdown" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable project summary" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/paca-logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/paca-logo-192.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://paca-ai.org/#org",
+      "name": "Paca",
+      "url": "https://paca-ai.org/",
+      "logo": "https://paca-ai.org/assets/paca-logo-512.png"
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://paca-ai.org/docs/install/#article",
+      "url": "https://paca-ai.org/docs/install/",
+      "mainEntityOfPage": "https://paca-ai.org/docs/install/",
+      "headline": "Install Paca with Docker Compose",
+      "name": "Install Paca with Docker Compose",
+      "description": "Install Paca on any Linux server with Docker using one script, interactively or unattended. Requirements, ports, first sign-in and building from source.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-25",
+      "image": "https://paca-ai.org/assets/og-image.png",
+      "author": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "publisher": {
+        "@id": "https://paca-ai.org/#org"
+      },
+      "isPartOf": {
+        "@id": "https://paca-ai.org/#website"
+      },
+      "about": {
+        "@id": "https://paca-ai.org/#software"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://paca-ai.org/docs/install/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Paca",
+          "item": "https://paca-ai.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://paca-ai.org/docs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Self-hosting",
+          "item": "https://paca-ai.org/docs/install/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://paca-ai.org/docs/install/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I install Paca without answering prompts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run the installer with PACA_YES=1. Every unset value gets a safe default and random secrets are generated."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does the installer keep my settings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In.env inside the installation directory (./paca unless you set PACA_DIR). Running the installer again keeps that file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Paca run on ARM servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Release images are built for amd64 and ARM64."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/docs.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top" class="docs-page">
+<a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="nav night docs-header" id="nav">
+    <div class="docs-bar">
+      <div class="docs-brand">
+        <a class="brand" href="/" aria-label="Paca home">
+          <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+          <span class="brand-name">Paca</span>
+        </a>
+        <a class="docs-word" href="/docs/">Docs</a>
+      </div>
+      <div class="docs-search">
+        <label class="sr-only" for="docs-q">Search the docs</label>
+        <input id="docs-q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-results" aria-autocomplete="list" />
+        <kbd aria-hidden="true">Ctrl K</kbd>
+        <ul id="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+      </div>
+      <div class="docs-actions">
+        <a class="docs-gh" href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener" aria-label="Paca on GitHub">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Paca-AI/paca</span>
+          <span class="docs-stars" data-needs="stars" hidden>★ <span data-stars-short></span></span>
+        </a>
+        <a class="btn btn-lime btn-sm docs-install" href="/docs/install/">Install</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-label="Pages menu" aria-expanded="false" aria-controls="docs-side">
+          <svg class="ic-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="ic-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="docs-tabs" aria-label="Documentation sections">
+      <ul><li><a href="/docs/">Guide</a></li><li><a href="/docs/install/" aria-current="page">Self-hosting</a></li><li><a href="/docs/agents/">AI agents</a></li><li><a href="/docs/cli/">CLI</a></li><li><a href="/docs/plugin-sdk/">Plugin SDK</a></li></ul>
+    </nav>
+  </header>
+  <div class="docs">
+    <aside class="docs-side" id="docs-side">
+      <nav aria-label="Self-hosting pages">
+<div class="docs-group"><p>Deploy</p><ul><li><a href="/docs/install/" aria-current="page">Install</a></li><li><a href="/docs/kubernetes/">Kubernetes (Helm)</a></li><li><a href="/docs/configuration/">Configuration</a></li></ul></div>
+<div class="docs-group"><p>Operate</p><ul><li><a href="/docs/upgrade-and-backup/">Upgrades and backups</a></li><li><a href="/docs/troubleshooting/">Troubleshooting</a></li></ul></div>
+      </nav>
+      <ul class="docs-side-links">
+        <li><a href="/">paca-ai.org</a></li>
+        <li><a href="/docs/install/">Install Paca</a></li>
+        <li><a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </aside>
+    <main class="docs-main" id="content">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Paca</a></li><li><a href="/docs/">Docs</a></li><li aria-current="page">Self-hosting</li></ol></nav>
+      <article class="prose">
+        <div class="page-head">
+          <h1>Install Paca with Docker Compose</h1>
+          <button class="copy-page" type="button" data-md="/docs/install.md" title="Copy this page as Markdown">Copy page</button>
+        </div>
+<p>The install script is the quickest way to self-host Paca. It downloads the Compose file and Caddyfile of the latest release, writes a <code>.env</code> with strong random secrets and starts the stack. You do not need to clone the repository.</p>
+<h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>A Linux server with Docker and Docker Compose.</li>
+<li>For HTTPS on a public domain: DNS pointing at the server, with ports 80 and 443 reachable from the internet.</li>
+</ul>
+<h2 id="run-the-installer">Run the installer<a class="anchor" href="#run-the-installer" aria-label="Link to this section">#</a></h2>
+<div class="code"><pre><code>curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh -o install.sh
+bash install.sh</code></pre><button class="copy-btn" type="button" data-copy="curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh -o install.sh
+bash install.sh"><span class="copy-label">Copy</span></button></div>
+<p>The installer asks about the database, storage, address and HTTPS, and AI agents. It installs into <code>./paca</code> and prints the web address and admin username at the end. If it generated the admin password or encryption key, it prints them too.</p>
+<blockquote>
+<p><strong>Save your encryption key.</strong> <code>ENCRYPTION_KEY</code> in <code>.env</code> encrypts stored API keys and plugin secrets. You need the same key to restore or move the database.</p>
+</blockquote>
+<p>Next: <a href="/docs/quickstart/">sign in and create your first project</a>.</p>
+<h2 id="unattended-install">Unattended install<a class="anchor" href="#unattended-install" aria-label="Link to this section">#</a></h2>
+<p>Set <code>PACA_YES=1</code> to skip every prompt. It is required for CI, scripts and AI agents, because without it the script waits for keyboard input.</p>
+<div class="code"><pre><code>PACA_YES=1 bash &lt;(curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh)</code></pre><button class="copy-btn" type="button" data-copy="PACA_YES=1 bash &lt;(curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh)"><span class="copy-label">Copy</span></button></div>
+<p>Set variables to change the defaults:</p>
+<div class="code"><pre><code>PACA_YES=1 \
+PACA_ADDRESS=paca.example.com \
+ADMIN_PASSWORD='a-strong-password' \
+bash install.sh</code></pre><button class="copy-btn" type="button" data-copy="PACA_YES=1 \
+PACA_ADDRESS=paca.example.com \
+ADMIN_PASSWORD='a-strong-password' \
+bash install.sh"><span class="copy-label">Copy</span></button></div>
+<div class="table-scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it sets</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PACA_DIR</code></td>
+<td>Installation directory</td>
+<td><code>./paca</code></td>
+</tr>
+<tr>
+<td><code>PACA_VERSION</code></td>
+<td>Release to install</td>
+<td><code>latest</code></td>
+</tr>
+<tr>
+<td><code>PACA_ADDRESS</code></td>
+<td>Domain or IP address Paca is reached at</td>
+<td><code>localhost</code></td>
+</tr>
+<tr>
+<td><code>PACA_HTTPS</code></td>
+<td><code>yes</code> or <code>no</code> (ignored for <code>localhost</code>)</td>
+<td><code>yes</code></td>
+</tr>
+<tr>
+<td><code>ADMIN_USERNAME</code></td>
+<td>First administrator</td>
+<td><code>admin</code></td>
+</tr>
+<tr>
+<td><code>ADMIN_PASSWORD</code></td>
+<td>Its password, at least 8 characters</td>
+<td>generated</td>
+</tr>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td>Use an external PostgreSQL</td>
+<td>bundled PostgreSQL</td>
+</tr>
+<tr>
+<td><code>REDIS_URL</code></td>
+<td>Use an external Redis or Valkey</td>
+<td>bundled Valkey</td>
+</tr>
+<tr>
+<td><code>STORAGE_PROVIDER</code></td>
+<td><code>rustfs</code> or <code>s3</code> for files</td>
+<td><code>rustfs</code></td>
+</tr>
+<tr>
+<td><code>PACA_AGENT_RUNNER</code></td>
+<td>Include the service that runs agents</td>
+<td><code>yes</code></td>
+</tr>
+<tr>
+<td><code>PACA_REMOTE_MCP</code></td>
+<td>Serve <code>/mcp</code> for <a href="/docs/mcp-server/">Claude connectors</a></td>
+<td><code>yes</code></td>
+</tr>
+</tbody></table></div>
+<p>Every other setting is listed in <a href="/docs/configuration/">configuration</a>.</p>
+<h2 id="https">HTTPS<a class="anchor" href="#https" aria-label="Link to this section">#</a></h2>
+<p>Give the installer a real domain and Caddy gets and renews a Let&#39;s Encrypt certificate. For an IP address or a private name, Caddy signs one with its own local authority, and browsers will warn that it is not trusted. Choose plain HTTP when another proxy in front of Paca already handles TLS.</p>
+<h2 id="manual-docker-compose-setup">Manual Docker Compose setup<a class="anchor" href="#manual-docker-compose-setup" aria-label="Link to this section">#</a></h2>
+<p>Use this if you prefer to write <code>.env</code> yourself. Download the two files:</p>
+<div class="code"><pre><code>mkdir -p paca/caddy &amp;&amp; cd paca
+curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/docker-compose.yml -o docker-compose.yml
+curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/Caddyfile -o caddy/Caddyfile</code></pre><button class="copy-btn" type="button" data-copy="mkdir -p paca/caddy &amp;&amp; cd paca
+curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/docker-compose.yml -o docker-compose.yml
+curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/Caddyfile -o caddy/Caddyfile"><span class="copy-label">Copy</span></button></div>
+<p>Create <code>.env</code> next to them. Generate each secret with <code>openssl rand -hex 32</code>.</p>
+<div class="code"><pre><code>JWT_SECRET=
+ADMIN_PASSWORD=
+POSTGRES_PASSWORD=
+VALKEY_PASSWORD=
+STORAGE_ACCESS_KEY_ID=
+STORAGE_SECRET_ACCESS_KEY=
+INTERNAL_API_KEY=
+ENCRYPTION_KEY=
+PUBLIC_URL=http://your-domain-or-ip</code></pre><button class="copy-btn" type="button" data-copy="JWT_SECRET=
+ADMIN_PASSWORD=
+POSTGRES_PASSWORD=
+VALKEY_PASSWORD=
+STORAGE_ACCESS_KEY_ID=
+STORAGE_SECRET_ACCESS_KEY=
+INTERNAL_API_KEY=
+ENCRYPTION_KEY=
+PUBLIC_URL=http://your-domain-or-ip"><span class="copy-label">Copy</span></button></div>
+<p>Start the stack:</p>
+<div class="code"><pre><code>docker compose --env-file .env up -d</code></pre><button class="copy-btn" type="button" data-copy="docker compose --env-file .env up -d"><span class="copy-label">Copy</span></button></div>
+<p>To leave a bundled service out, scale it to zero, for example with an external database and no agents:</p>
+<div class="code"><pre><code>docker compose --env-file .env up -d --scale postgres=0 --scale agent-runner=0</code></pre><button class="copy-btn" type="button" data-copy="docker compose --env-file .env up -d --scale postgres=0 --scale agent-runner=0"><span class="copy-label">Copy</span></button></div>
+<h2 id="questions">Questions<a class="anchor" href="#questions" aria-label="Link to this section">#</a></h2>
+<h3 id="how-do-i-install-paca-without-answering-prompts">How do I install Paca without answering prompts?<a class="anchor" href="#how-do-i-install-paca-without-answering-prompts" aria-label="Link to this section">#</a></h3>
+<p>Run the installer with <code>PACA_YES=1</code>. Every unset value gets a safe default and random secrets are generated.</p>
+<h3 id="where-does-the-installer-keep-my-settings">Where does the installer keep my settings?<a class="anchor" href="#where-does-the-installer-keep-my-settings" aria-label="Link to this section">#</a></h3>
+<p>In <code>.env</code> inside the installation directory (<code>./paca</code> unless you set <code>PACA_DIR</code>). Running the installer again keeps that file.</p>
+<h3 id="does-paca-run-on-arm-servers">Does Paca run on ARM servers?<a class="anchor" href="#does-paca-run-on-arm-servers" aria-label="Link to this section">#</a></h3>
+<p>Yes. Release images are built for amd64 and ARM64.</p>
+      </article>
+      <p class="docs-meta">
+        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <a href="/docs/install.md">View as Markdown</a>
+        <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/install.md" target="_blank" rel="noopener">Edit on GitHub</a>
+      </p>
+      <nav class="docs-pager" aria-label="Previous and next page"><a class="pager-next" href="/docs/kubernetes/"><span>Next</span>Kubernetes (Helm)</a></nav>
+    </main>
+    <aside class="docs-toc"><nav aria-labelledby="toc-title"><p id="toc-title">On this page</p><ul><li class="toc-2"><a href="#requirements">Requirements</a></li><li class="toc-2"><a href="#run-the-installer">Run the installer</a></li><li class="toc-2"><a href="#unattended-install">Unattended install</a></li><li class="toc-2"><a href="#https">HTTPS</a></li><li class="toc-2"><a href="#manual-docker-compose-setup">Manual Docker Compose setup</a></li><li class="toc-2"><a href="#questions">Questions</a></li><li class="toc-3"><a href="#how-do-i-install-paca-without-answering-prompts">How do I install Paca without answering prompts?</a></li><li class="toc-3"><a href="#where-does-the-installer-keep-my-settings">Where does the installer keep my settings?</a></li><li class="toc-3"><a href="#does-paca-run-on-arm-servers">Does Paca run on ARM servers?</a></li></ul></nav></aside>
+  </div>
+
+  <footer class="footer night">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/paca-logo.svg" alt="" width="28" height="28" />
+            <span class="brand-name">Paca</span>
+          </a>
+          <p>AI-native, lightweight, open-source project management.<br />A non-profit project, free forever.</p>
+        </div>
+        <nav class="footer-col" aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/Paca-AI/paca" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+          <a href="https://github.com/Paca-AI/paca/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/LICENSE" target="_blank" rel="noopener">License</a>
+        </nav>
+        <nav class="footer-col" aria-label="Documentation">
+          <h3>Docs</h3>
+          <a href="/docs/">All docs</a>
+          <a href="/docs/quickstart/">Quickstart</a>
+          <a href="/docs/install/">Install</a>
+          <a href="/docs/cli/">Command line</a>
+          <a href="/docs/plugin-sdk/">Plugin SDK</a>
+          <a href="/docs/mcp-server/">MCP server</a>
+          <a href="/docs/agent-skills/">Agent skills</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community">
+          <h3>Community</h3>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a>
+          <a href="https://github.com/Paca-AI/paca/blob/master/SECURITY.md" target="_blank" rel="noopener">Security</a>
+        </nav>
+        <nav class="footer-col" aria-label="Guides">
+          <h3>Guides</h3>
+          <a href="/alternatives/">Alternatives</a>
+          <a href="/ai-project-management/">AI project management</a>
+          <a href="/self-hosted-project-management/">Self-hosted</a>
+          <a href="/open-source-project-management/">Open source</a>
+          <a href="/mcp-server/">MCP server</a>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 the Paca contributors. Apache 2.0.</span>
+        <span aria-hidden="true">ばか, silly on purpose</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/docs.js"></script>
+</body>
+</html>

@@ -33,7 +33,7 @@ Paca is positioned as the AI-native, lightweight, fully customizable alternative
 Agents are project members. They hold tasks, answer mentions and work on the same board as everyone else.
 - Agents as teammates: Assign agents tasks, mention them in comments or chat with them. They update status and report progress on the board.
 - Built-in agents: Each conversation runs in its own sandbox container (powered by Goose) with your LLM API key, skills, MCP servers and system prompt.
-- Bring your own coding agent: Connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol (ACP) server through paca-acp-bridge, using your local logins and git credentials.
+- Bring your own coding agent: Connect Claude Code, Codex, Gemini CLI or any Agent Client Protocol (ACP) server with paca agent bridge, using your local logins and git credentials.
 - CLI agents: Run a logged-in Claude Code, Codex, Gemini CLI or Cursor CLI inside a static environment, with your MCP servers synced into it.
 - Project and global agents: Keep an agent inside one project, or manage shared agents for the whole workspace.
 - Conversations: Direct chats, task runs and automation runs in one place, with live progress, history and stop or continue controls.
@@ -74,6 +74,7 @@ Draw what should happen when work changes, then watch each run step by step.
 ### MCP, skills and Git
 Work with Paca from your editor, your terminal and your pull requests.
 - MCP server: The @paca-ai/paca-mcp npm package gives any MCP client your projects, tasks, sprints, documents, members, views and automations.
+- Paca CLI: Work with projects, tasks, sprints, documents and agents from a terminal or a script with the paca command, on Linux, macOS and Windows.
 - Agent Skills: Installed from your own Paca instance, so they always match its version. Plugins can contribute more.
 - Git connections: Connect a GitHub App, bot user or access token for a workspace or one project, then link repositories. GitHub and GitLab arrive as provider plugins.
 - Agents on pull requests: Mention an agent on a pull request or issue and it replies, pushes commits, reviews and fixes CI under a bot identity with least-privilege credentials.
@@ -140,7 +141,7 @@ Agent Skills (slash commands) are served by a running Paca instance at GET /api/
 ## Architecture
 - apps/web: React + TanStack Start + shadcn/ui
 - apps/mcp: @paca-ai/paca-mcp
-- apps/acp-bridge: Go bridge for ACP coding CLIs
+- Paca CLI: the paca command line, written in Go; paca agent bridge connects ACP coding CLIs
 - apps/extension: browser extension for page comments
 - services/api: Go + Gin, core business logic and REST API
 - services/realtime: Node.js + Socket.IO

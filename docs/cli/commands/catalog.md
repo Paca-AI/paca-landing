@@ -2,7 +2,7 @@
 title: paca catalog commands
 nav: paca catalog
 description: Models and skills. Every paca catalog command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Models and skills. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.

@@ -2,7 +2,7 @@
 title: paca status commands
 nav: paca status
 description: Task statuses. Every paca status command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Task statuses. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.

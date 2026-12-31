@@ -20,7 +20,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
-  <meta property="article:modified_time" content="2026-12-25" />
+  <meta property="article:modified_time" content="2026-12-31" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="paca agent commands | Paca Docs" />
   <meta name="twitter:description" content="Agents. Every paca agent command in the Paca CLI, with its arguments and flags." />
@@ -51,7 +51,7 @@
       "name": "paca agent commands",
       "description": "Agents. Every paca agent command in the Paca CLI, with its arguments and flags.",
       "inLanguage": "en",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-31",
       "image": "https://paca-ai.org/assets/og-image.png",
       "author": {
         "@id": "https://paca-ai.org/#org"
@@ -195,9 +195,9 @@
 <td></td>
 </tr>
 <tr id="paca-agent-bridge">
-<td><code>paca agent bridge [&lt;agent-id&gt;]</code></td>
+<td><code>paca agent bridge [&lt;agent&gt;]</code></td>
 <td>Connect agents to a coding CLI on this computer</td>
-<td><code class="flag">--agent</code> <code class="flag">--agent-id</code> <code class="flag">--auth-method</code> <code class="flag">--config</code> <code class="flag">--log-level</code> <code class="flag">--no-mcp</code> <code class="flag">--server</code> <code class="flag">--session-idle-minutes</code> <code class="flag">--session-scope</code> <code class="flag">--token</code> <code class="flag">--workspace</code></td>
+<td><code class="flag">--agent</code> <code class="flag">--agent-id</code> <code class="flag">--allow-insecure</code> <code class="flag">--auth-method</code> <code class="flag">--config</code> <code class="flag">--log-level</code> <code class="flag">--no-mcp</code> <code class="flag">--server</code> <code class="flag">--session-idle-minutes</code> <code class="flag">--session-scope</code> <code class="flag">--token</code> <code class="flag">--workspace</code></td>
 </tr>
 <tr id="paca-agent-cli-login-verify">
 <td><code>paca agent cli-login verify &lt;agent&gt;</code></td>
@@ -247,7 +247,7 @@
 <tr id="paca-agent-git-identity-delete">
 <td><code>paca agent git identity delete &lt;agent&gt;</code></td>
 <td>Remove the Git identity</td>
-<td></td>
+<td><code class="flag">--provider</code></td>
 </tr>
 <tr id="paca-agent-git-identity-setup">
 <td><code>paca agent git identity setup &lt;agent&gt;</code></td>
@@ -272,7 +272,7 @@
 <tr id="paca-agent-list">
 <td><code>paca agent list</code></td>
 <td>List project agents</td>
-<td></td>
+<td><code class="flag">--all</code> <code class="flag">--cursor</code> <code class="flag">--limit</code></td>
 </tr>
 <tr id="paca-agent-login">
 <td><code>paca agent login &lt;agent&gt;</code></td>
@@ -332,7 +332,7 @@
 </tbody></table></div>
       </article>
       <p class="docs-meta">
-        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <span>Last updated <time datetime="2026-12-31">31 December 2026</time></span>
         <a href="/docs/cli/commands/agent.md">View as Markdown</a>
         <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/cli/commands/agent.md" target="_blank" rel="noopener">Edit on GitHub</a>
       </p>

@@ -20,7 +20,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Paca, the AI-native project management tool: non-profit, community-owned, open-source and free." />
-  <meta property="article:modified_time" content="2026-12-25" />
+  <meta property="article:modified_time" content="2026-12-31" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="paca project commands | Paca Docs" />
   <meta name="twitter:description" content="Projects. Every paca project command in the Paca CLI, with its arguments and flags." />
@@ -51,7 +51,7 @@
       "name": "paca project commands",
       "description": "Projects. Every paca project command in the Paca CLI, with its arguments and flags.",
       "inLanguage": "en",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-31",
       "image": "https://paca-ai.org/assets/og-image.png",
       "author": {
         "@id": "https://paca-ai.org/#org"
@@ -192,7 +192,7 @@
 <tr id="paca-project-create">
 <td><code>paca project create</code></td>
 <td>Create a project</td>
-<td><code class="flag">--description</code> <code class="flag">--name</code> <code class="flag">--prefix</code> <code class="flag">--settings</code></td>
+<td><code class="flag">--description</code> <code class="flag">--group</code> <code class="flag">--name</code> <code class="flag">--prefix</code> <code class="flag">--settings</code></td>
 </tr>
 <tr id="paca-project-delete">
 <td><code>paca project delete [project]</code></td>
@@ -203,6 +203,36 @@
 <td><code>paca project edit [project]</code></td>
 <td>Change a project</td>
 <td><code class="flag">--description</code> <code class="flag">--name</code> <code class="flag">--prefix</code> <code class="flag">--settings</code></td>
+</tr>
+<tr id="paca-project-group-create">
+<td><code>paca project group create</code></td>
+<td>Create a project group</td>
+<td><code class="flag">--name</code></td>
+</tr>
+<tr id="paca-project-group-delete">
+<td><code>paca project group delete &lt;group&gt;</code></td>
+<td>Delete a project group; its projects stay</td>
+<td></td>
+</tr>
+<tr id="paca-project-group-list">
+<td><code>paca project group list</code></td>
+<td>List project groups</td>
+<td></td>
+</tr>
+<tr id="paca-project-group-member-list">
+<td><code>paca project group member list &lt;group&gt;</code></td>
+<td>Who is in a project group</td>
+<td><code class="flag">--all</code> <code class="flag">--cursor</code> <code class="flag">--limit</code> <code class="flag">--search</code></td>
+</tr>
+<tr id="paca-project-group-member-set">
+<td><code>paca project group member set &lt;group&gt; &lt;who&gt;</code></td>
+<td>Give somebody roles in every project of a group (&quot;--role none&quot; takes them out)</td>
+<td><code class="flag">--role</code></td>
+</tr>
+<tr id="paca-project-group-rename">
+<td><code>paca project group rename &lt;group&gt;</code></td>
+<td>Rename a project group</td>
+<td><code class="flag">--name</code></td>
 </tr>
 <tr id="paca-project-jev-set">
 <td><code>paca project jev set [project]</code></td>
@@ -218,6 +248,21 @@
 <td><code>paca project list</code></td>
 <td>List projects</td>
 <td><code class="flag">--all</code> <code class="flag">--limit</code> <code class="flag">--page</code></td>
+</tr>
+<tr id="paca-project-move">
+<td><code>paca project move [project]</code></td>
+<td>Move a project to a group (&quot;none&quot; takes it out)</td>
+<td><code class="flag">--group</code></td>
+</tr>
+<tr id="paca-project-shortlist">
+<td><code>paca project shortlist</code></td>
+<td>The projects you starred or opened lately</td>
+<td></td>
+</tr>
+<tr id="paca-project-star">
+<td><code>paca project star [project]</code></td>
+<td>Star or unstar a project</td>
+<td><code class="flag">--starred</code></td>
 </tr>
 <tr id="paca-project-stats">
 <td><code>paca project stats</code></td>
@@ -237,7 +282,7 @@
 </tbody></table></div>
       </article>
       <p class="docs-meta">
-        <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span>
+        <span>Last updated <time datetime="2026-12-31">31 December 2026</time></span>
         <a href="/docs/cli/commands/project.md">View as Markdown</a>
         <a href="https://github.com/Paca-AI/paca-landing/edit/master/docs/cli/commands/project.md" target="_blank" rel="noopener">Edit on GitHub</a>
       </p>

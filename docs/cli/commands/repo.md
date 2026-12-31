@@ -2,7 +2,7 @@
 title: paca repo commands
 nav: paca repo
 description: Linked repositories. Every paca repo command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Linked repositories. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.

@@ -2,7 +2,7 @@
 title: paca role commands
 nav: paca role
 description: Roles. Every paca role command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Roles. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
@@ -13,8 +13,8 @@ Roles. Every command also takes the [common flags](/docs/cli/commands/#flags-eve
 | `paca role attributes` | Attributes a condition can use |  |
 | `paca role create` | Create a role | `--description` `--name` `--policy` |
 | `paca role delete <role>` | Delete a role |  |
-| `paca role edit <role>` | Replace a role | `--description` `--name` `--policy` |
-| `paca role list` | List project roles |  |
+| `paca role edit <role>` | Change a role | `--description` `--name` `--policy` |
+| `paca role list` | List project roles | `--all` `--cursor` `--limit` |
 | `paca role simulate` | What a policy would allow | `--action` `--attributes` `--policy` `--principal` `--resource` |
 | `paca role validate` | Check a policy | `--policy` |
 | `paca role view <role>` | Show a role |  |

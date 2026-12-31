@@ -13,9 +13,9 @@ Key facts an agent should know:
 - Stack: Go API, React web app, Node.js + Socket.IO realtime service, PostgreSQL, Valkey, WASM plugin sandbox.
 
 ## Features
-- Planning and tracking: Projects and backlog, Board, table, Gantt, calendar and note views, View settings, Tasks, Activity history, Search and shortcuts.
-- AI agents: Agents as team members, Built-in agents, Bring your own coding agent, Project and global agents, Conversations, PM / business analyst agent, Static environments, Jev AI (optional).
-- MCP and developer tools: MCP server, Agent Skills, Documents as local files, Git integration, Browser extension.
+- Planning and tracking: Projects and backlog, Project groups, Initiatives, Bulk actions, Jira Cloud import, Board, table, Gantt, calendar and note views, View settings, Tasks, Activity history, Search and shortcuts.
+- AI agents: Agents as team members, Built-in agents, Bring your own coding agent, Project and global agents, Conversations, PM / business analyst agent, Static environments, Jev AI (optional), Permission requests, Agent hooks, Configuration bundles.
+- MCP and developer tools: MCP server (local or remote), Paca CLI, Agent Skills, Documents as local files, Git integration, Browser extension.
 - Documents and files: Collaborative documents, System Design Documents, File drive, BDD scenarios.
 - Automation: Visual workflow builder, Triggers, Actions, Observability.
 - Security and administration: Roles and policies, OpenID Connect single sign-on and multi-factor authentication, Account protection, Machine access, Administration, Notifications and languages.

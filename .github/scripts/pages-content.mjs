@@ -3,7 +3,7 @@
 // Comparisons stay structural (source, hosting, pricing model, AI approach) because
 // vendors change plans often. Check the vendors' own pages before quoting prices.
 
-export const UPDATED = "2026-12-25";
+export const UPDATED = "2026-12-31";
 
 const INSTALL = "curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install.sh | bash";
 
@@ -16,6 +16,9 @@ const installSteps = [
 
 const noImporter =
   "The released version has no automatic importer. Most teams start new work in Paca and keep the old tool read-only for history, or export a project to CSV and recreate the tasks that are still open.";
+
+const jiraImport =
+  "Yes, from Jira Cloud. Paca reads a Jira project into a new Paca project, with its issues, comments, attachments, sprints, custom fields and links, and changes nothing in Jira. Jira Server and Data Center are not supported.";
 
 export const pages = [
   /* ------------------------------------------------------------ */
@@ -67,7 +70,7 @@ export const pages = [
       },
       {
         h2: "Moving a team over",
-        paras: [noImporter],
+        paras: [jiraImport],
         steps: installSteps,
       },
       {
@@ -79,7 +82,7 @@ export const pages = [
     ],
     faq: [
       ["Is Paca a free alternative to Jira?", "Yes. Paca is free forever, open source under Apache 2.0, with no paid tiers and no paywalled features. You host it yourself, so the only cost is the server it runs on."],
-      ["Can I import my Jira projects into Paca?", noImporter],
+      ["Can I import my Jira projects into Paca?", jiraImport],
       ["Does Paca support Scrum like Jira?", "Yes. Paca has a product backlog, sprints you start and complete, a Scrumban board, epics, custom task types and statuses, and Gantt and calendar views."],
       ["Can I self-host Paca?", "Yes, and that is the only way to run it. One install script sets it up with Docker Compose on a Linux server, and a Helm chart covers Kubernetes."],
     ],

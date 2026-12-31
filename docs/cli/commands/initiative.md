@@ -2,7 +2,7 @@
 title: paca initiative commands
 nav: paca initiative
 description: Initiatives. Every paca initiative command in the Paca CLI, with its arguments and flags.
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 Initiatives. Every command also takes the [common flags](/docs/cli/commands/#flags-every-command-takes), such as `--json` and `--project`.
